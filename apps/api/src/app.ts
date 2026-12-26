@@ -18,6 +18,7 @@ import { storageRouter } from './modules/storage/storage.routes.js';
 
 export function createApp() {
   const app = express();
+  app.set('trust proxy', 1);
   const allowedOrigins = env.CORS_ORIGIN.split(',').map((origin) => origin.trim());
 
   app.disable('x-powered-by');
