@@ -1,0 +1,25 @@
+name: Keep API Awake
+
+# Note: GitHub Actions scheduled cron runs can occasionally drift or queue
+# under load. For maximum reliability on Render's free tier, pairing or using
+# an external HTTP monitor such as cron-job.org or UptimeRobot pointed at
+# https://<your-api-url>.onrender.com/api/health every 10-12 minutes is recommended.
+
+on:
+  schedule:
+    - cron: '*/12 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping-health:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping API health endpoint
+        env:
+          API_HEALTH_URL: ${{ secrets.API_HEALTH_URL }}
+        run: |
+          if [ -z "$API_HEALTH_URL" ]; then
+            echo "API_HEALTH_URL secret is not configured. Skipping ping."
+            exit 0
+          fi
+          curl --fail --silent --show-error --max-time 10 "$API_HEALTH_URL"

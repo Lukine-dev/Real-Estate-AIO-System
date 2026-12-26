@@ -1,0 +1,24 @@
+{
+  "name": "real-estate-aio-system",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:shared": "npm run build --workspace=@real-estate/shared",
+    "dev:api": "npm run dev --workspace=@real-estate/api",
+    "dev:web": "npm run dev --workspace=@real-estate/web",
+    "dev": "npm run build:shared && concurrently -n api,web -c cyan,green \"npm run dev:api\" \"npm run dev:web\"",
+    "build": "npm run build --workspace=@real-estate/shared && npm run build --workspace=@real-estate/api && npm run build --workspace=@real-estate/web",
+    "typecheck": "npm run typecheck --workspace=@real-estate/shared && npm run typecheck --workspace=@real-estate/api && npm run typecheck --workspace=@real-estate/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
