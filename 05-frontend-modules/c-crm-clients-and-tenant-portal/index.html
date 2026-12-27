@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Engineering, architecture, security, API, frontend, and operations documentation for the Real Estate AIO (EstateOS) multi-tenant platform.">
+        <meta name="description" content="Clear, plain-language and engineering documentation for the Real Estate AIO (EstateOS) portfolio management platform.">
       
       
       
@@ -25,7 +25,7 @@
     
     
       
-        <title>CRM Clients & Tenant Portal - Real Estate AIO Documentation</title>
+        <title>Client CRM & Tenant Portal - Real Estate AIO Documentation</title>
       
     
     
@@ -46,10 +46,12 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
       
     
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -67,7 +69,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="amber" data-md-color-accent="amber">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -76,12 +78,25 @@
     <div data-md-component="skip">
       
         
-        <a href="#crm-clients-tenant-portal" class="md-skip">
+        <a href="#client-crm-tenant-portal" class="md-skip">
           Skip to content
         </a>
       
     </div>
     <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            
+  <div class="dyno-announce-inner">
+    <span>Real Estate AIO Documentation — Written for property teams, clients, and developers.</span>
+    <a href="../../06-development-and-deployment/a-local-development/">Quick Start ↗</a>
+  </div>
+
+          </div>
+          
+        </aside>
       
     </div>
     
@@ -112,7 +127,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              CRM Clients & Tenant Portal
+              Client CRM & Tenant Portal
             
           </span>
         </div>
@@ -125,7 +140,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="amber" data-md-color-accent="amber"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
     
   
 </form>
@@ -160,6 +175,8 @@
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
       
     </form>
     <div class="md-search__output">
@@ -257,6 +274,8 @@
       
         
       
+        
+      
     
     
     
@@ -283,7 +302,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
+    Getting Started
   
 
     
@@ -305,7 +324,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Overview
+    Getting Started
   
 
           </label>
@@ -327,7 +346,7 @@
   <span class="md-ellipsis">
     
   
-    Platform Features
+    What Real Estate AIO Does
   
 
     
@@ -355,7 +374,35 @@
   <span class="md-ellipsis">
     
   
-    Roles & Personas
+    Who Uses the Platform (Roles)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-overview/c-glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plain-English Glossary
   
 
     
@@ -421,7 +468,7 @@
   <span class="md-ellipsis">
     
   
-    Architecture & Monorepo
+    How the System Works
   
 
     
@@ -443,7 +490,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Architecture & Monorepo
+    How the System Works
   
 
           </label>
@@ -465,7 +512,7 @@
   <span class="md-ellipsis">
     
   
-    Monorepo Structure
+    Project Workspace Layout
   
 
     
@@ -521,7 +568,7 @@
   <span class="md-ellipsis">
     
   
-    Core Data Flows
+    Everyday Workflows & Data Flows
   
 
     
@@ -589,7 +636,7 @@
   <span class="md-ellipsis">
     
   
-    Database & Security
+    Security & Data Protection
   
 
     
@@ -611,7 +658,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Database & Security
+    Security & Data Protection
   
 
           </label>
@@ -633,7 +680,7 @@
   <span class="md-ellipsis">
     
   
-    Database Schema
+    What Information Is Stored
   
 
     
@@ -661,7 +708,7 @@
   <span class="md-ellipsis">
     
   
-    RLS & RBAC Policies
+    Permissions & Tenant Isolation
   
 
     
@@ -689,7 +736,7 @@
   <span class="md-ellipsis">
     
   
-    Storage Buckets & Signed URLs
+    Document & Photo Storage
   
 
     
@@ -717,7 +764,272 @@
   <span class="md-ellipsis">
     
   
-    Field-Level AES-256-GCM Encryption
+    Readable Data Encryption
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feature Modules (Frontend)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Feature Modules (Frontend)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../a-public-site-and-parallax/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Public Showcase & Listings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../b-team-dashboard-and-property-drawer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Team Dashboard & Property Drawer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Client CRM & Tenant Portal
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Client CRM & Tenant Portal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-bidirectional-client-crm-dashboardclients" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Bidirectional Client CRM (/dashboard/clients)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-self-service-tenant-portal-portal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Self-Service Tenant Portal (/portal/*)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../d-realtime-chat-and-ai-concierge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Live Chat & AI Concierge
   
 
     
@@ -774,7 +1086,7 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -785,7 +1097,7 @@
   <span class="md-ellipsis">
     
   
-    API Reference
+    API Reference (For Developers)
   
 
     
@@ -796,18 +1108,18 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
-    API Reference
+    API Reference (For Developers)
   
 
           </label>
@@ -829,7 +1141,7 @@
   <span class="md-ellipsis">
     
   
-    Auth, Health, Rate Limits & Errors
+    Auth, Health, Limits & Errors
   
 
     
@@ -938,271 +1250,6 @@
       
   
   
-    
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-        
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../" class="md-nav__link ">
-              
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Frontend Modules
-  
-
-    
-  </span>
-  
-  
-
-            </a>
-            
-              
-              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_6">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Frontend Modules
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../a-public-site-and-parallax/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Public Site & Scroll Parallax
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../b-team-dashboard-and-property-drawer/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Team Dashboard & Property Drawer
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-    
-  
-  
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CRM Clients & Tenant Portal
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CRM Clients & Tenant Portal
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#bidirectional-crm-quickassignmodal" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🤝 Bidirectional CRM &amp; &lt;QuickAssignModal /&gt;
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#client-tenant-portal-portal" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🏠 Client / Tenant Portal (/portal/*)
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../d-realtime-chat-and-ai-concierge/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Realtime Chat & AI Concierge
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
   
   
     
@@ -1248,7 +1295,7 @@
   <span class="md-ellipsis">
     
   
-    Development & Deployment
+    Setup & Hosting
   
 
     
@@ -1270,7 +1317,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Development & Deployment
+    Setup & Hosting
   
 
           </label>
@@ -1292,7 +1339,7 @@
   <span class="md-ellipsis">
     
   
-    Local Development Setup
+    Local Quick Start
   
 
     
@@ -1320,7 +1367,7 @@
   <span class="md-ellipsis">
     
   
-    Environment Variables Reference
+    Environment Keys Reference
   
 
     
@@ -1348,7 +1395,7 @@
   <span class="md-ellipsis">
     
   
-    Database Migrations & Encrypted Seeding
+    Database Setup & Sample Data
   
 
     
@@ -1376,7 +1423,7 @@
   <span class="md-ellipsis">
     
   
-    Production Deployment (Vercel, Render, Supabase)
+    Going Live (Vercel, Render & Supabase)
   
 
     
@@ -1404,7 +1451,7 @@
   <span class="md-ellipsis">
     
   
-    Keep-Alive & Operations Guide
+    Keeping the App Awake & Monitoring
   
 
     
@@ -1452,10 +1499,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#bidirectional-crm-quickassignmodal" class="md-nav__link">
+  <a href="#1-bidirectional-client-crm-dashboardclients" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🤝 Bidirectional CRM &amp; &lt;QuickAssignModal /&gt;
+        1. Bidirectional Client CRM (/dashboard/clients)
       
     </span>
   </a>
@@ -1463,10 +1510,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#client-tenant-portal-portal" class="md-nav__link">
+  <a href="#2-self-service-tenant-portal-portal" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🏠 Client / Tenant Portal (/portal/*)
+        2. Self-Service Tenant Portal (/portal/*)
       
     </span>
   </a>
@@ -1490,56 +1537,59 @@
 
 
 
-<h1 id="crm-clients-tenant-portal">CRM Clients &amp; Tenant Portal<a class="headerlink" href="#crm-clients-tenant-portal" title="Permanent link">&para;</a></h1>
-<p>Real Estate AIO connects internal CRM management with tenant self-service using shared DTOs, plain-language accessibility tooltips, and role-scoped Portal pages.</p>
+<h1 id="client-crm-tenant-portal">Client CRM &amp; Tenant Portal<a class="headerlink" href="#client-crm-tenant-portal" title="Permanent link">&para;</a></h1>
+<p class="aio-lead">
+Real Estate AIO bridges internal relationship management with a calm, self-service portal for residents—so staff always know where a client lives and tenants can handle leases, bills, and repairs without calling the office.
+</p>
+
 <hr />
-<h2 id="bidirectional-crm-quickassignmodal">🤝 Bidirectional CRM &amp; <code>&lt;QuickAssignModal /&gt;</code><a class="headerlink" href="#bidirectional-crm-quickassignmodal" title="Permanent link">&para;</a></h2>
+<h2 id="1-bidirectional-client-crm-dashboardclients">1. Bidirectional Client CRM (<code>/dashboard/clients</code>)<a class="headerlink" href="#1-bidirectional-client-crm-dashboardclients" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>In Clients (<code>DashboardClientsPage.tsx</code> &amp; <code>&lt;ClientDetailDrawer /&gt;</code>):</strong></li>
-<li>Displays a <strong>Property / Residence</strong> column showing assigned property title and unit number (or <code>"Unassigned"</code> with a quick <strong><code>Assign Property</code></strong> trigger).</li>
-<li>Surfaces lease dates, lease expiry highlights, and direct links back to <code>/dashboard/properties/:id</code>.</li>
-<li><strong>In <code>&lt;QuickAssignModal /&gt;</code>:</strong></li>
-<li>Lets staff link an existing CRM client to a property/unit and select <code>active</code> or <code>draft</code> lease status.</li>
-<li>Warns clearly if an already-occupied unit is targeted so staff do not create conflicting active leases accidentally.</li>
-<li><strong>Plain-Language Accessibility (<code>components/ui/tooltip.tsx</code>):</strong></li>
-<li>Wrapped at app root with <code>&lt;TooltipProvider&gt;</code>, using <code>&lt;HelpTip text="..." /&gt;</code> and <code>&lt;Tip&gt;</code> helpers around technical labels (such as Slug, Listing Type, Unit Status, Publish vs. Archive, and Draft Lease) for non-technical operators on desktop hover/focus and mobile tap.</li>
+<li><strong>Property / Residence Column:</strong> Every row in the client directory displays which building and unit the person occupies (or <em>"Unassigned"</em> with a quick <strong>Assign Property</strong> button).</li>
+<li><strong>One-Click Inquiry Conversion:</strong> Turn a new viewing request into a CRM client record in one step, then link a lease right away via the Quick Assign modal.</li>
+<li><strong>Built-In Conflict &amp; Expiry Alerts:</strong> Warns staff before assigning a second active tenant to an occupied unit, and highlights leases expiring within 30 days.</li>
+<li><strong>Plain-Language Tooltips Everywhere:</strong> Helpful <code>?</code> info icons explain everyday terms like <em>Slug</em>, <em>Publish vs. Archive</em>, and <em>Draft Lease</em> on hover or mobile tap so non-technical team members feel confident immediately.</li>
 </ul>
 <hr />
-<h2 id="client-tenant-portal-portal">🏠 Client / Tenant Portal (<code>/portal/*</code>)<a class="headerlink" href="#client-tenant-portal-portal" title="Permanent link">&para;</a></h2>
-<p>Rendered inside <code>PortalLayout.tsx</code> and accessible to authenticated <code>tenant</code> users (plus staff previews):</p>
+<h2 id="2-self-service-tenant-portal-portal">2. Self-Service Tenant Portal (<code>/portal/*</code>)<a class="headerlink" href="#2-self-service-tenant-portal-portal" title="Permanent link">&para;</a></h2>
+<p>Once a tenant signs in, they enter a focused, clutter-free portal showing only their own home and tasks:</p>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Route</th>
-<th style="text-align: left;">Component</th>
-<th style="text-align: left;">Capabilities</th>
+<th style="text-align: left;">Portal Screen</th>
+<th style="text-align: left;">What the Tenant Can Do</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>/portal</code></td>
-<td style="text-align: left;"><code>PortalOverviewPage.tsx</code></td>
-<td style="text-align: left;">Displays the tenant's active/draft leases, private signed lease PDF viewer (<code>lease-docs</code>), and quick portal metrics</td>
+<td style="text-align: left;"><strong>My Home &amp; Leases</strong> (<code>/portal</code>)</td>
+<td style="text-align: left;">Review active or draft lease dates, monthly rent, and download their private lease PDF securely</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>/portal/payments</code></td>
-<td style="text-align: left;"><code>PortalPaymentsPage.tsx</code></td>
-<td style="text-align: left;">Lists tenant invoices (<code>open</code>, <code>overdue</code>, <code>paid</code>), initiates <code>PrototypePaymentProvider</code> checkout, lets testers simulate success/failure, and opens itemized receipts</td>
+<td style="text-align: left;"><strong>Invoices &amp; Payments</strong> (<code>/portal/payments</code>)</td>
+<td style="text-align: left;">Check open or overdue bills, test payment checkout (<code>Prototype Card</code>, <code>Bank Transfer</code>, <code>Wallet</code>), and print receipts</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>/portal/maintenance</code></td>
-<td style="text-align: left;"><code>PortalMaintenancePage.tsx</code></td>
-<td style="text-align: left;">Submits maintenance tickets with priority selection and private image/PDF attachments uploaded via signed URLs (<code>maintenance-attachments</code>)</td>
+<td style="text-align: left;"><strong>Maintenance Requests</strong> (<code>/portal/maintenance</code>)</td>
+<td style="text-align: left;">Submit repair tickets with urgency tags and private photo attachments, and track repair progress</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>/portal/profile</code></td>
-<td style="text-align: left;"><code>ProfileSettingsPage.tsx</code></td>
-<td style="text-align: left;">Self-service profile form for full name, phone, avatar upload (<code>avatars</code>), and notification settings</td>
+<td style="text-align: left;"><strong>My Profile</strong> (<code>/portal/profile</code>)</td>
+<td style="text-align: left;">Update display name, phone number, profile photo, and notification preferences safely</td>
 </tr>
 </tbody>
 </table>
 <hr />
-<p><a href="../b-team-dashboard-and-property-drawer/">⬅️ Team Dashboard &amp; Property Drawer</a> | <a href="../d-realtime-chat-and-ai-concierge/">Next ➡️ Realtime Chat &amp; AI Concierge</a></p>
+<details>
+<summary><strong>For Developers: CRM, Tooltip &amp; Portal Components</strong></summary>
+<ul>
+<li><strong>CRM Components (<code>apps/web/src/features/dashboard/</code>):</strong> <code>DashboardClientsPage.tsx</code>, <code>ClientDetailDrawer.tsx</code>, <code>QuickAssignModal.tsx</code>, <code>DashboardInquiriesPage.tsx</code>.</li>
+<li><strong>Accessibility Tooltips (<code>apps/web/src/components/ui/tooltip.tsx</code>):</strong> Backed by <code>@radix-ui/react-tooltip</code> (<code>&lt;TooltipProvider&gt;</code> at app root) exposing <code>&lt;HelpTip text="..." /&gt;</code> and <code>&lt;Tip&gt;</code>.</li>
+<li><strong>Portal Feature Pages (<code>apps/web/src/features/portal/</code> &amp; <code>profile/</code>):</strong> <code>PortalLayout.tsx</code>, <code>PortalOverviewPage.tsx</code>, <code>PortalPaymentsPage.tsx</code>, <code>PortalMaintenancePage.tsx</code>, <code>ProfileSettingsPage.tsx</code>.</li>
+</ul>
+</details>
+<hr />
+<p><a href="../b-team-dashboard-and-property-drawer/">← Team Dashboard &amp; Property Drawer</a> · <a href="../d-realtime-chat-and-ai-concierge/">Next: Live Chat &amp; AI Concierge →</a></p>
 
 
 
@@ -1574,6 +1624,10 @@
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
   
+    <div class="md-copyright__highlight">
+      Real Estate AIO Documentation
+    </div>
+  
   
     Made with
     <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
@@ -1595,7 +1649,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>

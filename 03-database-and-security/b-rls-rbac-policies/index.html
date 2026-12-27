@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Engineering, architecture, security, API, frontend, and operations documentation for the Real Estate AIO (EstateOS) multi-tenant platform.">
+        <meta name="description" content="Clear, plain-language and engineering documentation for the Real Estate AIO (EstateOS) portfolio management platform.">
       
       
       
@@ -25,7 +25,7 @@
     
     
       
-        <title>RLS & RBAC Policies - Real Estate AIO Documentation</title>
+        <title>Permissions & Tenant Isolation - Real Estate AIO Documentation</title>
       
     
     
@@ -46,10 +46,12 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
       
     
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -67,7 +69,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="amber" data-md-color-accent="amber">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -76,12 +78,25 @@
     <div data-md-component="skip">
       
         
-        <a href="#rls-rbac-policies" class="md-skip">
+        <a href="#permissions-tenant-isolation" class="md-skip">
           Skip to content
         </a>
       
     </div>
     <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            
+  <div class="dyno-announce-inner">
+    <span>Real Estate AIO Documentation — Written for property teams, clients, and developers.</span>
+    <a href="../../06-development-and-deployment/a-local-development/">Quick Start ↗</a>
+  </div>
+
+          </div>
+          
+        </aside>
       
     </div>
     
@@ -112,7 +127,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              RLS & RBAC Policies
+              Permissions & Tenant Isolation
             
           </span>
         </div>
@@ -125,7 +140,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="amber" data-md-color-accent="amber"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
     
   
 </form>
@@ -160,6 +175,8 @@
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
       
     </form>
     <div class="md-search__output">
@@ -257,6 +274,8 @@
       
         
       
+        
+      
     
     
     
@@ -283,7 +302,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
+    Getting Started
   
 
     
@@ -305,7 +324,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Overview
+    Getting Started
   
 
           </label>
@@ -327,7 +346,7 @@
   <span class="md-ellipsis">
     
   
-    Platform Features
+    What Real Estate AIO Does
   
 
     
@@ -355,7 +374,35 @@
   <span class="md-ellipsis">
     
   
-    Roles & Personas
+    Who Uses the Platform (Roles)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-overview/c-glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plain-English Glossary
   
 
     
@@ -421,7 +468,7 @@
   <span class="md-ellipsis">
     
   
-    Architecture & Monorepo
+    How the System Works
   
 
     
@@ -443,7 +490,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Architecture & Monorepo
+    How the System Works
   
 
           </label>
@@ -465,7 +512,7 @@
   <span class="md-ellipsis">
     
   
-    Monorepo Structure
+    Project Workspace Layout
   
 
     
@@ -521,7 +568,7 @@
   <span class="md-ellipsis">
     
   
-    Core Data Flows
+    Everyday Workflows & Data Flows
   
 
     
@@ -589,7 +636,7 @@
   <span class="md-ellipsis">
     
   
-    Database & Security
+    Security & Data Protection
   
 
     
@@ -611,7 +658,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Database & Security
+    Security & Data Protection
   
 
           </label>
@@ -633,7 +680,7 @@
   <span class="md-ellipsis">
     
   
-    Database Schema
+    What Information Is Stored
   
 
     
@@ -670,7 +717,7 @@
   <span class="md-ellipsis">
     
   
-    RLS & RBAC Policies
+    Permissions & Tenant Isolation
   
 
     
@@ -688,7 +735,7 @@
   <span class="md-ellipsis">
     
   
-    RLS & RBAC Policies
+    Permissions & Tenant Isolation
   
 
     
@@ -714,21 +761,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#dual-layer-enforcement-model" class="md-nav__link">
+  <a href="#who-can-access-each-area" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🔐 Dual-Layer Enforcement Model
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#policy-breakdown-by-domain" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        📋 Policy Breakdown by Domain
+        Who Can Access Each Area
       
     </span>
   </a>
@@ -758,7 +794,7 @@
   <span class="md-ellipsis">
     
   
-    Storage Buckets & Signed URLs
+    Document & Photo Storage
   
 
     
@@ -786,7 +822,7 @@
   <span class="md-ellipsis">
     
   
-    Field-Level AES-256-GCM Encryption
+    Readable Data Encryption
   
 
     
@@ -847,14 +883,14 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../04-api-reference/" class="md-nav__link ">
+            <a href="../../05-frontend-modules/" class="md-nav__link ">
               
   
   
   <span class="md-ellipsis">
     
   
-    API Reference
+    Feature Modules (Frontend)
   
 
     
@@ -876,7 +912,203 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    API Reference
+    Feature Modules (Frontend)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-frontend-modules/a-public-site-and-parallax/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Public Showcase & Listings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-frontend-modules/b-team-dashboard-and-property-drawer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Team Dashboard & Property Drawer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-frontend-modules/c-crm-clients-and-tenant-portal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Client CRM & Tenant Portal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-frontend-modules/d-realtime-chat-and-ai-concierge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Live Chat & AI Concierge
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../04-api-reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference (For Developers)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference (For Developers)
   
 
           </label>
@@ -898,7 +1130,7 @@
   <span class="md-ellipsis">
     
   
-    Auth, Health, Rate Limits & Errors
+    Auth, Health, Limits & Errors
   
 
     
@@ -1024,202 +1256,6 @@
       
         
       
-    
-    
-    
-      
-        
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../05-frontend-modules/" class="md-nav__link ">
-              
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Frontend Modules
-  
-
-    
-  </span>
-  
-  
-
-            </a>
-            
-              
-              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Frontend Modules
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../05-frontend-modules/a-public-site-and-parallax/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Public Site & Scroll Parallax
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../05-frontend-modules/b-team-dashboard-and-property-drawer/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Team Dashboard & Property Drawer
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../05-frontend-modules/c-crm-clients-and-tenant-portal/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CRM Clients & Tenant Portal
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../05-frontend-modules/d-realtime-chat-and-ai-concierge/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Realtime Chat & AI Concierge
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
     
@@ -1248,7 +1284,7 @@
   <span class="md-ellipsis">
     
   
-    Development & Deployment
+    Setup & Hosting
   
 
     
@@ -1270,7 +1306,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Development & Deployment
+    Setup & Hosting
   
 
           </label>
@@ -1292,7 +1328,7 @@
   <span class="md-ellipsis">
     
   
-    Local Development Setup
+    Local Quick Start
   
 
     
@@ -1320,7 +1356,7 @@
   <span class="md-ellipsis">
     
   
-    Environment Variables Reference
+    Environment Keys Reference
   
 
     
@@ -1348,7 +1384,7 @@
   <span class="md-ellipsis">
     
   
-    Database Migrations & Encrypted Seeding
+    Database Setup & Sample Data
   
 
     
@@ -1376,7 +1412,7 @@
   <span class="md-ellipsis">
     
   
-    Production Deployment (Vercel, Render, Supabase)
+    Going Live (Vercel, Render & Supabase)
   
 
     
@@ -1404,7 +1440,7 @@
   <span class="md-ellipsis">
     
   
-    Keep-Alive & Operations Guide
+    Keeping the App Awake & Monitoring
   
 
     
@@ -1452,21 +1488,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#dual-layer-enforcement-model" class="md-nav__link">
+  <a href="#who-can-access-each-area" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🔐 Dual-Layer Enforcement Model
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#policy-breakdown-by-domain" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        📋 Policy Breakdown by Domain
+        Who Can Access Each Area
       
     </span>
   </a>
@@ -1490,88 +1515,102 @@
 
 
 
-<h1 id="rls-rbac-policies">RLS &amp; RBAC Policies<a class="headerlink" href="#rls-rbac-policies" title="Permanent link">&para;</a></h1>
-<p>Real Estate AIO enforces access control at <strong>both</strong> the Express API layer and inside PostgreSQL using Row Level Security (RLS).</p>
+<h1 id="permissions-tenant-isolation">Permissions &amp; Tenant Isolation<a class="headerlink" href="#permissions-tenant-isolation" title="Permanent link">&para;</a></h1>
+<p class="aio-lead">
+Real Estate AIO checks who you are and what you are allowed to touch at two separate gates—first in the backend API server, and a second time inside the database itself.
+</p>
+
+<div class="aio-summary-box">
+  <strong>Why double-checking matters:</strong> Even if a request reaches the database unexpectedly, PostgreSQL's built-in Row Level Security (RLS) padlocks still refuse any read or edit outside that user's organization and role.
+</div>
+
 <hr />
-<h2 id="dual-layer-enforcement-model">🔐 Dual-Layer Enforcement Model<a class="headerlink" href="#dual-layer-enforcement-model" title="Permanent link">&para;</a></h2>
-<ol>
-<li><strong>API Layer (<code>apps/api/src/middleware/</code>):</strong></li>
-<li><code>authenticate</code> verifies the Bearer token with <code>supabaseAdmin.auth.getUser(token)</code>, loads <code>profiles</code> (<code>id</code>, <code>email</code>, <code>organization_id</code>, <code>role</code>, <code>is_active</code>), and rejects missing, invalid, unprovisioned, or deactivated users (<code>401</code> / <code>403</code>).</li>
-<li><code>requireRoles(...allowedRoles)</code> gates endpoints using shared role constants (<code>ADMIN_ROLES = ['owner', 'manager']</code>, <code>STAFF_ROLES = ['owner', 'manager', 'agent']</code>, or <code>['owner']</code> for team deletion).</li>
-<li><strong>Database Layer (<code>supabase/migrations/001</code>, <code>003</code>, <code>005</code>):</strong></li>
-<li>User-scoped operations instantiate <code>createSupabaseUserClient(auth.accessToken)</code> so PostgreSQL evaluates RLS policies against <code>auth.uid()</code>, <code>public.current_user_org_id()</code>, and <code>public.current_user_role()</code>.</li>
-</ol>
-<hr />
-<h2 id="policy-breakdown-by-domain">📋 Policy Breakdown by Domain<a class="headerlink" href="#policy-breakdown-by-domain" title="Permanent link">&para;</a></h2>
+<h2 id="who-can-access-each-area">Who Can Access Each Area<a class="headerlink" href="#who-can-access-each-area" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Domain</th>
-<th style="text-align: left;">Public / Unauthenticated</th>
-<th style="text-align: left;">Tenant (<code>tenant</code>)</th>
-<th style="text-align: left;">Staff (<code>agent</code>)</th>
-<th style="text-align: left;">Admin (<code>owner</code>, <code>manager</code>)</th>
+<th style="text-align: left;">Area</th>
+<th style="text-align: left;">Public Visitor</th>
+<th style="text-align: left;">Tenant</th>
+<th style="text-align: left;">Agent</th>
+<th style="text-align: left;">Manager</th>
+<th style="text-align: left;">Owner</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong>Organizations</strong></td>
-<td style="text-align: left;">Published org context only where exposed via public listings</td>
-<td style="text-align: left;">Read own org metadata</td>
-<td style="text-align: left;">Read own org metadata</td>
-<td style="text-align: left;">Full read &amp; update (<code>/dashboard/settings</code>)</td>
+<td style="text-align: left;"><strong>Published Property Listings</strong></td>
+<td style="text-align: left;">Read only</td>
+<td style="text-align: left;">Read only</td>
+<td style="text-align: left;">Full create &amp; edit</td>
+<td style="text-align: left;">Full CRUD + delete/archive</td>
+<td style="text-align: left;">Full CRUD + delete/archive</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Profiles</strong></td>
+<td style="text-align: left;"><strong>Viewing Inquiries</strong></td>
+<td style="text-align: left;">Submit new request</td>
+<td style="text-align: left;">No CRM access</td>
+<td style="text-align: left;">View &amp; update pipeline, convert to client</td>
+<td style="text-align: left;">Full access + delete</td>
+<td style="text-align: left;">Full access + delete</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>CRM Clients &amp; Notes</strong></td>
 <td style="text-align: left;">None</td>
-<td style="text-align: left;">Read/update own profile; restricted columns guarded by trigger</td>
-<td style="text-align: left;">Read org team; update own profile</td>
-<td style="text-align: left;">Invite members, toggle roles/status; only <code>owner</code> deletes team members</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Properties &amp; Units</strong></td>
-<td style="text-align: left;">Read <code>published</code> listings &amp; public units; submit inquiries</td>
-<td style="text-align: left;">Read via public routes or assigned lease context</td>
-<td style="text-align: left;">Read all org listings/units; create/edit properties &amp; units</td>
-<td style="text-align: left;">Full CRUD including delete/archive (blocked if active leases exist)</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Clients &amp; Inquiries</strong></td>
-<td style="text-align: left;"><code>POST /api/properties/inquiries</code> (rate-limited)</td>
-<td style="text-align: left;">No direct CRM access</td>
-<td style="text-align: left;">View/manage CRM &amp; inquiries</td>
-<td style="text-align: left;">Full CRUD + <code>DELETE</code> (<code>005_rls_delete_policies.sql</code>)</td>
+<td style="text-align: left;">None</td>
+<td style="text-align: left;">View, add, edit, quick-assign</td>
+<td style="text-align: left;">Full access + delete</td>
+<td style="text-align: left;">Full access + delete</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Leases, Invoices &amp; Payments</strong></td>
 <td style="text-align: left;">None</td>
-<td style="text-align: left;">Read own leases/invoices; run checkout &amp; download own receipts</td>
-<td style="text-align: left;">Read/assist org records</td>
-<td style="text-align: left;">Create/update/void/delete leases &amp; invoices</td>
+<td style="text-align: left;">View own leases/invoices, pay &amp; download receipts</td>
+<td style="text-align: left;">View organization records</td>
+<td style="text-align: left;">Create, edit, void, delete</td>
+<td style="text-align: left;">Create, edit, void, delete</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Maintenance Tickets</strong></td>
 <td style="text-align: left;">None</td>
-<td style="text-align: left;">Create tickets &amp; view own requests</td>
-<td style="text-align: left;">View &amp; triage/assign/update org tickets</td>
-<td style="text-align: left;">Full CRUD + <code>DELETE</code> (<code>005_rls_delete_policies.sql</code>)</td>
+<td style="text-align: left;">Submit new tickets &amp; view own</td>
+<td style="text-align: left;">View, triage, assign, resolve</td>
+<td style="text-align: left;">Full access + delete</td>
+<td style="text-align: left;">Full access + delete</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Chat &amp; Realtime</strong></td>
-<td style="text-align: left;">Start &amp; participate in <code>public_inquiry</code> thread via API</td>
-<td style="text-align: left;">Read/insert own <code>tenant_support</code> threads (<code>participant_user_id = auth.uid()</code>)</td>
-<td style="text-align: left;">Read/reply in all org threads (<code>sender_type = 'staff'</code>) &amp; toggle <code>ai_enabled</code></td>
-<td style="text-align: left;">Full staff chat access + AI toggle</td>
+<td style="text-align: left;"><strong>Company Settings &amp; Team</strong></td>
+<td style="text-align: left;">None</td>
+<td style="text-align: left;">Own personal profile only</td>
+<td style="text-align: left;">View team, edit own profile</td>
+<td style="text-align: left;">Edit org settings, invite/update team</td>
+<td style="text-align: left;">All Manager rights + remove team accounts</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Live Chat &amp; AI Toggle</strong></td>
+<td style="text-align: left;">Start public inquiry thread</td>
+<td style="text-align: left;">View &amp; reply in own support thread</td>
+<td style="text-align: left;">Reply in all org chats &amp; toggle AI on/off</td>
+<td style="text-align: left;">Full staff chat + AI toggle</td>
+<td style="text-align: left;">Full staff chat + AI toggle</td>
 </tr>
 </tbody>
 </table>
 <hr />
-<blockquote>
-<p>[!IMPORTANT]
-Self-service profile endpoints (<code>PATCH /api/profiles/me</code>) and database trigger <code>guard_profile_restricted_fields()</code> ensure no user can promote their own <code>role</code> or switch <code>organization_id</code>.</p>
-</blockquote>
+<details>
+<summary><strong>For Developers: How API Middleware &amp; PostgreSQL RLS Work Together</strong></summary>
+<ol>
+<li><strong>API Layer (<code>apps/api/src/middleware/</code>):</strong></li>
+<li><code>authenticate</code> validates the Bearer JWT via <code>supabaseAdmin.auth.getUser(token)</code>, checks <code>profiles.is_active === true</code>, and binds <code>req.auth</code> (<code>userId</code>, <code>email</code>, <code>organizationId</code>, <code>role</code>, <code>accessToken</code>).</li>
+<li><code>requireRoles(...allowedRoles)</code> checks <code>ADMIN_ROLES</code> (<code>['owner', 'manager']</code>), <code>STAFF_ROLES</code> (<code>['owner', 'manager', 'agent']</code>), or <code>['owner']</code> for team deletion and returns HTTP <code>403 FORBIDDEN</code> if unauthorized.</li>
+<li><strong>PostgreSQL Layer (<code>001</code>, <code>003</code>, <code>005</code> migrations):</strong></li>
+<li>User-scoped operations execute through <code>createSupabaseUserClient(auth.accessToken)</code>.</li>
+<li>Security-definer functions <code>public.current_user_org_id()</code> and <code>public.current_user_role()</code> isolate every query to <code>auth.uid()</code>'s organization and role.</li>
+<li><code>guard_profile_restricted_fields()</code> runs <code>BEFORE UPDATE</code> on <code>public.profiles</code> so self-service updates cannot mutate <code>role</code>, <code>organization_id</code>, or <code>is_active</code>.</li>
+</ol>
+</details>
 <hr />
-<p><a href="../a-database-schema/">⬅️ Database Schema</a> | <a href="../c-storage-buckets/">Next ➡️ Storage Buckets &amp; Signed URLs</a></p>
+<p><a href="../a-database-schema/">← What Information Is Stored</a> · <a href="../c-storage-buckets/">Next: Document &amp; Photo Storage →</a></p>
 
 
 
@@ -1606,6 +1645,10 @@ Self-service profile endpoints (<code>PATCH /api/profiles/me</code>) and databas
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
   
+    <div class="md-copyright__highlight">
+      Real Estate AIO Documentation
+    </div>
+  
   
     Made with
     <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
@@ -1627,7 +1670,7 @@ Self-service profile endpoints (<code>PATCH /api/profiles/me</code>) and databas
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>

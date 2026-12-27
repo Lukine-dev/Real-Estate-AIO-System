@@ -6,12 +6,12 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Engineering, architecture, security, API, frontend, and operations documentation for the Real Estate AIO (EstateOS) multi-tenant platform.">
+        <meta name="description" content="Clear, plain-language and engineering documentation for the Real Estate AIO (EstateOS) portfolio management platform.">
       
       
       
       
-        <link rel="prev" href="../03-database-and-security/d-field-encryption/">
+        <link rel="prev" href="../05-frontend-modules/d-realtime-chat-and-ai-concierge/">
       
       
         <link rel="next" href="a-auth-health-and-errors/">
@@ -25,7 +25,7 @@
     
     
       
-        <title>04 — API Reference - Real Estate AIO Documentation</title>
+        <title>API Reference (For Developers) - Real Estate AIO Documentation</title>
       
     
     
@@ -46,10 +46,12 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
       
     
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -67,7 +69,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="amber" data-md-color-accent="amber">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -76,12 +78,25 @@
     <div data-md-component="skip">
       
         
-        <a href="#04-api-reference" class="md-skip">
+        <a href="#api-reference-for-developers" class="md-skip">
           Skip to content
         </a>
       
     </div>
     <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            
+  <div class="dyno-announce-inner">
+    <span>Real Estate AIO Documentation — Written for property teams, clients, and developers.</span>
+    <a href="../06-development-and-deployment/a-local-development/">Quick Start ↗</a>
+  </div>
+
+          </div>
+          
+        </aside>
       
     </div>
     
@@ -112,7 +127,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              04 — API Reference
+              API Reference (For Developers)
             
           </span>
         </div>
@@ -125,7 +140,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="amber" data-md-color-accent="amber"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
     
   
 </form>
@@ -160,6 +175,8 @@
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
       
     </form>
     <div class="md-search__output">
@@ -257,6 +274,8 @@
       
         
       
+        
+      
     
     
     
@@ -283,7 +302,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
+    Getting Started
   
 
     
@@ -305,7 +324,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Overview
+    Getting Started
   
 
           </label>
@@ -327,7 +346,7 @@
   <span class="md-ellipsis">
     
   
-    Platform Features
+    What Real Estate AIO Does
   
 
     
@@ -355,7 +374,35 @@
   <span class="md-ellipsis">
     
   
-    Roles & Personas
+    Who Uses the Platform (Roles)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-overview/c-glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plain-English Glossary
   
 
     
@@ -421,7 +468,7 @@
   <span class="md-ellipsis">
     
   
-    Architecture & Monorepo
+    How the System Works
   
 
     
@@ -443,7 +490,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Architecture & Monorepo
+    How the System Works
   
 
           </label>
@@ -465,7 +512,7 @@
   <span class="md-ellipsis">
     
   
-    Monorepo Structure
+    Project Workspace Layout
   
 
     
@@ -521,7 +568,7 @@
   <span class="md-ellipsis">
     
   
-    Core Data Flows
+    Everyday Workflows & Data Flows
   
 
     
@@ -589,7 +636,7 @@
   <span class="md-ellipsis">
     
   
-    Database & Security
+    Security & Data Protection
   
 
     
@@ -611,7 +658,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Database & Security
+    Security & Data Protection
   
 
           </label>
@@ -633,7 +680,7 @@
   <span class="md-ellipsis">
     
   
-    Database Schema
+    What Information Is Stored
   
 
     
@@ -661,7 +708,7 @@
   <span class="md-ellipsis">
     
   
-    RLS & RBAC Policies
+    Permissions & Tenant Isolation
   
 
     
@@ -689,7 +736,7 @@
   <span class="md-ellipsis">
     
   
-    Storage Buckets & Signed URLs
+    Document & Photo Storage
   
 
     
@@ -717,7 +764,203 @@
   <span class="md-ellipsis">
     
   
-    Field-Level AES-256-GCM Encryption
+    Readable Data Encryption
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../05-frontend-modules/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feature Modules (Frontend)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Feature Modules (Frontend)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-frontend-modules/a-public-site-and-parallax/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Public Showcase & Listings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-frontend-modules/b-team-dashboard-and-property-drawer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Team Dashboard & Property Drawer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-frontend-modules/c-crm-clients-and-tenant-portal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Client CRM & Tenant Portal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-frontend-modules/d-realtime-chat-and-ai-concierge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Live Chat & AI Concierge
   
 
     
@@ -774,7 +1017,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
         
           
           <div class="md-nav__link md-nav__container">
@@ -785,7 +1028,7 @@
   <span class="md-ellipsis">
     
   
-    API Reference
+    API Reference (For Developers)
   
 
     
@@ -796,18 +1039,18 @@
             </a>
             
               
-              <label class="md-nav__link md-nav__link--active" for="__nav_5" id="__nav_5_label" tabindex="">
+              <label class="md-nav__link md-nav__link--active" for="__nav_6" id="__nav_6_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
-    API Reference
+    API Reference (For Developers)
   
 
           </label>
@@ -829,7 +1072,7 @@
   <span class="md-ellipsis">
     
   
-    Auth, Health, Rate Limits & Errors
+    Auth, Health, Limits & Errors
   
 
     
@@ -955,202 +1198,6 @@
       
         
       
-    
-    
-    
-      
-        
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../05-frontend-modules/" class="md-nav__link ">
-              
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Frontend Modules
-  
-
-    
-  </span>
-  
-  
-
-            </a>
-            
-              
-              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Frontend Modules
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../05-frontend-modules/a-public-site-and-parallax/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Public Site & Scroll Parallax
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../05-frontend-modules/b-team-dashboard-and-property-drawer/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Team Dashboard & Property Drawer
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../05-frontend-modules/c-crm-clients-and-tenant-portal/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CRM Clients & Tenant Portal
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../05-frontend-modules/d-realtime-chat-and-ai-concierge/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Realtime Chat & AI Concierge
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
     
@@ -1179,7 +1226,7 @@
   <span class="md-ellipsis">
     
   
-    Development & Deployment
+    Setup & Hosting
   
 
     
@@ -1201,7 +1248,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Development & Deployment
+    Setup & Hosting
   
 
           </label>
@@ -1223,7 +1270,7 @@
   <span class="md-ellipsis">
     
   
-    Local Development Setup
+    Local Quick Start
   
 
     
@@ -1251,7 +1298,7 @@
   <span class="md-ellipsis">
     
   
-    Environment Variables Reference
+    Environment Keys Reference
   
 
     
@@ -1279,7 +1326,7 @@
   <span class="md-ellipsis">
     
   
-    Database Migrations & Encrypted Seeding
+    Database Setup & Sample Data
   
 
     
@@ -1307,7 +1354,7 @@
   <span class="md-ellipsis">
     
   
-    Production Deployment (Vercel, Render, Supabase)
+    Going Live (Vercel, Render & Supabase)
   
 
     
@@ -1335,7 +1382,7 @@
   <span class="md-ellipsis">
     
   
-    Keep-Alive & Operations Guide
+    Keeping the App Awake & Monitoring
   
 
     
@@ -1383,10 +1430,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#contents-in-this-section" class="md-nav__link">
+  <a href="#pages-in-this-section" class="md-nav__link">
     <span class="md-ellipsis">
       
-        📚 Contents in This Section
+        Pages in This Section
       
     </span>
   </a>
@@ -1410,38 +1457,50 @@
 
 
 
-<h1 id="04-api-reference">04 — API Reference<a class="headerlink" href="#04-api-reference" title="Permanent link">&para;</a></h1>
-<p>The Express backend (<code>@real-estate/api</code>) exposes REST endpoints under <code>/api/*</code>, validating inputs with <code>@real-estate/shared</code> Zod schemas and enforcing Supabase JWT authentication, RBAC permissions, sanitization, and rate limiting.</p>
+<h1 id="api-reference-for-developers">API Reference (For Developers)<a class="headerlink" href="#api-reference-for-developers" title="Permanent link">&para;</a></h1>
+<p class="aio-lead">
+Behind every button in the website and dashboard sits our Express backend API—responsible for validating inputs, checking user roles, encrypting sensitive personal fields, and enforcing company boundaries.
+</p>
+
+<div class="aio-summary-box">
+  <strong>Non-technical reader?</strong> Think of an API as a trained concierge desk: the website submits a polite request, the desk verifies who is asking and checks permissions, and only then updates records or hands back approved information.
+</div>
+
 <hr />
-<h2 id="contents-in-this-section">📚 Contents in This Section<a class="headerlink" href="#contents-in-this-section" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Document</th>
-<th style="text-align: left;">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><a href="a-auth-health-and-errors/">Auth, Health, Rate Limits &amp; Errors</a></td>
-<td style="text-align: left;">Middleware stack, <code>/api/health</code>, rate-limit windows, and uniform JSON error format</td>
-</tr>
-<tr>
-<td style="text-align: left;"><a href="b-properties-and-units-api/">Properties &amp; Units API</a></td>
-<td style="text-align: left;">Public listings, viewing inquiry submission, authenticated portfolio &amp; unit CRUD</td>
-</tr>
-<tr>
-<td style="text-align: left;"><a href="c-clients-inquiries-and-leases-api/">Clients, Inquiries &amp; Leases API</a></td>
-<td style="text-align: left;">Encrypted CRM clients, inquiry conversion, quick-assign, and lease synchronization</td>
-</tr>
-<tr>
-<td style="text-align: left;"><a href="d-payments-maintenance-profiles-chat-storage-api/">Payments, Maintenance, Profiles, Chat &amp; Storage API</a></td>
-<td style="text-align: left;">Prototype billing, tickets, self-service profiles/org settings, Realtime chat, and signed storage URLs</td>
-</tr>
-</tbody>
-</table>
+<h2 id="pages-in-this-section">Pages in This Section<a class="headerlink" href="#pages-in-this-section" title="Permanent link">&para;</a></h2>
+<div class="aio-link-list">
+  <a class="aio-link-row" href="a-auth-health-and-errors/">
+    <div>
+      <span class="aio-link-row__title">Auth, Health, Limits & Errors</span>
+      <span class="aio-link-row__desc">How sign-in tokens are verified, why spam rate limits protect forms, and how consistent error messages work.</span>
+    </div>
+    <span class="aio-link-row__arrow">↗</span>
+  </a>
+  <a class="aio-link-row" href="b-properties-and-units-api/">
+    <div>
+      <span class="aio-link-row__title">Properties & Units API</span>
+      <span class="aio-link-row__desc">Public listing endpoints, viewing inquiry intake, and protected property/unit CRUD routes.</span>
+    </div>
+    <span class="aio-link-row__arrow">↗</span>
+  </a>
+  <a class="aio-link-row" href="c-clients-inquiries-and-leases-api/">
+    <div>
+      <span class="aio-link-row__title">Clients, Inquiries & Leases API</span>
+      <span class="aio-link-row__desc">Encrypted CRM contacts, inquiry-to-client conversion, quick-assign, and lease state syncing.</span>
+    </div>
+    <span class="aio-link-row__arrow">↗</span>
+  </a>
+  <a class="aio-link-row" href="d-payments-maintenance-profiles-chat-storage-api/">
+    <div>
+      <span class="aio-link-row__title">Payments, Maintenance, Profiles, Chat & Storage API</span>
+      <span class="aio-link-row__desc">Simulated checkouts & receipts, repair tickets, self-service settings, AI chat, and expiring storage links.</span>
+    </div>
+    <span class="aio-link-row__arrow">↗</span>
+  </a>
+</div>
+
 <hr />
-<p><a href="../03-database-and-security/d-field-encryption/">⬅️ Field-Level Encryption</a> | <a href="a-auth-health-and-errors/">Next ➡️ Auth, Health, Rate Limits &amp; Errors</a></p>
+<p><a href="../05-frontend-modules/d-realtime-chat-and-ai-concierge/">← Live Chat &amp; AI Concierge</a> · <a href="a-auth-health-and-errors/">Next: Auth, Health, Limits &amp; Errors →</a></p>
 
 
 
@@ -1476,6 +1535,10 @@
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
   
+    <div class="md-copyright__highlight">
+      Real Estate AIO Documentation
+    </div>
+  
   
     Made with
     <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
@@ -1497,7 +1560,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "content.code.copy", "search.suggest", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>

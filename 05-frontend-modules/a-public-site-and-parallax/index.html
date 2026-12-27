@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Engineering, architecture, security, API, frontend, and operations documentation for the Real Estate AIO (EstateOS) multi-tenant platform.">
+        <meta name="description" content="Clear, plain-language and engineering documentation for the Real Estate AIO (EstateOS) portfolio management platform.">
       
       
       
@@ -25,7 +25,7 @@
     
     
       
-        <title>Public Site & Scroll Parallax - Real Estate AIO Documentation</title>
+        <title>Public Showcase & Listings - Real Estate AIO Documentation</title>
       
     
     
@@ -46,10 +46,12 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
       
     
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -67,7 +69,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="amber" data-md-color-accent="amber">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -76,12 +78,25 @@
     <div data-md-component="skip">
       
         
-        <a href="#public-site-scroll-parallax" class="md-skip">
+        <a href="#public-showcase-listings" class="md-skip">
           Skip to content
         </a>
       
     </div>
     <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            
+  <div class="dyno-announce-inner">
+    <span>Real Estate AIO Documentation — Written for property teams, clients, and developers.</span>
+    <a href="../../06-development-and-deployment/a-local-development/">Quick Start ↗</a>
+  </div>
+
+          </div>
+          
+        </aside>
       
     </div>
     
@@ -112,7 +127,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Public Site & Scroll Parallax
+              Public Showcase & Listings
             
           </span>
         </div>
@@ -125,7 +140,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="amber" data-md-color-accent="amber"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
     
   
 </form>
@@ -160,6 +175,8 @@
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
       
     </form>
     <div class="md-search__output">
@@ -257,6 +274,8 @@
       
         
       
+        
+      
     
     
     
@@ -283,7 +302,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
+    Getting Started
   
 
     
@@ -305,7 +324,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Overview
+    Getting Started
   
 
           </label>
@@ -327,7 +346,7 @@
   <span class="md-ellipsis">
     
   
-    Platform Features
+    What Real Estate AIO Does
   
 
     
@@ -355,7 +374,35 @@
   <span class="md-ellipsis">
     
   
-    Roles & Personas
+    Who Uses the Platform (Roles)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-overview/c-glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plain-English Glossary
   
 
     
@@ -421,7 +468,7 @@
   <span class="md-ellipsis">
     
   
-    Architecture & Monorepo
+    How the System Works
   
 
     
@@ -443,7 +490,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Architecture & Monorepo
+    How the System Works
   
 
           </label>
@@ -465,7 +512,7 @@
   <span class="md-ellipsis">
     
   
-    Monorepo Structure
+    Project Workspace Layout
   
 
     
@@ -521,7 +568,7 @@
   <span class="md-ellipsis">
     
   
-    Core Data Flows
+    Everyday Workflows & Data Flows
   
 
     
@@ -589,7 +636,7 @@
   <span class="md-ellipsis">
     
   
-    Database & Security
+    Security & Data Protection
   
 
     
@@ -611,7 +658,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Database & Security
+    Security & Data Protection
   
 
           </label>
@@ -633,7 +680,7 @@
   <span class="md-ellipsis">
     
   
-    Database Schema
+    What Information Is Stored
   
 
     
@@ -661,7 +708,7 @@
   <span class="md-ellipsis">
     
   
-    RLS & RBAC Policies
+    Permissions & Tenant Isolation
   
 
     
@@ -689,7 +736,7 @@
   <span class="md-ellipsis">
     
   
-    Storage Buckets & Signed URLs
+    Document & Photo Storage
   
 
     
@@ -717,7 +764,261 @@
   <span class="md-ellipsis">
     
   
-    Field-Level AES-256-GCM Encryption
+    Readable Data Encryption
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feature Modules (Frontend)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Feature Modules (Frontend)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Public Showcase & Listings
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Public Showcase & Listings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-visitors-experience" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Visitors Experience
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../b-team-dashboard-and-property-drawer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Team Dashboard & Property Drawer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../c-crm-clients-and-tenant-portal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Client CRM & Tenant Portal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../d-realtime-chat-and-ai-concierge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Live Chat & AI Concierge
   
 
     
@@ -774,7 +1075,7 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -785,7 +1086,7 @@
   <span class="md-ellipsis">
     
   
-    API Reference
+    API Reference (For Developers)
   
 
     
@@ -796,18 +1097,18 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
-    API Reference
+    API Reference (For Developers)
   
 
           </label>
@@ -829,7 +1130,7 @@
   <span class="md-ellipsis">
     
   
-    Auth, Health, Rate Limits & Errors
+    Auth, Health, Limits & Errors
   
 
     
@@ -938,282 +1239,6 @@
       
   
   
-    
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-        
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../" class="md-nav__link ">
-              
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Frontend Modules
-  
-
-    
-  </span>
-  
-  
-
-            </a>
-            
-              
-              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_6">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Frontend Modules
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
-              
-                
-  
-  
-    
-  
-  
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Public Site & Scroll Parallax
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Public Site & Scroll Parallax
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#public-routes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🗺️ Public Routes
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#apple-style-scroll-linked-hero-scrollparallaxtour" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🎞️ Apple-Style Scroll-Linked Hero (&lt;ScrollParallaxTour /&gt;)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#light-toned-architectural-showcase-homepagetsx" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🎨 Light-Toned Architectural Showcase (HomePage.tsx)
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../b-team-dashboard-and-property-drawer/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Team Dashboard & Property Drawer
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../c-crm-clients-and-tenant-portal/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CRM Clients & Tenant Portal
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../d-realtime-chat-and-ai-concierge/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Realtime Chat & AI Concierge
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
   
   
     
@@ -1259,7 +1284,7 @@
   <span class="md-ellipsis">
     
   
-    Development & Deployment
+    Setup & Hosting
   
 
     
@@ -1281,7 +1306,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Development & Deployment
+    Setup & Hosting
   
 
           </label>
@@ -1303,7 +1328,7 @@
   <span class="md-ellipsis">
     
   
-    Local Development Setup
+    Local Quick Start
   
 
     
@@ -1331,7 +1356,7 @@
   <span class="md-ellipsis">
     
   
-    Environment Variables Reference
+    Environment Keys Reference
   
 
     
@@ -1359,7 +1384,7 @@
   <span class="md-ellipsis">
     
   
-    Database Migrations & Encrypted Seeding
+    Database Setup & Sample Data
   
 
     
@@ -1387,7 +1412,7 @@
   <span class="md-ellipsis">
     
   
-    Production Deployment (Vercel, Render, Supabase)
+    Going Live (Vercel, Render & Supabase)
   
 
     
@@ -1415,7 +1440,7 @@
   <span class="md-ellipsis">
     
   
-    Keep-Alive & Operations Guide
+    Keeping the App Awake & Monitoring
   
 
     
@@ -1463,32 +1488,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#public-routes" class="md-nav__link">
+  <a href="#what-visitors-experience" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🗺️ Public Routes
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#apple-style-scroll-linked-hero-scrollparallaxtour" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🎞️ Apple-Style Scroll-Linked Hero (&lt;ScrollParallaxTour /&gt;)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#light-toned-architectural-showcase-homepagetsx" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🎨 Light-Toned Architectural Showcase (HomePage.tsx)
+        What Visitors Experience
       
     </span>
   </a>
@@ -1512,59 +1515,55 @@
 
 
 
-<h1 id="public-site-scroll-parallax">Public Site &amp; Scroll Parallax<a class="headerlink" href="#public-site-scroll-parallax" title="Permanent link">&para;</a></h1>
-<p>The public experience runs inside <code>PublicLayout.tsx</code> and connects unauthenticated visitors directly to live <code>published</code> listings and viewing inquiry intake.</p>
+<h1 id="public-showcase-listings">Public Showcase &amp; Listings<a class="headerlink" href="#public-showcase-listings" title="Permanent link">&para;</a></h1>
+<p class="aio-lead">
+First impressions count in real estate. The public website greets prospective buyers and renters with an interactive architectural tour as they scroll, followed by bright showcase cards and a live listing catalogue.
+</p>
+
 <hr />
-<h2 id="public-routes">🗺️ Public Routes<a class="headerlink" href="#public-routes" title="Permanent link">&para;</a></h2>
+<h2 id="what-visitors-experience">What Visitors Experience<a class="headerlink" href="#what-visitors-experience" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Interactive Scroll Walkthrough (<code>/</code>):</strong></li>
+<li>As visitors scroll down the welcome screen, the camera glides smoothly through a dusk residence using 418 pre-rendered architectural frames—without requiring heavy 3D plugins or slowing down mobile phones.</li>
+<li>Glass-style room highlights appear gently along the way (<em>01 — Double-Height Living</em>, <em>02 — Open Travertine Kitchen</em>, <em>03 — Private Dusk Terrace</em>), along with a quick <strong>Skip to Listings</strong> option and full accessibility support if a visitor prefers reduced motion.</li>
+<li><strong>Architectural Value Showcase:</strong></li>
+<li>Below the hero, curated photography paired with bright white-and-gold editorial cards explains how your agency streamlines leasing, tenant care, and concierge support.</li>
+<li><strong>Live Property Search &amp; Quick-View (<code>/properties</code>, <code>/properties/:slug</code>):</strong></li>
+<li>Pulls only <code>Published</code> listings from your portfolio—draft and archived buildings remain private.</li>
+<li>Visitors filter by keyword, rental vs. sale, or property type, preview listings in a slide-over quick-view drawer, inspect unit availability, and submit a <strong>Viewing Request</strong> directly to your team.</li>
+</ol>
+<hr />
+<details>
+<summary><strong>For Developers: Public Routes, Components &amp; Assets (apps/web)</strong></summary>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Route</th>
-<th style="text-align: left;">Component</th>
-<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Item</th>
+<th style="text-align: left;">Location / Detail</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>/</code></td>
-<td style="text-align: left;"><code>HomePage.tsx</code></td>
-<td style="text-align: left;">Full landing experience: scroll-linked hero, architectural showcase, live portfolio grid, and floating chat widget</td>
+<td style="text-align: left;"><strong>Routes</strong></td>
+<td style="text-align: left;"><code>/</code> (<code>HomePage.tsx</code>), <code>/properties</code> (<code>PropertiesPage.tsx</code>), <code>/properties/:slug</code> (<code>PropertyDetailPage.tsx</code>), <code>/login</code> (<code>LoginPage.tsx</code>)</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>/properties</code></td>
-<td style="text-align: left;"><code>PropertiesPage.tsx</code></td>
-<td style="text-align: left;">Searchable, filterable catalogue of published rentals &amp; sales</td>
+<td style="text-align: left;"><strong>Layout Shell</strong></td>
+<td style="text-align: left;"><code>apps/web/src/layouts/PublicLayout.tsx</code></td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>/properties/:slug</code></td>
-<td style="text-align: left;"><code>PropertyDetailPage.tsx</code></td>
-<td style="text-align: left;">Listing detail view, gallery, specs, available units, and rate-limited inquiry form</td>
+<td style="text-align: left;"><strong>Scroll Parallax Hero</strong></td>
+<td style="text-align: left;"><code>apps/web/src/components/home/ScrollParallaxTour.tsx</code> (<code>TOTAL_FRAMES = 418</code>, WebP sequence in <code>apps/web/public/frames/house-tour/frame_0001.webp</code> .. <code>frame_0418.webp</code>, progressive preload + <code>useScroll</code>/<code>useSpring</code>, DPR capped at <code>1.5</code>, respects <code>useReducedMotion()</code>)</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>/login</code></td>
-<td style="text-align: left;"><code>LoginPage.tsx</code></td>
-<td style="text-align: left;">Supabase Auth sign-in redirecting users to <code>/dashboard</code> or <code>/portal</code> based on <code>profiles.role</code></td>
+<td style="text-align: left;"><strong>Live Featured Query</strong></td>
+<td style="text-align: left;"><code>GET /api/properties/public?limit=6</code> via TanStack Query (<code>portfolioKeys.propertiesList({ view: 'landing-featured' })</code>)</td>
 </tr>
 </tbody>
 </table>
+</details>
 <hr />
-<h2 id="apple-style-scroll-linked-hero-scrollparallaxtour">🎞️ Apple-Style Scroll-Linked Hero (<code>&lt;ScrollParallaxTour /&gt;</code>)<a class="headerlink" href="#apple-style-scroll-linked-hero-scrollparallaxtour" title="Permanent link">&para;</a></h2>
-<p>Implemented in <code>apps/web/src/components/home/ScrollParallaxTour.tsx</code>:</p>
-<ul>
-<li><strong>418 WebP Frame Sequence:</strong> Scrubs <code>apps/web/public/frames/house-tour/frame_0001.webp</code> through <code>frame_0418.webp</code> (<code>TOTAL_FRAMES = 418</code>) rendered onto a viewport-sticky <code>&lt;canvas&gt;</code> with DPR capped up to <code>1.5</code> and <code>object-cover</code> aspect-ratio math.</li>
-<li><strong>Immediate Mount &amp; Progressive Preload:</strong> Draws <code>frame_0001.webp</code> immediately on mount, preloads every 4th frame first for fast scrubbing, then fills remaining frames smoothly in the background.</li>
-<li><strong>Smooth Motion Mapping:</strong> Maps <code>useScroll</code> progress (<code>0 → 1</code>) through Framer Motion <code>useSpring</code> to frame indices while revealing glassmorphic room callouts at three scroll bands (<code>20%–40% Double-Height Living</code>, <code>45%–68% Open Travertine Kitchen</code>, <code>72%–95% Private Dusk Terrace</code>).</li>
-<li><strong>Accessibility:</strong> Detects <code>prefers-reduced-motion</code> via <code>useReducedMotion()</code> and switches cleanly to a static hero with immediate search &amp; CTAs.</li>
-</ul>
-<hr />
-<h2 id="light-toned-architectural-showcase-homepagetsx">🎨 Light-Toned Architectural Showcase (<code>HomePage.tsx</code>)<a class="headerlink" href="#light-toned-architectural-showcase-homepagetsx" title="Permanent link">&para;</a></h2>
-<p>Below the parallax hero, <code>HomePage.tsx</code> transitions into a warm, editorial light palette (<code>#F6F7F9</code> base with <code>#111318</code> ink, white cards, and warm gold accents):</p>
-<ul>
-<li><strong>Static Architectural Photography:</strong> Replaces heavy runtime 3D canvases with curated architectural imagery (<code>showcase-towers.jpg</code>, <code>showcase-villa.jpg</code>, etc.) paired with white/gold highlight cards describing the platform's management and concierge capabilities.</li>
-<li><strong>Live Portfolio Grid + Quick-View Drawer:</strong> Queries <code>GET /api/properties/public?limit=6</code> via TanStack Query (<code>portfolioKeys.propertiesList({ view: 'landing-featured' })</code>) and opens an interactive preview <code>&lt;Drawer&gt;</code> before navigating to <code>/properties/:slug</code>.</li>
-</ul>
-<hr />
-<p><a href="../">⬅️ Section Index</a> | <a href="../b-team-dashboard-and-property-drawer/">Next ➡️ Team Dashboard &amp; Property Drawer</a></p>
+<p><a href="../">← Feature Modules</a> · <a href="../b-team-dashboard-and-property-drawer/">Next: Team Dashboard &amp; Property Drawer →</a></p>
 
 
 
@@ -1599,6 +1598,10 @@
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
   
+    <div class="md-copyright__highlight">
+      Real Estate AIO Documentation
+    </div>
+  
   
     Made with
     <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
@@ -1620,7 +1623,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>

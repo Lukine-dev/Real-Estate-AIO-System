@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Engineering, architecture, security, API, frontend, and operations documentation for the Real Estate AIO (EstateOS) multi-tenant platform.">
+        <meta name="description" content="Clear, plain-language and engineering documentation for the Real Estate AIO (EstateOS) portfolio management platform.">
       
       
       
@@ -46,10 +46,12 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
       
     
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -67,7 +69,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="amber" data-md-color-accent="amber">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -82,6 +84,19 @@
       
     </div>
     <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            
+  <div class="dyno-announce-inner">
+    <span>Real Estate AIO Documentation — Written for property teams, clients, and developers.</span>
+    <a href="../../06-development-and-deployment/a-local-development/">Quick Start ↗</a>
+  </div>
+
+          </div>
+          
+        </aside>
       
     </div>
     
@@ -125,7 +140,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="amber" data-md-color-accent="amber"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
     
   
 </form>
@@ -160,6 +175,8 @@
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
       
     </form>
     <div class="md-search__output">
@@ -257,6 +274,8 @@
       
         
       
+        
+      
     
     
     
@@ -283,7 +302,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
+    Getting Started
   
 
     
@@ -305,7 +324,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Overview
+    Getting Started
   
 
           </label>
@@ -327,7 +346,7 @@
   <span class="md-ellipsis">
     
   
-    Platform Features
+    What Real Estate AIO Does
   
 
     
@@ -355,7 +374,35 @@
   <span class="md-ellipsis">
     
   
-    Roles & Personas
+    Who Uses the Platform (Roles)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-overview/c-glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plain-English Glossary
   
 
     
@@ -421,7 +468,7 @@
   <span class="md-ellipsis">
     
   
-    Architecture & Monorepo
+    How the System Works
   
 
     
@@ -443,7 +490,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Architecture & Monorepo
+    How the System Works
   
 
           </label>
@@ -465,7 +512,7 @@
   <span class="md-ellipsis">
     
   
-    Monorepo Structure
+    Project Workspace Layout
   
 
     
@@ -521,7 +568,7 @@
   <span class="md-ellipsis">
     
   
-    Core Data Flows
+    Everyday Workflows & Data Flows
   
 
     
@@ -589,7 +636,7 @@
   <span class="md-ellipsis">
     
   
-    Database & Security
+    Security & Data Protection
   
 
     
@@ -611,7 +658,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Database & Security
+    Security & Data Protection
   
 
           </label>
@@ -633,7 +680,7 @@
   <span class="md-ellipsis">
     
   
-    Database Schema
+    What Information Is Stored
   
 
     
@@ -661,7 +708,7 @@
   <span class="md-ellipsis">
     
   
-    RLS & RBAC Policies
+    Permissions & Tenant Isolation
   
 
     
@@ -689,7 +736,7 @@
   <span class="md-ellipsis">
     
   
-    Storage Buckets & Signed URLs
+    Document & Photo Storage
   
 
     
@@ -717,7 +764,289 @@
   <span class="md-ellipsis">
     
   
-    Field-Level AES-256-GCM Encryption
+    Readable Data Encryption
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feature Modules (Frontend)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Feature Modules (Frontend)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../a-public-site-and-parallax/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Public Showcase & Listings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Team Dashboard & Property Drawer
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Team Dashboard & Property Drawer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#key-workspace-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Workspace Tools
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Key Workspace Tools">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#authenticated-staff-routes-protectedroute-owner-manager-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authenticated Staff Routes (ProtectedRoute → ['owner', 'manager', 'agent'])
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#drawer-cache-correlation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Drawer &amp; Cache Correlation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../c-crm-clients-and-tenant-portal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Client CRM & Tenant Portal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../d-realtime-chat-and-ai-concierge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Live Chat & AI Concierge
   
 
     
@@ -774,7 +1103,7 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -785,7 +1114,7 @@
   <span class="md-ellipsis">
     
   
-    API Reference
+    API Reference (For Developers)
   
 
     
@@ -796,18 +1125,18 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
-    API Reference
+    API Reference (For Developers)
   
 
           </label>
@@ -829,7 +1158,7 @@
   <span class="md-ellipsis">
     
   
-    Auth, Health, Rate Limits & Errors
+    Auth, Health, Limits & Errors
   
 
     
@@ -938,282 +1267,6 @@
       
   
   
-    
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-        
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../" class="md-nav__link ">
-              
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Frontend Modules
-  
-
-    
-  </span>
-  
-  
-
-            </a>
-            
-              
-              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_6">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Frontend Modules
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../a-public-site-and-parallax/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Public Site & Scroll Parallax
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-    
-  
-  
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Team Dashboard & Property Drawer
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Team Dashboard & Property Drawer
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#dashboard-routes-appswebsrcapptsx" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🧭 Dashboard Routes (apps/web/src/App.tsx)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#unified-propertydrawer-featuresdashboardpropertydrawertsx" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🪟 Unified &lt;PropertyDrawer /&gt; (features/dashboard/PropertyDrawer.tsx)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#shared-query-cache-correlation-libquerykeysts" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🔁 Shared Query Cache Correlation (lib/queryKeys.ts)
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../c-crm-clients-and-tenant-portal/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CRM Clients & Tenant Portal
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../d-realtime-chat-and-ai-concierge/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Realtime Chat & AI Concierge
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
   
   
     
@@ -1259,7 +1312,7 @@
   <span class="md-ellipsis">
     
   
-    Development & Deployment
+    Setup & Hosting
   
 
     
@@ -1281,7 +1334,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Development & Deployment
+    Setup & Hosting
   
 
           </label>
@@ -1303,7 +1356,7 @@
   <span class="md-ellipsis">
     
   
-    Local Development Setup
+    Local Quick Start
   
 
     
@@ -1331,7 +1384,7 @@
   <span class="md-ellipsis">
     
   
-    Environment Variables Reference
+    Environment Keys Reference
   
 
     
@@ -1359,7 +1412,7 @@
   <span class="md-ellipsis">
     
   
-    Database Migrations & Encrypted Seeding
+    Database Setup & Sample Data
   
 
     
@@ -1387,7 +1440,7 @@
   <span class="md-ellipsis">
     
   
-    Production Deployment (Vercel, Render, Supabase)
+    Going Live (Vercel, Render & Supabase)
   
 
     
@@ -1415,7 +1468,7 @@
   <span class="md-ellipsis">
     
   
-    Keep-Alive & Operations Guide
+    Keeping the App Awake & Monitoring
   
 
     
@@ -1463,35 +1516,41 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#dashboard-routes-appswebsrcapptsx" class="md-nav__link">
+  <a href="#key-workspace-tools" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🧭 Dashboard Routes (apps/web/src/App.tsx)
+        Key Workspace Tools
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Key Workspace Tools">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#authenticated-staff-routes-protectedroute-owner-manager-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authenticated Staff Routes (ProtectedRoute → ['owner', 'manager', 'agent'])
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#unified-propertydrawer-featuresdashboardpropertydrawertsx" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#drawer-cache-correlation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🪟 Unified &lt;PropertyDrawer /&gt; (features/dashboard/PropertyDrawer.tsx)
+        Drawer &amp; Cache Correlation
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#shared-query-cache-correlation-libquerykeysts" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🔁 Shared Query Cache Correlation (lib/queryKeys.ts)
-      
-    </span>
-  </a>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1513,112 +1572,46 @@
 
 
 <h1 id="team-dashboard-unified-property-drawer">Team Dashboard &amp; Unified Property Drawer<a class="headerlink" href="#team-dashboard-unified-property-drawer" title="Permanent link">&para;</a></h1>
-<p>Authenticated staff (<code>owner</code>, <code>manager</code>, <code>agent</code>) operate inside <code>DashboardLayout.tsx</code>, guarded by <code>&lt;ProtectedRoute&gt;</code>.</p>
+<p class="aio-lead">
+Staff members never need to hunt through five different popups to manage a building. Creating listings, editing prices, uploading photos, adding apartments, and assigning residents all happen inside one streamlined slide-over drawer.
+</p>
+
+<div class="aio-summary-box">
+  <strong>Why it feels effortless:</strong> Everything stays connected in real time—updating a unit or assigning a tenant refreshes occupancy counters, client chips, and table badges everywhere at once without hitting refresh.
+</div>
+
 <hr />
-<h2 id="dashboard-routes-appswebsrcapptsx">🧭 Dashboard Routes (<code>apps/web/src/App.tsx</code>)<a class="headerlink" href="#dashboard-routes-appswebsrcapptsx" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Route</th>
-<th style="text-align: left;">Feature Page</th>
-<th style="text-align: left;">Key Capabilities</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>/dashboard</code></td>
-<td style="text-align: left;"><code>DashboardOverviewPage.tsx</code></td>
-<td style="text-align: left;">Portfolio KPIs, occupancy overview, recent activity</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>/dashboard/properties</code></td>
-<td style="text-align: left;"><code>DashboardPropertiesPage.tsx</code></td>
-<td style="text-align: left;">Grid/Table view toggle, search/status filters, linked client chips, opens <code>&lt;PropertyDrawer /&gt;</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>/dashboard/properties/:id</code></td>
-<td style="text-align: left;"><code>DashboardPropertyDetailPage.tsx</code></td>
-<td style="text-align: left;">Direct URL detail view synchronized with the same property payload</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>/dashboard/properties/:id/units</code></td>
-<td style="text-align: left;"><code>PropertyUnitsPage.tsx</code></td>
-<td style="text-align: left;">Standalone property units view</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>/dashboard/clients</code></td>
-<td style="text-align: left;"><code>DashboardClientsPage.tsx</code></td>
-<td style="text-align: left;">Encrypted CRM directory with Property/Residence column</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>/dashboard/inquiries</code></td>
-<td style="text-align: left;"><code>DashboardInquiriesPage.tsx</code></td>
-<td style="text-align: left;">Viewing inquiry pipeline &amp; one-click conversion to CRM Client</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>/dashboard/leases</code></td>
-<td style="text-align: left;"><code>DashboardLeasesPage.tsx</code></td>
-<td style="text-align: left;">Lease contracts, private <code>lease-docs</code> uploads &amp; signed previews</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>/dashboard/invoices</code></td>
-<td style="text-align: left;"><code>DashboardInvoicesPage.tsx</code></td>
-<td style="text-align: left;">Create/void invoices and status filtering</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>/dashboard/payments</code></td>
-<td style="text-align: left;"><code>DashboardPaymentsPage.tsx</code></td>
-<td style="text-align: left;">Organization transaction log &amp; receipts</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>/dashboard/maintenance</code></td>
-<td style="text-align: left;"><code>DashboardMaintenancePage.tsx</code></td>
-<td style="text-align: left;">Triage, assign, and resolve tenant maintenance tickets</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>/dashboard/team</code></td>
-<td style="text-align: left;"><code>DashboardTeamPage.tsx</code></td>
-<td style="text-align: left;">Admin invites, role switches, activation toggles (<code>owner</code>/<code>manager</code>)</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>/dashboard/chat</code></td>
-<td style="text-align: left;"><code>DashboardChatPage.tsx</code></td>
-<td style="text-align: left;">Staff inbox with live <code>ai_enabled</code> toggle &amp; Realtime replies</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>/dashboard/settings</code></td>
-<td style="text-align: left;"><code>OrgSettingsPage.tsx</code></td>
-<td style="text-align: left;">Self-service organization branding, logo upload (<code>org-logos</code>), currency, public JSONB settings</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>/dashboard/profile</code></td>
-<td style="text-align: left;"><code>ProfileSettingsPage.tsx</code></td>
-<td style="text-align: left;">Staff self-service profile, avatar, and notification preferences</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="unified-propertydrawer-featuresdashboardpropertydrawertsx">🪟 Unified <code>&lt;PropertyDrawer /&gt;</code> (<code>features/dashboard/PropertyDrawer.tsx</code>)<a class="headerlink" href="#unified-propertydrawer-featuresdashboardpropertydrawertsx" title="Permanent link">&para;</a></h2>
-<p>Property Create, View, Edit, Unit CRUD, Client Assignment, Archive, and Delete actions are consolidated into one slide-over <code>&lt;PropertyDrawer /&gt;</code>:</p>
+<h2 id="key-workspace-tools">Key Workspace Tools<a class="headerlink" href="#key-workspace-tools" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Stale State Prevention:</strong> Resets React Hook Form defaults cleanly via <code>useEffect</code> whenever the drawer opens or the active <code>property.id</code> changes, normalizing nullable database values so edit forms never stall.</li>
-<li><strong>Sticky Action Header:</strong> Status badge, quick <strong>Publish / Unpublish</strong> toggle, <code>Edit / Save</code> toggle, and inline confirmation for <strong>Delete</strong> (with <strong>Archive</strong> offered immediately if active leases block deletion).</li>
-<li><strong>Three Coordinated Tabs:</strong></li>
-<li><strong>Overview &amp; Details:</strong> Slug auto-generation, specs, amenities, and direct signed uploads to <code>property-images</code>.</li>
-<li><strong>Units:</strong> Inline unit creation, rent/status updates (<code>vacant</code>, <code>occupied</code>, <code>reserved</code>, <code>maintenance</code>), and deletion guards.</li>
-<li><strong>Clients &amp; Occupants:</strong> Displays linked occupants grouped with lease status and triggers <code>&lt;QuickAssignModal /&gt;</code> inline.</li>
+<li><strong>Switchable Portfolio View:</strong> Browse properties as visual photo cards or switch to a compact operations table with search, status filters (<code>Draft</code>, <code>Published</code>, <code>Leased</code>, <code>Sold</code>, <code>Archived</code>), and occupant chips.</li>
+<li><strong>One Unified Slide-Over Drawer:</strong></li>
+<li><strong>Overview &amp; Details:</strong> Auto-generates clean website links from the property title, uploads cover and gallery images, and toggles <strong>Publish / Unpublish</strong> in one click.</li>
+<li><strong>Units Manager:</strong> Add, update, or delete apartments (<code>Vacant</code>, <code>Occupied</code>, <code>Reserved</code>, <code>Maintenance</code>) without leaving the property. For standalone houses or land lots without sub-units, you can assign a client directly.</li>
+<li><strong>Clients &amp; Occupants:</strong> View every tenant or buyer linked to the property and assign someone new inline.</li>
+<li><strong>Safe Actions:</strong> Destructive actions confirm clearly first, prevent double-clicks while saving, and suggest <strong>Archive</strong> if active leases prevent deletion.</li>
 </ul>
 <hr />
-<h2 id="shared-query-cache-correlation-libquerykeysts">🔁 Shared Query Cache Correlation (<code>lib/queryKeys.ts</code>)<a class="headerlink" href="#shared-query-cache-correlation-libquerykeysts" title="Permanent link">&para;</a></h2>
-<p>Every property, unit, client, inquiry, or lease mutation invokes <code>invalidatePortfolioQueries(queryClient, { propertyId, clientId })</code>, simultaneously refreshing:</p>
+<details>
+<summary><strong>For Developers: Dashboard Routes, Drawer Architecture &amp; Cache Keys</strong></summary>
+<h3 id="authenticated-staff-routes-protectedroute-owner-manager-agent">Authenticated Staff Routes (<code>ProtectedRoute</code> → <code>['owner', 'manager', 'agent']</code>)<a class="headerlink" href="#authenticated-staff-routes-protectedroute-owner-manager-agent" title="Permanent link">&para;</a></h3>
 <ul>
-<li><code>['properties']</code> and <code>['properties', propertyId]</code></li>
-<li><code>['units', propertyId]</code> (or <code>['units']</code>)</li>
-<li><code>['clients']</code> and <code>['clients', clientId]</code></li>
-<li><code>['leases']</code> and <code>['inquiries']</code></li>
+<li><code>/dashboard</code> (<code>DashboardOverviewPage.tsx</code>)</li>
+<li><code>/dashboard/properties</code> (<code>DashboardPropertiesPage.tsx</code> + <code>PropertyDrawer.tsx</code>)</li>
+<li><code>/dashboard/properties/:id</code> (<code>DashboardPropertyDetailPage.tsx</code>)</li>
+<li><code>/dashboard/properties/:id/units</code> (<code>PropertyUnitsPage.tsx</code>)</li>
+<li><code>/dashboard/clients</code> (<code>DashboardClientsPage.tsx</code>) · <code>/dashboard/inquiries</code> (<code>DashboardInquiriesPage.tsx</code>)</li>
+<li><code>/dashboard/leases</code> (<code>DashboardLeasesPage.tsx</code>) · <code>/dashboard/invoices</code> (<code>DashboardInvoicesPage.tsx</code>) · <code>/dashboard/payments</code> (<code>DashboardPaymentsPage.tsx</code>)</li>
+<li><code>/dashboard/maintenance</code> (<code>DashboardMaintenancePage.tsx</code>) · <code>/dashboard/chat</code> (<code>DashboardChatPage.tsx</code>)</li>
+<li><code>/dashboard/team</code> (<code>DashboardTeamPage.tsx</code>) · <code>/dashboard/settings</code> (<code>OrgSettingsPage.tsx</code>) · <code>/dashboard/profile</code> (<code>ProfileSettingsPage.tsx</code>)</li>
 </ul>
+<h3 id="drawer-cache-correlation">Drawer &amp; Cache Correlation<a class="headerlink" href="#drawer-cache-correlation" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong><code>PropertyDrawer.tsx</code>:</strong> Consolidates <code>create | view | edit</code> modes, runs <code>form.reset(...)</code> inside <code>useEffect</code> whenever the drawer opens or <code>selectedProperty.id</code> changes, and normalizes nullable fields cleanly for React Hook Form + Zod.</li>
+<li><strong><code>invalidatePortfolioQueries</code> (<code>apps/web/src/lib/queryKeys.ts</code>):</strong> After any property, unit, client, inquiry, or lease mutation, simultaneously invalidates <code>['properties']</code>, <code>['properties', propertyId]</code>, <code>['units', propertyId]</code>, <code>['clients']</code>, <code>['clients', clientId]</code>, <code>['leases']</code>, and <code>['inquiries']</code>.</li>
+</ul>
+</details>
 <hr />
-<p><a href="../a-public-site-and-parallax/">⬅️ Public Site &amp; Scroll Parallax</a> | <a href="../c-crm-clients-and-tenant-portal/">Next ➡️ CRM Clients &amp; Tenant Portal</a></p>
+<p><a href="../a-public-site-and-parallax/">← Public Showcase &amp; Listings</a> · <a href="../c-crm-clients-and-tenant-portal/">Next: Client CRM &amp; Tenant Portal →</a></p>
 
 
 
@@ -1653,6 +1646,10 @@
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
   
+    <div class="md-copyright__highlight">
+      Real Estate AIO Documentation
+    </div>
+  
   
     Made with
     <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
@@ -1674,7 +1671,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>

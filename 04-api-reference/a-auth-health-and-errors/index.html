@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Engineering, architecture, security, API, frontend, and operations documentation for the Real Estate AIO (EstateOS) multi-tenant platform.">
+        <meta name="description" content="Clear, plain-language and engineering documentation for the Real Estate AIO (EstateOS) portfolio management platform.">
       
       
       
@@ -25,7 +25,7 @@
     
     
       
-        <title>Auth, Health, Rate Limits & Errors - Real Estate AIO Documentation</title>
+        <title>Auth, Health, Limits & Errors - Real Estate AIO Documentation</title>
       
     
     
@@ -46,10 +46,12 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
       
     
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -67,7 +69,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="amber" data-md-color-accent="amber">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -76,12 +78,25 @@
     <div data-md-component="skip">
       
         
-        <a href="#auth-health-rate-limits-errors" class="md-skip">
+        <a href="#auth-health-limits-errors" class="md-skip">
           Skip to content
         </a>
       
     </div>
     <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            
+  <div class="dyno-announce-inner">
+    <span>Real Estate AIO Documentation — Written for property teams, clients, and developers.</span>
+    <a href="../../06-development-and-deployment/a-local-development/">Quick Start ↗</a>
+  </div>
+
+          </div>
+          
+        </aside>
       
     </div>
     
@@ -112,7 +127,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Auth, Health, Rate Limits & Errors
+              Auth, Health, Limits & Errors
             
           </span>
         </div>
@@ -125,7 +140,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="amber" data-md-color-accent="amber"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
     
   
 </form>
@@ -160,6 +175,8 @@
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
       
     </form>
     <div class="md-search__output">
@@ -257,6 +274,8 @@
       
         
       
+        
+      
     
     
     
@@ -283,7 +302,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
+    Getting Started
   
 
     
@@ -305,7 +324,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Overview
+    Getting Started
   
 
           </label>
@@ -327,7 +346,7 @@
   <span class="md-ellipsis">
     
   
-    Platform Features
+    What Real Estate AIO Does
   
 
     
@@ -355,7 +374,35 @@
   <span class="md-ellipsis">
     
   
-    Roles & Personas
+    Who Uses the Platform (Roles)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-overview/c-glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plain-English Glossary
   
 
     
@@ -421,7 +468,7 @@
   <span class="md-ellipsis">
     
   
-    Architecture & Monorepo
+    How the System Works
   
 
     
@@ -443,7 +490,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Architecture & Monorepo
+    How the System Works
   
 
           </label>
@@ -465,7 +512,7 @@
   <span class="md-ellipsis">
     
   
-    Monorepo Structure
+    Project Workspace Layout
   
 
     
@@ -521,7 +568,7 @@
   <span class="md-ellipsis">
     
   
-    Core Data Flows
+    Everyday Workflows & Data Flows
   
 
     
@@ -589,7 +636,7 @@
   <span class="md-ellipsis">
     
   
-    Database & Security
+    Security & Data Protection
   
 
     
@@ -611,7 +658,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Database & Security
+    Security & Data Protection
   
 
           </label>
@@ -633,7 +680,7 @@
   <span class="md-ellipsis">
     
   
-    Database Schema
+    What Information Is Stored
   
 
     
@@ -661,7 +708,7 @@
   <span class="md-ellipsis">
     
   
-    RLS & RBAC Policies
+    Permissions & Tenant Isolation
   
 
     
@@ -689,7 +736,7 @@
   <span class="md-ellipsis">
     
   
-    Storage Buckets & Signed URLs
+    Document & Photo Storage
   
 
     
@@ -717,7 +764,203 @@
   <span class="md-ellipsis">
     
   
-    Field-Level AES-256-GCM Encryption
+    Readable Data Encryption
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../05-frontend-modules/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feature Modules (Frontend)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Feature Modules (Frontend)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-frontend-modules/a-public-site-and-parallax/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Public Showcase & Listings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-frontend-modules/b-team-dashboard-and-property-drawer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Team Dashboard & Property Drawer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-frontend-modules/c-crm-clients-and-tenant-portal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Client CRM & Tenant Portal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-frontend-modules/d-realtime-chat-and-ai-concierge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Live Chat & AI Concierge
   
 
     
@@ -774,7 +1017,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
         
           
           <div class="md-nav__link md-nav__container">
@@ -785,7 +1028,7 @@
   <span class="md-ellipsis">
     
   
-    API Reference
+    API Reference (For Developers)
   
 
     
@@ -796,18 +1039,18 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
-    API Reference
+    API Reference (For Developers)
   
 
           </label>
@@ -838,7 +1081,7 @@
   <span class="md-ellipsis">
     
   
-    Auth, Health, Rate Limits & Errors
+    Auth, Health, Limits & Errors
   
 
     
@@ -856,7 +1099,7 @@
   <span class="md-ellipsis">
     
   
-    Auth, Health, Rate Limits & Errors
+    Auth, Health, Limits & Errors
   
 
     
@@ -882,46 +1125,63 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#lightweight-health-check" class="md-nav__link">
+  <a href="#built-in-protections-in-plain-language" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🩺 Lightweight Health Check
+        Built-In Protections in Plain Language
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Built-In Protections in Plain Language">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#health-check-appsapisrcmoduleshealthhealthroutests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Health Check (apps/api/src/modules/health/health.routes.ts)
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#security-middleware-pipeline" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#middleware-pipeline-appsapisrcappts" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🛡️ Security Middleware Pipeline
+        Middleware Pipeline (apps/api/src/app.ts)
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#rate-limiters-appsapisrcmiddlewareratelimitersts" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ⏱️ Rate Limiters (apps/api/src/middleware/rateLimiters.ts)
+        Rate Limiters (apps/api/src/middleware/rateLimiters.ts)
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#error-envelope-http-status-codes" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#standard-error-format-errorhandlerts-errorsts" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ❌ Error Envelope &amp; HTTP Status Codes
+        Standard Error Format (errorHandler.ts &amp; errors.ts)
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1046,202 +1306,6 @@
       
         
       
-    
-    
-    
-      
-        
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../05-frontend-modules/" class="md-nav__link ">
-              
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Frontend Modules
-  
-
-    
-  </span>
-  
-  
-
-            </a>
-            
-              
-              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Frontend Modules
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../05-frontend-modules/a-public-site-and-parallax/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Public Site & Scroll Parallax
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../05-frontend-modules/b-team-dashboard-and-property-drawer/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Team Dashboard & Property Drawer
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../05-frontend-modules/c-crm-clients-and-tenant-portal/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CRM Clients & Tenant Portal
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../05-frontend-modules/d-realtime-chat-and-ai-concierge/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Realtime Chat & AI Concierge
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
     
@@ -1270,7 +1334,7 @@
   <span class="md-ellipsis">
     
   
-    Development & Deployment
+    Setup & Hosting
   
 
     
@@ -1292,7 +1356,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Development & Deployment
+    Setup & Hosting
   
 
           </label>
@@ -1314,7 +1378,7 @@
   <span class="md-ellipsis">
     
   
-    Local Development Setup
+    Local Quick Start
   
 
     
@@ -1342,7 +1406,7 @@
   <span class="md-ellipsis">
     
   
-    Environment Variables Reference
+    Environment Keys Reference
   
 
     
@@ -1370,7 +1434,7 @@
   <span class="md-ellipsis">
     
   
-    Database Migrations & Encrypted Seeding
+    Database Setup & Sample Data
   
 
     
@@ -1398,7 +1462,7 @@
   <span class="md-ellipsis">
     
   
-    Production Deployment (Vercel, Render, Supabase)
+    Going Live (Vercel, Render & Supabase)
   
 
     
@@ -1426,7 +1490,7 @@
   <span class="md-ellipsis">
     
   
-    Keep-Alive & Operations Guide
+    Keeping the App Awake & Monitoring
   
 
     
@@ -1474,46 +1538,63 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#lightweight-health-check" class="md-nav__link">
+  <a href="#built-in-protections-in-plain-language" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🩺 Lightweight Health Check
+        Built-In Protections in Plain Language
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Built-In Protections in Plain Language">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#health-check-appsapisrcmoduleshealthhealthroutests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Health Check (apps/api/src/modules/health/health.routes.ts)
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#security-middleware-pipeline" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#middleware-pipeline-appsapisrcappts" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🛡️ Security Middleware Pipeline
+        Middleware Pipeline (apps/api/src/app.ts)
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#rate-limiters-appsapisrcmiddlewareratelimitersts" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ⏱️ Rate Limiters (apps/api/src/middleware/rateLimiters.ts)
+        Rate Limiters (apps/api/src/middleware/rateLimiters.ts)
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#error-envelope-http-status-codes" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#standard-error-format-errorhandlerts-errorsts" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ❌ Error Envelope &amp; HTTP Status Codes
+        Standard Error Format (errorHandler.ts &amp; errors.ts)
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1534,109 +1615,88 @@
 
 
 
-<h1 id="auth-health-rate-limits-errors">Auth, Health, Rate Limits &amp; Errors<a class="headerlink" href="#auth-health-rate-limits-errors" title="Permanent link">&para;</a></h1>
-<p>Every HTTP request to <code>apps/api/src/app.ts</code> traverses a hardened middleware pipeline before reaching feature routers.</p>
+<h1 id="auth-health-limits-errors">Auth, Health, Limits &amp; Errors<a class="headerlink" href="#auth-health-limits-errors" title="Permanent link">&para;</a></h1>
+<p class="aio-lead">
+Before any request reaches a property, client, or lease record, it passes through protective checkpoints that confirm identity, stop automated spam floods, and return clear error feedback if something goes wrong.
+</p>
+
 <hr />
-<h2 id="lightweight-health-check">🩺 Lightweight Health Check<a class="headerlink" href="#lightweight-health-check" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Method</th>
-<th style="text-align: left;">Path</th>
-<th style="text-align: left;">Auth</th>
-<th style="text-align: left;">Middleware Bypass</th>
-<th style="text-align: left;">Response</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>GET</code></td>
-<td style="text-align: left;"><code>/api/health</code></td>
-<td style="text-align: left;">None</td>
-<td style="text-align: left;">Mounted <strong>before</strong> <code>apiRateLimiter</code>, strict <code>CORS_ORIGIN</code>, auth, Supabase queries, and Gemini calls</td>
-<td style="text-align: left;"><code>200 OK</code> JSON</td>
-</tr>
-</tbody>
-</table>
-<p>Example response (<code>apps/api/src/modules/health/health.routes.ts</code>):</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ok"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"uptime"</span><span class="p">:</span><span class="w"> </span><span class="mf">124.51</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"timestamp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-01-01T00:00:00.000Z"</span>
-<span class="p">}</span>
-</code></pre></div>
-<blockquote>
-<p>[!NOTE]
-<code>app.set('trust proxy', 1)</code> is configured before rate limiting so Render reverse-proxy <code>X-Forwarded-For</code> headers do not trigger <code>ERR_ERL_UNEXPECTED_X_FORWARDED_FOR</code>.</p>
-</blockquote>
+<h2 id="built-in-protections-in-plain-language">Built-In Protections in Plain Language<a class="headerlink" href="#built-in-protections-in-plain-language" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Instant Health Check (<code>/api/health</code>):</strong> A lightweight heartbeat check that replies immediately without waking up the database or spending AI credits—used by uptime monitors to keep the server responsive.</li>
+<li><strong>Anti-Spam Rate Limits:</strong> Prevents bots from flooding your viewing inquiry inbox, live chat AI, or team invite controls with rapid automated requests.</li>
+<li><strong>Human-Friendly Error Messages:</strong> Whether a required form field is missing or an apartment is already leased, the API replies with clear status codes (<code>400</code>, <code>401</code>, <code>403</code>, <code>404</code>, <code>409</code>, <code>429</code>) and readable messages instead of crashing.</li>
+</ul>
 <hr />
-<h2 id="security-middleware-pipeline">🛡️ Security Middleware Pipeline<a class="headerlink" href="#security-middleware-pipeline" title="Permanent link">&para;</a></h2>
+<details open="open">
+<summary><strong>For Developers: Security Middleware, Rate Limits &amp; Error Envelope</strong></summary>
+<h3 id="health-check-appsapisrcmoduleshealthhealthroutests">Health Check (<code>apps/api/src/modules/health/health.routes.ts</code>)<a class="headerlink" href="#health-check-appsapisrcmoduleshealthhealthroutests" title="Permanent link">&para;</a></h3>
+<p>Mounted <strong>before</strong> <code>apiRateLimiter</code>, strict <code>CORS_ORIGIN</code>, <code>authenticate</code>, Supabase calls, and Gemini initialization:</p>
+<ul>
+<li><strong>Route:</strong> <code>GET /api/health</code> → <code>200 OK</code></li>
+<li><strong>Payload:</strong> <code>{ "status": "ok", "uptime": &lt;number&gt;, "timestamp": "&lt;iso&gt;" }</code></li>
+<li><strong>Proxy Support:</strong> <code>app.set('trust proxy', 1)</code> runs immediately after <code>express()</code> so Render <code>X-Forwarded-For</code> headers never trigger <code>ERR_ERL_UNEXPECTED_X_FORWARDED_FOR</code>.</li>
+</ul>
+<h3 id="middleware-pipeline-appsapisrcappts">Middleware Pipeline (<code>apps/api/src/app.ts</code>)<a class="headerlink" href="#middleware-pipeline-appsapisrcappts" title="Permanent link">&para;</a></h3>
 <ol>
-<li><strong><code>helmet</code>:</strong> Sets protective HTTP response headers.</li>
-<li><strong>Permissive Health CORS + Strict App CORS:</strong> <code>GET /api/health</code> permits monitoring pings from any origin; all <code>/api/*</code> endpoints enforce <code>CORS_ORIGIN</code> (comma-separated origins supported).</li>
-<li><strong>JSON Body Limit &amp; Sanitization:</strong> <code>express.json({ limit: '2mb' })</code> followed by <code>sanitizeRequest</code> (<code>src/middleware/sanitize.ts</code>), which strips null bytes and non-printable ASCII control characters and drops <code>__proto__</code>, <code>constructor</code>, and <code>prototype</code> keys.</li>
-<li><strong>Authentication (<code>authenticate</code> / <code>optionalAuth</code>):</strong></li>
-<li>Expects <code>Authorization: Bearer &lt;supabase-jwt&gt;</code>.</li>
-<li>Calls <code>supabaseAdmin.auth.getUser(token)</code>, verifies an active <code>public.profiles</code> row (<code>is_active === true</code>), and populates <code>req.auth</code>.</li>
+<li><code>helmet()</code> security headers</li>
+<li>Permissive CORS on <code>/api/health</code>; strict <code>CORS_ORIGIN</code> enforcement on <code>/api/*</code></li>
+<li><code>express.json({ limit: '2mb' })</code> + <code>sanitizeRequest</code> (strips null bytes &amp; ASCII control chars and blocks prototype-pollution keys)</li>
+<li><code>authenticate</code> / <code>optionalAuth</code> verifying Supabase JWTs + active profile check</li>
 </ol>
-<hr />
-<h2 id="rate-limiters-appsapisrcmiddlewareratelimitersts">⏱️ Rate Limiters (<code>apps/api/src/middleware/rateLimiters.ts</code>)<a class="headerlink" href="#rate-limiters-appsapisrcmiddlewareratelimitersts" title="Permanent link">&para;</a></h2>
+<h3 id="rate-limiters-appsapisrcmiddlewareratelimitersts">Rate Limiters (<code>apps/api/src/middleware/rateLimiters.ts</code>)<a class="headerlink" href="#rate-limiters-appsapisrcmiddlewareratelimitersts" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">Limiter</th>
 <th style="text-align: left;">Window</th>
 <th style="text-align: left;">Max Requests</th>
-<th style="text-align: left;">Applied To</th>
+<th style="text-align: left;">Targets</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align: left;"><code>apiRateLimiter</code></td>
-<td style="text-align: left;">15 minutes</td>
+<td style="text-align: left;">15 min</td>
 <td style="text-align: left;"><code>300</code></td>
-<td style="text-align: left;">Baseline <code>/api/*</code> routes (after <code>/api/health</code>)</td>
+<td style="text-align: left;">General <code>/api/*</code> traffic</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>publicInquiryRateLimiter</code></td>
-<td style="text-align: left;">15 minutes</td>
+<td style="text-align: left;">15 min</td>
 <td style="text-align: left;"><code>15</code></td>
 <td style="text-align: left;"><code>POST /api/properties/inquiries</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>chatRateLimiter</code></td>
-<td style="text-align: left;">15 minutes</td>
+<td style="text-align: left;">15 min</td>
 <td style="text-align: left;"><code>60</code></td>
-<td style="text-align: left;"><code>POST /api/chat/conversations</code>, <code>POST /api/chat/conversations/:id/messages</code></td>
+<td style="text-align: left;">Chat conversation start &amp; message routes</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>authSensitiveRateLimiter</code></td>
-<td style="text-align: left;">15 minutes</td>
+<td style="text-align: left;">15 min</td>
 <td style="text-align: left;"><code>30</code></td>
-<td style="text-align: left;"><code>POST /api/profiles/team/invite</code>, <code>PATCH /api/profiles/team/:userId</code>, <code>DELETE /api/profiles/team/:userId</code></td>
+<td style="text-align: left;">Team invite, role update, and member removal</td>
 </tr>
 </tbody>
 </table>
-<p>Rate-limit rejections return HTTP <code>429</code> with code <code>RATE_LIMIT_EXCEEDED</code>.</p>
-<hr />
-<h2 id="error-envelope-http-status-codes">❌ Error Envelope &amp; HTTP Status Codes<a class="headerlink" href="#error-envelope-http-status-codes" title="Permanent link">&para;</a></h2>
-<p>Errors are centralized through <code>errorHandler</code> and <code>notFoundHandler</code> (<code>src/middleware/errorHandler.ts</code>, <code>src/common/errors.ts</code>):</p>
+<h3 id="standard-error-format-errorhandlerts-errorsts">Standard Error Format (<code>errorHandler.ts</code> &amp; <code>errors.ts</code>)<a class="headerlink" href="#standard-error-format-errorhandlerts-errorsts" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"success"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"error"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"VALIDATION_ERROR"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Request validation failed"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"details"</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">    </span><span class="nt">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CONFLICT"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Resource conflict"</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Exception Class</th>
+<th style="text-align: left;">Class / Trigger</th>
 <th style="text-align: left;">Status</th>
 <th style="text-align: left;">Code</th>
-<th style="text-align: left;">Typical Trigger</th>
+<th style="text-align: left;">Common Cause</th>
 </tr>
 </thead>
 <tbody>
@@ -1644,42 +1704,43 @@
 <td style="text-align: left;"><code>ZodError</code></td>
 <td style="text-align: left;"><code>400</code></td>
 <td style="text-align: left;"><code>VALIDATION_ERROR</code></td>
-<td style="text-align: left;">Schema mismatch on body/query/params</td>
+<td style="text-align: left;">Invalid request body, query, or params</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>BadRequestError</code></td>
 <td style="text-align: left;"><code>400</code></td>
 <td style="text-align: left;"><code>BAD_REQUEST</code></td>
-<td style="text-align: left;">Invalid state transition or malformed path</td>
+<td style="text-align: left;">Invalid state transition or malformed storage path</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>UnauthorizedError</code></td>
 <td style="text-align: left;"><code>401</code></td>
 <td style="text-align: left;"><code>UNAUTHORIZED</code></td>
-<td style="text-align: left;">Missing, invalid, or expired Bearer JWT</td>
+<td style="text-align: left;">Missing, expired, or invalid Bearer token</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>ForbiddenError</code></td>
 <td style="text-align: left;"><code>403</code></td>
 <td style="text-align: left;"><code>FORBIDDEN</code></td>
-<td style="text-align: left;">Disallowed RBAC role or deactivated user (<code>is_active = false</code>)</td>
+<td style="text-align: left;">Role not permitted or account deactivated</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>NotFoundError</code></td>
 <td style="text-align: left;"><code>404</code></td>
 <td style="text-align: left;"><code>NOT_FOUND</code></td>
-<td style="text-align: left;">Missing route or non-existent tenant-scoped record</td>
+<td style="text-align: left;">Unknown route or record outside caller organization</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>ConflictError</code></td>
 <td style="text-align: left;"><code>409</code></td>
 <td style="text-align: left;"><code>CONFLICT</code></td>
-<td style="text-align: left;">Double-booking an occupied unit or deleting an entity with active leases</td>
+<td style="text-align: left;">Occupied unit conflict or delete blocked by active lease</td>
 </tr>
 </tbody>
 </table>
+</details>
 <hr />
-<p><a href="../">⬅️ Section Index</a> | <a href="../b-properties-and-units-api/">Next ➡️ Properties &amp; Units API</a></p>
+<p><a href="../">← API Reference</a> · <a href="../b-properties-and-units-api/">Next: Properties &amp; Units API →</a></p>
 
 
 
@@ -1714,6 +1775,10 @@
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
   
+    <div class="md-copyright__highlight">
+      Real Estate AIO Documentation
+    </div>
+  
   
     Made with
     <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
@@ -1735,7 +1800,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>

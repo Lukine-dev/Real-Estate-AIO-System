@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Engineering, architecture, security, API, frontend, and operations documentation for the Real Estate AIO (EstateOS) multi-tenant platform.">
+        <meta name="description" content="Clear, plain-language and engineering documentation for the Real Estate AIO (EstateOS) portfolio management platform.">
       
       
       
@@ -46,10 +46,12 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
       
     
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -67,7 +69,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="amber" data-md-color-accent="amber">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -82,6 +84,19 @@
       
     </div>
     <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            
+  <div class="dyno-announce-inner">
+    <span>Real Estate AIO Documentation — Written for property teams, clients, and developers.</span>
+    <a href="../../06-development-and-deployment/a-local-development/">Quick Start ↗</a>
+  </div>
+
+          </div>
+          
+        </aside>
       
     </div>
     
@@ -125,7 +140,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="amber" data-md-color-accent="amber"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
     
   
 </form>
@@ -160,6 +175,8 @@
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
       
     </form>
     <div class="md-search__output">
@@ -257,6 +274,8 @@
       
         
       
+        
+      
     
     
     
@@ -283,7 +302,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
+    Getting Started
   
 
     
@@ -305,7 +324,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Overview
+    Getting Started
   
 
           </label>
@@ -327,7 +346,7 @@
   <span class="md-ellipsis">
     
   
-    Platform Features
+    What Real Estate AIO Does
   
 
     
@@ -355,7 +374,35 @@
   <span class="md-ellipsis">
     
   
-    Roles & Personas
+    Who Uses the Platform (Roles)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-overview/c-glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plain-English Glossary
   
 
     
@@ -421,7 +468,7 @@
   <span class="md-ellipsis">
     
   
-    Architecture & Monorepo
+    How the System Works
   
 
     
@@ -443,7 +490,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Architecture & Monorepo
+    How the System Works
   
 
           </label>
@@ -465,7 +512,7 @@
   <span class="md-ellipsis">
     
   
-    Monorepo Structure
+    Project Workspace Layout
   
 
     
@@ -546,10 +593,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#high-level-architecture" class="md-nav__link">
+  <a href="#visual-overview" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🏛️ High-Level Architecture
+        Visual Overview
       
     </span>
   </a>
@@ -557,10 +604,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#backend-layered-architecture-appsapisrc" class="md-nav__link">
+  <a href="#how-the-layers-stay-organized" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🧱 Backend Layered Architecture (apps/api/src/)
+        How the Layers Stay Organized
       
     </span>
   </a>
@@ -568,10 +615,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#secret-boundary-principle" class="md-nav__link">
+  <a href="#keeping-secrets-out-of-the-browser" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🔒 Secret Boundary Principle
+        Keeping Secrets Out of the Browser
       
     </span>
   </a>
@@ -601,7 +648,7 @@
   <span class="md-ellipsis">
     
   
-    Core Data Flows
+    Everyday Workflows & Data Flows
   
 
     
@@ -669,7 +716,7 @@
   <span class="md-ellipsis">
     
   
-    Database & Security
+    Security & Data Protection
   
 
     
@@ -691,7 +738,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Database & Security
+    Security & Data Protection
   
 
           </label>
@@ -713,7 +760,7 @@
   <span class="md-ellipsis">
     
   
-    Database Schema
+    What Information Is Stored
   
 
     
@@ -741,7 +788,7 @@
   <span class="md-ellipsis">
     
   
-    RLS & RBAC Policies
+    Permissions & Tenant Isolation
   
 
     
@@ -769,7 +816,7 @@
   <span class="md-ellipsis">
     
   
-    Storage Buckets & Signed URLs
+    Document & Photo Storage
   
 
     
@@ -797,7 +844,7 @@
   <span class="md-ellipsis">
     
   
-    Field-Level AES-256-GCM Encryption
+    Readable Data Encryption
   
 
     
@@ -858,14 +905,14 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../04-api-reference/" class="md-nav__link ">
+            <a href="../../05-frontend-modules/" class="md-nav__link ">
               
   
   
   <span class="md-ellipsis">
     
   
-    API Reference
+    Feature Modules (Frontend)
   
 
     
@@ -887,7 +934,203 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    API Reference
+    Feature Modules (Frontend)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-frontend-modules/a-public-site-and-parallax/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Public Showcase & Listings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-frontend-modules/b-team-dashboard-and-property-drawer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Team Dashboard & Property Drawer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-frontend-modules/c-crm-clients-and-tenant-portal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Client CRM & Tenant Portal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-frontend-modules/d-realtime-chat-and-ai-concierge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Live Chat & AI Concierge
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../04-api-reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference (For Developers)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference (For Developers)
   
 
           </label>
@@ -909,7 +1152,7 @@
   <span class="md-ellipsis">
     
   
-    Auth, Health, Rate Limits & Errors
+    Auth, Health, Limits & Errors
   
 
     
@@ -1035,202 +1278,6 @@
       
         
       
-    
-    
-    
-      
-        
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../05-frontend-modules/" class="md-nav__link ">
-              
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Frontend Modules
-  
-
-    
-  </span>
-  
-  
-
-            </a>
-            
-              
-              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Frontend Modules
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../05-frontend-modules/a-public-site-and-parallax/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Public Site & Scroll Parallax
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../05-frontend-modules/b-team-dashboard-and-property-drawer/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Team Dashboard & Property Drawer
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../05-frontend-modules/c-crm-clients-and-tenant-portal/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CRM Clients & Tenant Portal
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../05-frontend-modules/d-realtime-chat-and-ai-concierge/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Realtime Chat & AI Concierge
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
     
@@ -1259,7 +1306,7 @@
   <span class="md-ellipsis">
     
   
-    Development & Deployment
+    Setup & Hosting
   
 
     
@@ -1281,7 +1328,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Development & Deployment
+    Setup & Hosting
   
 
           </label>
@@ -1303,7 +1350,7 @@
   <span class="md-ellipsis">
     
   
-    Local Development Setup
+    Local Quick Start
   
 
     
@@ -1331,7 +1378,7 @@
   <span class="md-ellipsis">
     
   
-    Environment Variables Reference
+    Environment Keys Reference
   
 
     
@@ -1359,7 +1406,7 @@
   <span class="md-ellipsis">
     
   
-    Database Migrations & Encrypted Seeding
+    Database Setup & Sample Data
   
 
     
@@ -1387,7 +1434,7 @@
   <span class="md-ellipsis">
     
   
-    Production Deployment (Vercel, Render, Supabase)
+    Going Live (Vercel, Render & Supabase)
   
 
     
@@ -1415,7 +1462,7 @@
   <span class="md-ellipsis">
     
   
-    Keep-Alive & Operations Guide
+    Keeping the App Awake & Monitoring
   
 
     
@@ -1463,10 +1510,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#high-level-architecture" class="md-nav__link">
+  <a href="#visual-overview" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🏛️ High-Level Architecture
+        Visual Overview
       
     </span>
   </a>
@@ -1474,10 +1521,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#backend-layered-architecture-appsapisrc" class="md-nav__link">
+  <a href="#how-the-layers-stay-organized" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🧱 Backend Layered Architecture (apps/api/src/)
+        How the Layers Stay Organized
       
     </span>
   </a>
@@ -1485,10 +1532,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#secret-boundary-principle" class="md-nav__link">
+  <a href="#keeping-secrets-out-of-the-browser" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🔒 Secret Boundary Principle
+        Keeping Secrets Out of the Browser
       
     </span>
   </a>
@@ -1513,86 +1560,97 @@
 
 
 <h1 id="system-architecture">System Architecture<a class="headerlink" href="#system-architecture" title="Permanent link">&para;</a></h1>
-<p>Real Estate AIO separates concerns cleanly between browser presentation (<code>apps/web</code>), trusted server enforcement (<code>apps/api</code>), and managed persistence/realtime infrastructure (Supabase).</p>
+<p class="aio-lead">
+Real Estate AIO separates what happens in a user's browser from where sensitive rules and secret keys live—ensuring fast page loads alongside strict security.
+</p>
+
 <hr />
-<h2 id="high-level-architecture">🏛️ High-Level Architecture<a class="headerlink" href="#high-level-architecture" title="Permanent link">&para;</a></h2>
-<pre class="mermaid"><code>flowchart TD
-    subgraph Client["Frontend SPA (apps/web — Vercel)"]
-        PublicUI["Public Showcase &amp; Catalogue&lt;br/&gt;(/, /properties, /properties/:slug)"]
-        DashUI["Owner &amp; Team Dashboard&lt;br/&gt;(/dashboard/*)"]
-        PortalUI["Tenant Portal&lt;br/&gt;(/portal/*)"]
-        ChatUI["FloatingChatWidget &amp; useRealtimeChat"]
+<h2 id="visual-overview">Visual Overview<a class="headerlink" href="#visual-overview" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#EEF3FF', 'primaryTextColor': '#111827', 'primaryBorderColor': '#BFD2FF', 'lineColor': '#64748B', 'secondaryColor': '#F8FAFC', 'tertiaryColor': '#FFFFFF' }}}%%
+flowchart TD
+    subgraph Client["1. What Users See (Web Browser — Vercel)"]
+        PublicUI["Public Showcase &amp; Listings&lt;br/&gt;/, /properties"]
+        DashUI["Owner &amp; Team Dashboard&lt;br/&gt;/dashboard/*"]
+        PortalUI["Tenant Portal&lt;br/&gt;/portal/*"]
+        ChatUI["Live Chat Widget"]
     end
 
-    subgraph API["REST API &amp; Security Layer (apps/api — Render)"]
-        Middleware["Helmet · CORS · Trust Proxy&lt;br/&gt;Sanitize · Rate Limiters&lt;br/&gt;JWT Auth &amp; RBAC"]
-        Controllers["Controllers &amp; Zod Validation"]
-        Services["Business Services&lt;br/&gt;Correlation · Crypto · Signed URLs"]
-        Providers["Swappable Providers&lt;br/&gt;PrototypePaymentProvider · GeminiAiProvider"]
-        Repos["Repositories"]
+    subgraph API["2. Security &amp; Business Rules (Backend Server — Render)"]
+        Middleware["Rate Limits · Sign-In Check · Role Check"]
+        Services["Business Rules · PII Encryption · Secure File Links"]
+        Providers["Payment Simulator &amp; Gemini AI Assistant"]
     end
 
-    subgraph Data["Supabase Managed Platform"]
-        Auth["Supabase Auth&lt;br/&gt;JWT &amp; User Store"]
-        DB["PostgreSQL + RLS&lt;br/&gt;12 Core Tables"]
-        Storage["Supabase Storage&lt;br/&gt;5 Public &amp; Private Buckets"]
-        Realtime["Supabase Realtime&lt;br/&gt;conversations · chat_messages"]
+    subgraph Data["3. Cloud Storage &amp; Data (Supabase)"]
+        Auth["User Accounts &amp; Passwords"]
+        DB["Database + Tenant Locks"]
+        Storage["Photos &amp; Private Contract Files"]
+        Realtime["Instant Message Broadcasts"]
     end
 
-    Gemini["Google Gemini API&lt;br/&gt;(gemini-2.5-flash)"]
+    Gemini["Google Gemini AI Service"]
 
-    PublicUI &amp; DashUI &amp; PortalUI --&gt;|HTTPS JSON + Bearer JWT| Middleware
-    Middleware --&gt; Controllers --&gt; Services --&gt; Repos --&gt; DB
+    PublicUI &amp; DashUI &amp; PortalUI --&gt;|Verified requests| Middleware
+    Middleware --&gt; Services --&gt; DB
     Services --&gt; Providers
-    Services --&gt;|Signed URL Creation| Storage
-    Providers --&gt;|HTTPS POST generateContent| Gemini
-    ChatUI &lt;--&gt;|WebSocket Subscriptions| Realtime
-    Client --&gt;|Sign In / Session Refresh| Auth
-    Middleware --&gt;|Verify Token| Auth</code></pre>
+    Services --&gt;|Temporary file passes| Storage
+    Providers --&gt;|Context-aware prompt| Gemini
+    ChatUI &lt;--&gt;|Live WebSocket messages| Realtime
+    Client --&gt;|Sign in| Auth
+    Middleware --&gt;|Verify session| Auth</code></pre>
 <hr />
-<h2 id="backend-layered-architecture-appsapisrc">🧱 Backend Layered Architecture (<code>apps/api/src/</code>)<a class="headerlink" href="#backend-layered-architecture-appsapisrc" title="Permanent link">&para;</a></h2>
-<p>Every API domain module under <code>apps/api/src/modules/</code> follows a strict four-layer pipeline:</p>
+<h2 id="how-the-layers-stay-organized">How the Layers Stay Organized<a class="headerlink" href="#how-the-layers-stay-organized" title="Permanent link">&para;</a></h2>
 <ol>
-<li><strong>Routes (<code>*.routes.ts</code>):</strong> Applies <code>authenticate</code> / <code>optionalAuth</code>, <code>requireRoles(...)</code>, and specialized rate limiters (<code>publicInquiryRateLimiter</code>, <code>chatRateLimiter</code>, <code>authSensitiveRateLimiter</code>).</li>
-<li><strong>Controllers (<code>*.controller.ts</code>):</strong> Parses query/body payloads using <code>@real-estate/shared</code> Zod schemas and formats HTTP responses (<code>{ success: true, ... }</code>).</li>
-<li><strong>Services (<code>*.service.ts</code>):</strong> Enforces multi-tenant invariants, performs <code>encryptField</code> / <code>decryptField</code> operations via <code>src/lib/crypto.ts</code>, validates storage ownership (<code>assertOrgScopedStoragePath</code>), and coordinates cross-entity updates (such as Lease ↔ Unit ↔ Client correlation).</li>
-<li><strong>Repositories (<code>*.repository.ts</code>):</strong> Executes parameterized Supabase PostgREST queries scoped by <code>organization_id</code> using either a user-JWT-scoped client (<code>createSupabaseUserClient</code>) or <code>supabaseAdmin</code> when elevated admin/storage operations are required.</li>
+<li><strong>Browser Screens (<code>apps/web</code>):</strong> Show pages, forms, and live updates. They never hold private AI keys or database master passwords.</li>
+<li><strong>Backend Checkpoint (<code>apps/api</code>):</strong> Every important action passes through clean checkpoints: sanitize input → confirm who is calling → verify their role → encrypt private info → update related records together.</li>
+<li><strong>Cloud Platform (<code>Supabase</code>):</strong> Stores structured data, handles secure sign-ins, saves uploaded photos/PDFs, and broadcasts new chat messages instantly.</li>
 </ol>
 <hr />
-<h2 id="secret-boundary-principle">🔒 Secret Boundary Principle<a class="headerlink" href="#secret-boundary-principle" title="Permanent link">&para;</a></h2>
+<h2 id="keeping-secrets-out-of-the-browser">Keeping Secrets Out of the Browser<a class="headerlink" href="#keeping-secrets-out-of-the-browser" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Secret / Credential</th>
-<th style="text-align: left;">Lives Only In</th>
-<th style="text-align: left;">Never Exposed To</th>
+<th style="text-align: left;">Secret or Credential</th>
+<th style="text-align: left;">Where It Stays Safely</th>
+<th style="text-align: left;">Never Sent To</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>SUPABASE_SERVICE_ROLE_KEY</code></td>
-<td style="text-align: left;"><code>apps/api/.env</code> / Render</td>
-<td style="text-align: left;"><code>apps/web</code> / Browser</td>
+<td style="text-align: left;"><strong>Database Master Key</strong> (<code>SUPABASE_SERVICE_ROLE_KEY</code>)</td>
+<td style="text-align: left;">Backend Server (<code>apps/api</code>) only</td>
+<td style="text-align: left;">User's browser</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>FIELD_ENCRYPTION_KEY</code> &amp; <code>FIELD_ENCRYPTION_PREVIOUS_KEY</code></td>
-<td style="text-align: left;"><code>apps/api/.env</code> / Render</td>
-<td style="text-align: left;"><code>apps/web</code> / Browser / SQL views</td>
+<td style="text-align: left;"><strong>Personal Data Encryption Key</strong> (<code>FIELD_ENCRYPTION_KEY</code>)</td>
+<td style="text-align: left;">Backend Server (<code>apps/api</code>) only</td>
+<td style="text-align: left;">User's browser or public pages</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>GEMINI_API_KEY</code></td>
-<td style="text-align: left;"><code>apps/api/.env</code> / Render</td>
-<td style="text-align: left;"><code>apps/web</code> / Browser</td>
+<td style="text-align: left;"><strong>Google AI Key</strong> (<code>GEMINI_API_KEY</code>)</td>
+<td style="text-align: left;">Backend Server (<code>apps/api</code>) only</td>
+<td style="text-align: left;">User's browser</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>VITE_SUPABASE_ANON_KEY</code></td>
-<td style="text-align: left;"><code>apps/web/.env</code> / Vercel</td>
-<td style="text-align: left;">N/A (safe public anon key gated by RLS)</td>
+<td style="text-align: left;"><strong>Public App Identifier</strong> (<code>VITE_SUPABASE_ANON_KEY</code>)</td>
+<td style="text-align: left;">Browser app (<code>apps/web</code>)</td>
+<td style="text-align: left;">Protected automatically by database RLS locks</td>
 </tr>
 </tbody>
 </table>
 <hr />
-<p><a href="../a-monorepo-structure/">⬅️ Monorepo Structure</a> | <a href="../c-data-flows/">Next ➡️ Core Data Flows</a></p>
+<details>
+<summary><strong>For Developers: Four-Layer Backend Pattern (apps/api/src/modules/)</strong></summary>
+<p>Every backend feature module (<code>properties</code>, <code>clients</code>, <code>leases</code>, <code>maintenance</code>, <code>payments</code>, <code>profiles</code>, <code>chat</code>) follows the same separation of concerns:</p>
+<ol>
+<li><strong>Routes (<code>*.routes.ts</code>):</strong> Attaches <code>authenticate</code> / <code>optionalAuth</code>, <code>requireRoles(...)</code>, and rate limiters (<code>apiRateLimiter</code>, <code>publicInquiryRateLimiter</code>, <code>chatRateLimiter</code>, <code>authSensitiveRateLimiter</code>).</li>
+<li><strong>Controllers (<code>*.controller.ts</code>):</strong> Validates params, queries, and payloads with <code>@real-estate/shared</code> Zod schemas and returns consistent HTTP responses.</li>
+<li><strong>Services (<code>*.service.ts</code>):</strong> Enforces multi-tenant invariants, calls <code>encryptField</code> / <code>decryptField</code> (<code>src/lib/crypto.ts</code>), validates storage path ownership (<code>assertOrgScopedStoragePath</code>), and coordinates cross-table updates.</li>
+<li><strong>Repositories (<code>*.repository.ts</code>):</strong> Executes parameterized Supabase PostgREST queries scoped by <code>organization_id</code> via <code>createSupabaseUserClient(token)</code> or <code>supabaseAdmin</code> when elevated operations are authorized.</li>
+</ol>
+</details>
+<hr />
+<p><a href="../a-monorepo-structure/">← Project Workspace Layout</a> · <a href="../c-data-flows/">Next: Everyday Workflows &amp; Data Flows →</a></p>
 
 
 
@@ -1627,6 +1685,10 @@
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
   
+    <div class="md-copyright__highlight">
+      Real Estate AIO Documentation
+    </div>
+  
   
     Made with
     <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
@@ -1648,7 +1710,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>

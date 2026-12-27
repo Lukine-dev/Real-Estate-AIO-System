@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Engineering, architecture, security, API, frontend, and operations documentation for the Real Estate AIO (EstateOS) multi-tenant platform.">
+        <meta name="description" content="Clear, plain-language and engineering documentation for the Real Estate AIO (EstateOS) portfolio management platform.">
       
       
       
@@ -44,10 +44,12 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
       
     
+    
+      <link rel="stylesheet" href="stylesheets/extra.css">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -65,7 +67,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="amber" data-md-color-accent="amber">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -74,12 +76,25 @@
     <div data-md-component="skip">
       
         
-        <a href="#real-estate-aio-documentation-portal" class="md-skip">
+        <a href="#welcome-to-real-estate-aio" class="md-skip">
           Skip to content
         </a>
       
     </div>
     <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            
+  <div class="dyno-announce-inner">
+    <span>Real Estate AIO Documentation — Written for property teams, clients, and developers.</span>
+    <a href="06-development-and-deployment/a-local-development/">Quick Start ↗</a>
+  </div>
+
+          </div>
+          
+        </aside>
       
     </div>
     
@@ -123,7 +138,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="amber" data-md-color-accent="amber"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
     
   
 </form>
@@ -158,6 +173,8 @@
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
       
     </form>
     <div class="md-search__output">
@@ -278,10 +295,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#project-metadata" class="md-nav__link">
+  <a href="#start-here" class="md-nav__link">
     <span class="md-ellipsis">
       
-        📌 Project Metadata
+        Start here
       
     </span>
   </a>
@@ -289,32 +306,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#platform-overview" class="md-nav__link">
+  <a href="#categories" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🧭 Platform Overview
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#suggested-reading-flow" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        📖 Suggested Reading Flow
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#quick-links" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🔗 Quick Links
+        Categories
       
     </span>
   </a>
@@ -340,6 +335,8 @@
       
         
           
+        
+      
         
       
         
@@ -372,7 +369,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
+    Getting Started
   
 
     
@@ -394,7 +391,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Overview
+    Getting Started
   
 
           </label>
@@ -416,7 +413,7 @@
   <span class="md-ellipsis">
     
   
-    Platform Features
+    What Real Estate AIO Does
   
 
     
@@ -444,7 +441,35 @@
   <span class="md-ellipsis">
     
   
-    Roles & Personas
+    Who Uses the Platform (Roles)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="01-overview/c-glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plain-English Glossary
   
 
     
@@ -510,7 +535,7 @@
   <span class="md-ellipsis">
     
   
-    Architecture & Monorepo
+    How the System Works
   
 
     
@@ -532,7 +557,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Architecture & Monorepo
+    How the System Works
   
 
           </label>
@@ -554,7 +579,7 @@
   <span class="md-ellipsis">
     
   
-    Monorepo Structure
+    Project Workspace Layout
   
 
     
@@ -610,7 +635,7 @@
   <span class="md-ellipsis">
     
   
-    Core Data Flows
+    Everyday Workflows & Data Flows
   
 
     
@@ -678,7 +703,7 @@
   <span class="md-ellipsis">
     
   
-    Database & Security
+    Security & Data Protection
   
 
     
@@ -700,7 +725,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Database & Security
+    Security & Data Protection
   
 
           </label>
@@ -722,7 +747,7 @@
   <span class="md-ellipsis">
     
   
-    Database Schema
+    What Information Is Stored
   
 
     
@@ -750,7 +775,7 @@
   <span class="md-ellipsis">
     
   
-    RLS & RBAC Policies
+    Permissions & Tenant Isolation
   
 
     
@@ -778,7 +803,7 @@
   <span class="md-ellipsis">
     
   
-    Storage Buckets & Signed URLs
+    Document & Photo Storage
   
 
     
@@ -806,7 +831,7 @@
   <span class="md-ellipsis">
     
   
-    Field-Level AES-256-GCM Encryption
+    Readable Data Encryption
   
 
     
@@ -867,14 +892,14 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="04-api-reference/" class="md-nav__link ">
+            <a href="05-frontend-modules/" class="md-nav__link ">
               
   
   
   <span class="md-ellipsis">
     
   
-    API Reference
+    Feature Modules (Frontend)
   
 
     
@@ -896,7 +921,203 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    API Reference
+    Feature Modules (Frontend)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="05-frontend-modules/a-public-site-and-parallax/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Public Showcase & Listings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="05-frontend-modules/b-team-dashboard-and-property-drawer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Team Dashboard & Property Drawer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="05-frontend-modules/c-crm-clients-and-tenant-portal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Client CRM & Tenant Portal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="05-frontend-modules/d-realtime-chat-and-ai-concierge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Live Chat & AI Concierge
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="04-api-reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference (For Developers)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference (For Developers)
   
 
           </label>
@@ -918,7 +1139,7 @@
   <span class="md-ellipsis">
     
   
-    Auth, Health, Rate Limits & Errors
+    Auth, Health, Limits & Errors
   
 
     
@@ -1044,202 +1265,6 @@
       
         
       
-    
-    
-    
-      
-        
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="05-frontend-modules/" class="md-nav__link ">
-              
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Frontend Modules
-  
-
-    
-  </span>
-  
-  
-
-            </a>
-            
-              
-              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Frontend Modules
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="05-frontend-modules/a-public-site-and-parallax/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Public Site & Scroll Parallax
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="05-frontend-modules/b-team-dashboard-and-property-drawer/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Team Dashboard & Property Drawer
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="05-frontend-modules/c-crm-clients-and-tenant-portal/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CRM Clients & Tenant Portal
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="05-frontend-modules/d-realtime-chat-and-ai-concierge/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Realtime Chat & AI Concierge
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
     
@@ -1268,7 +1293,7 @@
   <span class="md-ellipsis">
     
   
-    Development & Deployment
+    Setup & Hosting
   
 
     
@@ -1290,7 +1315,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Development & Deployment
+    Setup & Hosting
   
 
           </label>
@@ -1312,7 +1337,7 @@
   <span class="md-ellipsis">
     
   
-    Local Development Setup
+    Local Quick Start
   
 
     
@@ -1340,7 +1365,7 @@
   <span class="md-ellipsis">
     
   
-    Environment Variables Reference
+    Environment Keys Reference
   
 
     
@@ -1368,7 +1393,7 @@
   <span class="md-ellipsis">
     
   
-    Database Migrations & Encrypted Seeding
+    Database Setup & Sample Data
   
 
     
@@ -1396,7 +1421,7 @@
   <span class="md-ellipsis">
     
   
-    Production Deployment (Vercel, Render, Supabase)
+    Going Live (Vercel, Render & Supabase)
   
 
     
@@ -1424,7 +1449,7 @@
   <span class="md-ellipsis">
     
   
-    Keep-Alive & Operations Guide
+    Keeping the App Awake & Monitoring
   
 
     
@@ -1472,10 +1497,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#project-metadata" class="md-nav__link">
+  <a href="#start-here" class="md-nav__link">
     <span class="md-ellipsis">
       
-        📌 Project Metadata
+        Start here
       
     </span>
   </a>
@@ -1483,32 +1508,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#platform-overview" class="md-nav__link">
+  <a href="#categories" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🧭 Platform Overview
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#suggested-reading-flow" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        📖 Suggested Reading Flow
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#quick-links" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        🔗 Quick Links
+        Categories
       
     </span>
   </a>
@@ -1532,82 +1535,130 @@
 
 
 
-<h1 id="real-estate-aio-documentation-portal">Real Estate AIO Documentation Portal<a class="headerlink" href="#real-estate-aio-documentation-portal" title="Permanent link">&para;</a></h1>
-<p>Welcome to the technical documentation for <strong>Real Estate AIO (EstateOS)</strong> — a multi-tenant Real Estate Portfolio &amp; Property Management Platform built as a TypeScript monorepo.</p>
+<h1 id="welcome-to-real-estate-aio">Welcome to Real Estate AIO<a class="headerlink" href="#welcome-to-real-estate-aio" title="Permanent link">&para;</a></h1>
+<p class="aio-lead">
+Whether you are managing properties, welcoming tenants, or deploying the codebase, this guide walks you through everything Real Estate AIO can do—explained clearly first, with technical specifications neatly tucked away for developers.
+</p>
+
+<div class="aio-actions">
+  <a class="aio-btn aio-btn--primary" href="01-overview/a-platform-features/">Explore Platform Features</a>
+  <a class="aio-btn aio-btn--secondary" href="06-development-and-deployment/a-local-development/">Developer Quick Start</a>
+</div>
+
 <hr />
-<h2 id="project-metadata">📌 Project Metadata<a class="headerlink" href="#project-metadata" title="Permanent link">&para;</a></h2>
+<h2 id="start-here">Start here<a class="headerlink" href="#start-here" title="Permanent link">&para;</a></h2>
+<p>Real Estate AIO combines a public listing showcase, an internal management dashboard, a self-service tenant portal, and an AI-assisted chat concierge into one connected system. Pick where you would like to begin:</p>
+<div class="aio-link-list">
+  <a class="aio-link-row" href="01-overview/a-platform-features/">
+    <div>
+      <span class="aio-link-row__title">What Real Estate AIO Does</span>
+      <span class="aio-link-row__desc">A plain-English tour of public listings, property & unit management, CRM, payments, and live chat.</span>
+    </div>
+    <span class="aio-link-row__arrow">↗</span>
+  </a>
+  <a class="aio-link-row" href="01-overview/b-roles-and-personas/">
+    <div>
+      <span class="aio-link-row__title">Who Uses the Platform (Roles)</span>
+      <span class="aio-link-row__desc">See what Owners, Managers, Agents, Tenants, and public visitors can view and do.</span>
+    </div>
+    <span class="aio-link-row__arrow">↗</span>
+  </a>
+  <a class="aio-link-row" href="01-overview/c-glossary/">
+    <div>
+      <span class="aio-link-row__title">Plain-English Glossary</span>
+      <span class="aio-link-row__desc">Quick definitions of technical terms like encryption, API, workspace, and signed URLs.</span>
+    </div>
+    <span class="aio-link-row__arrow">↗</span>
+  </a>
+  <a class="aio-link-row" href="06-development-and-deployment/a-local-development/">
+    <div>
+      <span class="aio-link-row__title">Local Quick Start</span>
+      <span class="aio-link-row__desc">Step-by-step setup to install packages, load sample properties, and launch the app on your machine.</span>
+    </div>
+    <span class="aio-link-row__arrow">↗</span>
+  </a>
+</div>
+
+<hr />
+<h2 id="categories">Categories<a class="headerlink" href="#categories" title="Permanent link">&para;</a></h2>
+<div class="aio-card-grid">
+  <a class="aio-card" href="01-overview/">
+    <span class="aio-card__icon">🏠</span>
+    <span class="aio-card__title">Getting Started</span>
+    <span class="aio-card__desc">Understand core capabilities, user permissions, and everyday terminology without reading code.</span>
+  </a>
+  <a class="aio-card" href="02-architecture/">
+    <span class="aio-card__icon">🧭</span>
+    <span class="aio-card__title">How the System Works</span>
+    <span class="aio-card__desc">Visual diagrams showing how the website, backend rules engine, database, and AI chat work together.</span>
+  </a>
+  <a class="aio-card" href="03-database-and-security/">
+    <span class="aio-card__icon">🔒</span>
+    <span class="aio-card__title">Security & Data Protection</span>
+    <span class="aio-card__desc">How tenant separation, private document locks, and personal data encryption keep portfolios safe.</span>
+  </a>
+  <a class="aio-card" href="05-frontend-modules/">
+    <span class="aio-card__icon">✨</span>
+    <span class="aio-card__title">Screens & User Guides</span>
+    <span class="aio-card__desc">Explore the interactive welcome hero, unified Property Drawer, Client CRM, and Tenant Portal.</span>
+  </a>
+  <a class="aio-card" href="04-api-reference/">
+    <span class="aio-card__icon">🔌</span>
+    <span class="aio-card__title">API Reference (For Developers)</span>
+    <span class="aio-card__desc">Complete backend route tables, security checks, rate limits, and JSON error standards.</span>
+  </a>
+  <a class="aio-card" href="06-development-and-deployment/">
+    <span class="aio-card__icon">🚀</span>
+    <span class="aio-card__title">Setup & Hosting</span>
+    <span class="aio-card__desc">Environment keys, sample data seeding, Vercel & Render deployment, and uptime monitoring.</span>
+  </a>
+</div>
+
+<hr />
+<details>
+<summary><strong>For Developers: Platform Stack &amp; Summary Specifications</strong></summary>
 <table>
 <thead>
 <tr>
-<th style="text-align: left;">Field</th>
-<th style="text-align: left;">Details</th>
+<th style="text-align: left;">Component</th>
+<th style="text-align: left;">Technology Used</th>
+<th style="text-align: left;">Purpose</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong>Platform Name</strong></td>
-<td style="text-align: left;">Real Estate AIO (EstateOS)</td>
+<td style="text-align: left;"><strong>Monorepo</strong></td>
+<td style="text-align: left;">npm Workspaces (<code>packages/*</code>, <code>apps/*</code>), Node.js <code>&gt;=20</code></td>
+<td style="text-align: left;">Keeps frontend, backend, and shared rules in sync</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Monorepo Workspaces</strong></td>
-<td style="text-align: left;"><code>@real-estate/shared</code>, <code>@real-estate/api</code>, <code>@real-estate/web</code></td>
+<td style="text-align: left;"><strong>Shared Package</strong></td>
+<td style="text-align: left;"><code>@real-estate/shared</code> (TypeScript + Zod)</td>
+<td style="text-align: left;">Single source of truth for validation &amp; data shapes</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Frontend Stack</strong></td>
-<td style="text-align: left;">React 19, Vite 7, TypeScript, Tailwind CSS, shadcn/ui patterns, Framer Motion, TanStack Query v5, React Hook Form + Zod</td>
+<td style="text-align: left;"><strong>Frontend App</strong></td>
+<td style="text-align: left;"><code>@real-estate/web</code> (React 19, Vite 7, Tailwind CSS, Framer Motion, TanStack Query v5)</td>
+<td style="text-align: left;">Public showcase, Team Dashboard, and Tenant Portal</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Backend Stack</strong></td>
-<td style="text-align: left;">Node.js <code>&gt;=20</code>, Express 4, TypeScript, Zod, Helmet, CORS, <code>express-rate-limit</code></td>
+<td style="text-align: left;"><strong>Backend API</strong></td>
+<td style="text-align: left;"><code>@real-estate/api</code> (Express 4, Helmet, CORS, <code>express-rate-limit</code>)</td>
+<td style="text-align: left;">Auth verification, RBAC rules, AES-256-GCM encryption, AI &amp; payments</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Database &amp; Platform</strong></td>
-<td style="text-align: left;">Supabase (PostgreSQL, Auth, Storage, Realtime WebSockets)</td>
+<td style="text-align: left;"><strong>Database &amp; Infra</strong></td>
+<td style="text-align: left;">Supabase (PostgreSQL + RLS, Auth, Storage, Realtime WebSockets)</td>
+<td style="text-align: left;">Multi-tenant persistence, file storage, and live chat updates</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>AI &amp; Payments</strong></td>
-<td style="text-align: left;">Swappable <code>AiProvider</code> (Gemini API default) &amp; <code>PaymentProvider</code> (<code>PrototypePaymentProvider</code>)</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Security Highlights</strong></td>
-<td style="text-align: left;">Supabase JWT + RBAC (<code>owner</code>, <code>manager</code>, <code>agent</code>, <code>tenant</code>), PostgreSQL RLS, Short-Lived Signed URLs, AES-256-GCM PII Encryption</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Hosting Targets</strong></td>
-<td style="text-align: left;">Vercel (<code>apps/web</code>), Render (<code>apps/api</code> via <code>render.yaml</code>), Supabase Cloud</td>
+<td style="text-align: left;"><strong>Hosting Blueprint</strong></td>
+<td style="text-align: left;">Vercel (<code>apps/web</code>), Render (<code>render.yaml</code> for <code>apps/api</code>)</td>
+<td style="text-align: left;">Automated builds from GitHub</td>
 </tr>
 </tbody>
 </table>
-<hr />
-<h2 id="platform-overview">🧭 Platform Overview<a class="headerlink" href="#platform-overview" title="Permanent link">&para;</a></h2>
-<p>Real Estate AIO unifies three interfaces under a single multi-tenant organization architecture:</p>
-<ol>
-<li><strong>Public Portfolio &amp; Concierge (<code>/</code>, <code>/properties</code>, <code>/properties/:slug</code>):</strong> Unauthenticated visitors explore published listings, experience a 418-frame WebP scroll-linked architectural hero, submit viewing inquiries, and chat with the AI concierge.</li>
-<li><strong>Owner &amp; Team Operations Dashboard (<code>/dashboard</code>):</strong> Organization owners, managers, and agents manage properties, multi-unit inventories, CRM clients, viewing inquiries, leases, invoices, prototype payments, maintenance tickets, team invitations, and organization settings.</li>
-<li><strong>Client &amp; Tenant Self-Service Portal (<code>/portal</code>):</strong> Tenants review active leases, pay open invoices with simulated checkout and receipts, file maintenance requests with private photo attachments, and manage their own profile settings.</li>
-</ol>
-<hr />
-<h2 id="suggested-reading-flow">📖 Suggested Reading Flow<a class="headerlink" href="#suggested-reading-flow" title="Permanent link">&para;</a></h2>
-<ol>
-<li>Start with <strong><a href="01-overview/">01 — Platform Overview</a></strong> to understand core modules and role capabilities.</li>
-<li>Review <strong><a href="02-architecture/">02 — Architecture &amp; Monorepo</a></strong> for workspace boundaries and data-flow diagrams.</li>
-<li>Inspect <strong><a href="03-database-and-security/">03 — Database &amp; Security</a></strong> for schema design, RLS/RBAC rules, Storage buckets, and AES-256-GCM encryption.</li>
-<li>Use <strong><a href="04-api-reference/">04 — API Reference</a></strong> as the route-by-route backend contract guide.</li>
-<li>Explore <strong><a href="05-frontend-modules/">05 — Frontend Modules</a></strong> for UI routes, state invalidation, and Realtime chat integration.</li>
-<li>Follow <strong><a href="06-development-and-deployment/">06 — Development &amp; Deployment</a></strong> to configure environments, seed encrypted demo data, deploy to Vercel/Render, and keep the API warm.</li>
-</ol>
-<hr />
-<h2 id="quick-links">🔗 Quick Links<a class="headerlink" href="#quick-links" title="Permanent link">&para;</a></h2>
-<ul>
-<li>Root Repository Overview: <code>README.md</code> (at repository root)</li>
-<li><a href="02-architecture/b-system-architecture/">System Architecture &amp; Diagrams</a></li>
-<li><a href="03-database-and-security/d-field-encryption/">AES-256-GCM Field Encryption</a></li>
-<li><a href="04-api-reference/a-auth-health-and-errors/">API Endpoints Reference</a></li>
-<li><a href="06-development-and-deployment/c-database-seeding/">Encrypted Database Seeding</a></li>
-<li><a href="06-development-and-deployment/d-deployment-render-vercel/">Vercel, Render &amp; Keep-Alive Setup</a></li>
-</ul>
-<hr />
-<p><a href="01-overview/">Next ➡️ Platform Overview</a></p>
+</details>
 
 
 
@@ -1642,6 +1693,10 @@
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
   
+    <div class="md-copyright__highlight">
+      Real Estate AIO Documentation
+    </div>
+  
   
     Made with
     <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
@@ -1663,7 +1718,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "content.code.copy"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "content.code.copy", "search.suggest", "search.highlight"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>

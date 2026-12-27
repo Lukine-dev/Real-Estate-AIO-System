@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Engineering, architecture, security, API, frontend, and operations documentation for the Real Estate AIO (EstateOS) multi-tenant platform.">
+        <meta name="description" content="Clear, plain-language and engineering documentation for the Real Estate AIO (EstateOS) portfolio management platform.">
       
       
       
@@ -14,7 +14,7 @@
         <link rel="prev" href="../c-clients-inquiries-and-leases-api/">
       
       
-        <link rel="next" href="../../05-frontend-modules/">
+        <link rel="next" href="../../06-development-and-deployment/">
       
       
         
@@ -46,10 +46,12 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
       
     
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -67,7 +69,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="amber" data-md-color-accent="amber">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -82,6 +84,19 @@
       
     </div>
     <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            
+  <div class="dyno-announce-inner">
+    <span>Real Estate AIO Documentation — Written for property teams, clients, and developers.</span>
+    <a href="../../06-development-and-deployment/a-local-development/">Quick Start ↗</a>
+  </div>
+
+          </div>
+          
+        </aside>
       
     </div>
     
@@ -125,7 +140,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="amber" data-md-color-accent="amber"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="blue"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
     
   
 </form>
@@ -160,6 +175,8 @@
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
       
     </form>
     <div class="md-search__output">
@@ -257,6 +274,8 @@
       
         
       
+        
+      
     
     
     
@@ -283,7 +302,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
+    Getting Started
   
 
     
@@ -305,7 +324,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Overview
+    Getting Started
   
 
           </label>
@@ -327,7 +346,7 @@
   <span class="md-ellipsis">
     
   
-    Platform Features
+    What Real Estate AIO Does
   
 
     
@@ -355,7 +374,35 @@
   <span class="md-ellipsis">
     
   
-    Roles & Personas
+    Who Uses the Platform (Roles)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-overview/c-glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plain-English Glossary
   
 
     
@@ -421,7 +468,7 @@
   <span class="md-ellipsis">
     
   
-    Architecture & Monorepo
+    How the System Works
   
 
     
@@ -443,7 +490,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Architecture & Monorepo
+    How the System Works
   
 
           </label>
@@ -465,7 +512,7 @@
   <span class="md-ellipsis">
     
   
-    Monorepo Structure
+    Project Workspace Layout
   
 
     
@@ -521,7 +568,7 @@
   <span class="md-ellipsis">
     
   
-    Core Data Flows
+    Everyday Workflows & Data Flows
   
 
     
@@ -589,7 +636,7 @@
   <span class="md-ellipsis">
     
   
-    Database & Security
+    Security & Data Protection
   
 
     
@@ -611,7 +658,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Database & Security
+    Security & Data Protection
   
 
           </label>
@@ -633,7 +680,7 @@
   <span class="md-ellipsis">
     
   
-    Database Schema
+    What Information Is Stored
   
 
     
@@ -661,7 +708,7 @@
   <span class="md-ellipsis">
     
   
-    RLS & RBAC Policies
+    Permissions & Tenant Isolation
   
 
     
@@ -689,7 +736,7 @@
   <span class="md-ellipsis">
     
   
-    Storage Buckets & Signed URLs
+    Document & Photo Storage
   
 
     
@@ -717,7 +764,203 @@
   <span class="md-ellipsis">
     
   
-    Field-Level AES-256-GCM Encryption
+    Readable Data Encryption
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../05-frontend-modules/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feature Modules (Frontend)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Feature Modules (Frontend)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-frontend-modules/a-public-site-and-parallax/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Public Showcase & Listings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-frontend-modules/b-team-dashboard-and-property-drawer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Team Dashboard & Property Drawer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-frontend-modules/c-crm-clients-and-tenant-portal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Client CRM & Tenant Portal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-frontend-modules/d-realtime-chat-and-ai-concierge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Live Chat & AI Concierge
   
 
     
@@ -774,7 +1017,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
         
           
           <div class="md-nav__link md-nav__container">
@@ -785,7 +1028,7 @@
   <span class="md-ellipsis">
     
   
-    API Reference
+    API Reference (For Developers)
   
 
     
@@ -796,18 +1039,18 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
-    API Reference
+    API Reference (For Developers)
   
 
           </label>
@@ -829,7 +1072,7 @@
   <span class="md-ellipsis">
     
   
-    Auth, Health, Rate Limits & Errors
+    Auth, Health, Limits & Errors
   
 
     
@@ -966,57 +1209,74 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#invoices-prototype-payments-apipayments" class="md-nav__link">
+  <a href="#module-highlights" class="md-nav__link">
     <span class="md-ellipsis">
       
-        💳 Invoices &amp; Prototype Payments (/api/payments)
+        Module Highlights
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Module Highlights">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#invoices-payments-apipayments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Invoices &amp; Payments (/api/payments)
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#maintenance-tickets-apimaintenance" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#maintenance-apimaintenance" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🛠️ Maintenance Tickets (/api/maintenance)
+        Maintenance (/api/maintenance)
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#profiles-organization-settings-team-apiprofiles" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#profiles-settings-team-apiprofiles" class="md-nav__link">
     <span class="md-ellipsis">
       
-        👤 Profiles, Organization Settings &amp; Team (/api/profiles)
+        Profiles, Settings &amp; Team (/api/profiles)
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#chat-ai-concierge-apichat" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#chat-ai-apichat" class="md-nav__link">
     <span class="md-ellipsis">
       
-        💬 Chat &amp; AI Concierge (/api/chat)
+        Chat &amp; AI (/api/chat)
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#storage-signed-urls-apistorage" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#signed-storage-urls-apistorage" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ☁️ Storage Signed URLs (/api/storage)
+        Signed Storage URLs (/api/storage)
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1024,202 +1284,6 @@
   
 </nav>
       
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-        
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
-      
-        
-        
-          
-        
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../05-frontend-modules/" class="md-nav__link ">
-              
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Frontend Modules
-  
-
-    
-  </span>
-  
-  
-
-            </a>
-            
-              
-              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Frontend Modules
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../05-frontend-modules/a-public-site-and-parallax/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Public Site & Scroll Parallax
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../05-frontend-modules/b-team-dashboard-and-property-drawer/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Team Dashboard & Property Drawer
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../05-frontend-modules/c-crm-clients-and-tenant-portal/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CRM Clients & Tenant Portal
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../05-frontend-modules/d-realtime-chat-and-ai-concierge/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Realtime Chat & AI Concierge
-  
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -1281,7 +1345,7 @@
   <span class="md-ellipsis">
     
   
-    Development & Deployment
+    Setup & Hosting
   
 
     
@@ -1303,7 +1367,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Development & Deployment
+    Setup & Hosting
   
 
           </label>
@@ -1325,7 +1389,7 @@
   <span class="md-ellipsis">
     
   
-    Local Development Setup
+    Local Quick Start
   
 
     
@@ -1353,7 +1417,7 @@
   <span class="md-ellipsis">
     
   
-    Environment Variables Reference
+    Environment Keys Reference
   
 
     
@@ -1381,7 +1445,7 @@
   <span class="md-ellipsis">
     
   
-    Database Migrations & Encrypted Seeding
+    Database Setup & Sample Data
   
 
     
@@ -1409,7 +1473,7 @@
   <span class="md-ellipsis">
     
   
-    Production Deployment (Vercel, Render, Supabase)
+    Going Live (Vercel, Render & Supabase)
   
 
     
@@ -1437,7 +1501,7 @@
   <span class="md-ellipsis">
     
   
-    Keep-Alive & Operations Guide
+    Keeping the App Awake & Monitoring
   
 
     
@@ -1485,57 +1549,74 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#invoices-prototype-payments-apipayments" class="md-nav__link">
+  <a href="#module-highlights" class="md-nav__link">
     <span class="md-ellipsis">
       
-        💳 Invoices &amp; Prototype Payments (/api/payments)
+        Module Highlights
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Module Highlights">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#invoices-payments-apipayments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Invoices &amp; Payments (/api/payments)
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#maintenance-tickets-apimaintenance" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#maintenance-apimaintenance" class="md-nav__link">
     <span class="md-ellipsis">
       
-        🛠️ Maintenance Tickets (/api/maintenance)
+        Maintenance (/api/maintenance)
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#profiles-organization-settings-team-apiprofiles" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#profiles-settings-team-apiprofiles" class="md-nav__link">
     <span class="md-ellipsis">
       
-        👤 Profiles, Organization Settings &amp; Team (/api/profiles)
+        Profiles, Settings &amp; Team (/api/profiles)
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#chat-ai-concierge-apichat" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#chat-ai-apichat" class="md-nav__link">
     <span class="md-ellipsis">
       
-        💬 Chat &amp; AI Concierge (/api/chat)
+        Chat &amp; AI (/api/chat)
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#storage-signed-urls-apistorage" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#signed-storage-urls-apistorage" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ☁️ Storage Signed URLs (/api/storage)
+        Signed Storage URLs (/api/storage)
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1557,16 +1638,28 @@
 
 
 <h1 id="payments-maintenance-profiles-chat-storage-api">Payments, Maintenance, Profiles, Chat &amp; Storage API<a class="headerlink" href="#payments-maintenance-profiles-chat-storage-api" title="Permanent link">&para;</a></h1>
-<p>This reference covers operational, self-service, and real-time routes across the remaining 5 backend modules.</p>
+<p class="aio-lead">
+Handles day-to-day billing, simulated rent checkout, repair ticket tracking, self-service profile & agency settings, AI chat conversations, and expiring passes for private files.
+</p>
+
 <hr />
-<h2 id="invoices-prototype-payments-apipayments">💳 Invoices &amp; Prototype Payments (<code>/api/payments</code>)<a class="headerlink" href="#invoices-prototype-payments-apipayments" title="Permanent link">&para;</a></h2>
+<h2 id="module-highlights">Module Highlights<a class="headerlink" href="#module-highlights" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Safe Payment Testing:</strong> <code>PrototypePaymentProvider</code> creates simulated checkout sessions (<code>proto_*</code>), lets users confirm success or decline outcomes, marks invoices paid, and generates itemized receipts without processing real money.</li>
+<li><strong>Self-Service With Guardrails:</strong> Anyone can update their own name, phone, and avatar; only Owners and Managers can update organization settings or invite team members; only Owners can remove team accounts.</li>
+<li><strong>Expiring File Passes:</strong> Private lease PDFs and repair ticket photos are accessed exclusively through short-lived signed URLs after checking company ownership.</li>
+</ul>
+<hr />
+<details open="open">
+<summary><strong>For Developers: Endpoints Across Payments, Maintenance, Profiles, Chat &amp; Storage</strong></summary>
+<h3 id="invoices-payments-apipayments">Invoices &amp; Payments (<code>/api/payments</code>)<a class="headerlink" href="#invoices-payments-apipayments" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">Method</th>
-<th style="text-align: left;">Path</th>
+<th style="text-align: left;">Endpoint</th>
 <th style="text-align: left;">Allowed Roles</th>
-<th style="text-align: left;">Description</th>
+<th style="text-align: left;">Behavior</th>
 </tr>
 </thead>
 <tbody>
@@ -1574,61 +1667,60 @@
 <td style="text-align: left;"><code>GET</code></td>
 <td style="text-align: left;"><code>/api/payments/invoices</code></td>
 <td style="text-align: left;">Authenticated in org</td>
-<td style="text-align: left;">Lists invoices (scoped to own tenant invoices for <code>tenant</code> role)</td>
+<td style="text-align: left;">Lists invoices (tenants see only own)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>POST</code></td>
 <td style="text-align: left;"><code>/api/payments/invoices</code></td>
-<td style="text-align: left;"><strong><code>owner</code>, <code>manager</code></strong></td>
-<td style="text-align: left;">Creates a new invoice (<code>draft</code>, <code>open</code>, etc.)</td>
+<td style="text-align: left;"><code>owner</code>, <code>manager</code></td>
+<td style="text-align: left;">Creates invoice</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>PATCH</code></td>
 <td style="text-align: left;"><code>/api/payments/invoices/:id</code></td>
-<td style="text-align: left;"><strong><code>owner</code>, <code>manager</code></strong></td>
-<td style="text-align: left;">Updates invoice status (e.g., mark <code>void</code> or <code>overdue</code>)</td>
+<td style="text-align: left;"><code>owner</code>, <code>manager</code></td>
+<td style="text-align: left;">Updates status (<code>open</code>, <code>overdue</code>, <code>void</code>, etc.)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>DELETE</code></td>
 <td style="text-align: left;"><code>/api/payments/invoices/:id</code></td>
-<td style="text-align: left;"><strong><code>owner</code>, <code>manager</code></strong></td>
-<td style="text-align: left;">Deletes a non-settled invoice</td>
+<td style="text-align: left;"><code>owner</code>, <code>manager</code></td>
+<td style="text-align: left;">Deletes invoice</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>GET</code></td>
 <td style="text-align: left;"><code>/api/payments</code></td>
 <td style="text-align: left;">Authenticated in org</td>
-<td style="text-align: left;">Lists payment transactions</td>
+<td style="text-align: left;">Lists payment history</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>POST</code></td>
 <td style="text-align: left;"><code>/api/payments/checkout</code></td>
 <td style="text-align: left;">Authenticated in org</td>
-<td style="text-align: left;">Initiates a <code>PrototypePaymentProvider</code> checkout session (<code>prototype_card</code>, <code>prototype_bank_transfer</code>, <code>prototype_wallet</code>)</td>
+<td style="text-align: left;">Starts <code>PrototypePaymentProvider</code> session (<code>prototype_card</code>, <code>prototype_bank_transfer</code>, <code>prototype_wallet</code>)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>POST</code></td>
 <td style="text-align: left;"><code>/api/payments/confirm</code></td>
 <td style="text-align: left;">Authenticated in org</td>
-<td style="text-align: left;">Confirms <code>succeeded</code> or simulated <code>failed</code> payment outcome and marks paid invoices automatically</td>
+<td style="text-align: left;">Confirms <code>succeeded</code> or <code>failed</code> simulation and marks invoice paid on success</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>GET</code></td>
 <td style="text-align: left;"><code>/api/payments/:paymentId/receipt</code></td>
 <td style="text-align: left;">Authenticated in org</td>
-<td style="text-align: left;">Returns structured <code>PaymentReceiptDto</code> (<code>RCPT-YYYY-XXXXXX</code>) for succeeded payments</td>
+<td style="text-align: left;">Generates <code>PaymentReceiptDto</code> (<code>RCPT-YYYY-XXXXXX</code>)</td>
 </tr>
 </tbody>
 </table>
-<hr />
-<h2 id="maintenance-tickets-apimaintenance">🛠️ Maintenance Tickets (<code>/api/maintenance</code>)<a class="headerlink" href="#maintenance-tickets-apimaintenance" title="Permanent link">&para;</a></h2>
+<h3 id="maintenance-apimaintenance">Maintenance (<code>/api/maintenance</code>)<a class="headerlink" href="#maintenance-apimaintenance" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">Method</th>
-<th style="text-align: left;">Path</th>
+<th style="text-align: left;">Endpoint</th>
 <th style="text-align: left;">Allowed Roles</th>
-<th style="text-align: left;">Description</th>
+<th style="text-align: left;">Behavior</th>
 </tr>
 </thead>
 <tbody>
@@ -1636,99 +1728,79 @@
 <td style="text-align: left;"><code>GET</code></td>
 <td style="text-align: left;"><code>/api/maintenance</code></td>
 <td style="text-align: left;">Authenticated in org</td>
-<td style="text-align: left;">Lists maintenance tickets (tenants see own tickets; staff sees all org tickets)</td>
+<td style="text-align: left;">Lists repair tickets (scoped cleanly for tenants vs. staff)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>POST</code></td>
 <td style="text-align: left;"><code>/api/maintenance</code></td>
 <td style="text-align: left;">Authenticated in org</td>
-<td style="text-align: left;">Creates a maintenance ticket with optional private <code>maintenance-attachments</code> paths</td>
+<td style="text-align: left;">Submits ticket with private <code>maintenance-attachments</code> paths</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>PATCH</code></td>
 <td style="text-align: left;"><code>/api/maintenance/:id</code></td>
-<td style="text-align: left;"><strong><code>owner</code>, <code>manager</code>, <code>agent</code></strong></td>
-<td style="text-align: left;">Triages priority/status (<code>open</code>, <code>in_progress</code>, <code>resolved</code>, <code>closed</code>) and assigns staff</td>
+<td style="text-align: left;"><code>owner</code>, <code>manager</code>, <code>agent</code></td>
+<td style="text-align: left;">Triages priority/status and assigns team members</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>DELETE</code></td>
 <td style="text-align: left;"><code>/api/maintenance/:id</code></td>
-<td style="text-align: left;"><strong><code>owner</code>, <code>manager</code></strong></td>
-<td style="text-align: left;">Deletes a maintenance ticket</td>
+<td style="text-align: left;"><code>owner</code>, <code>manager</code></td>
+<td style="text-align: left;">Deletes ticket</td>
 </tr>
 </tbody>
 </table>
-<hr />
-<h2 id="profiles-organization-settings-team-apiprofiles">👤 Profiles, Organization Settings &amp; Team (<code>/api/profiles</code>)<a class="headerlink" href="#profiles-organization-settings-team-apiprofiles" title="Permanent link">&para;</a></h2>
+<h3 id="profiles-settings-team-apiprofiles">Profiles, Settings &amp; Team (<code>/api/profiles</code>)<a class="headerlink" href="#profiles-settings-team-apiprofiles" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">Method</th>
-<th style="text-align: left;">Path</th>
+<th style="text-align: left;">Endpoint</th>
 <th style="text-align: left;">Allowed Roles</th>
-<th style="text-align: left;">Rate Limiter / Notes</th>
+<th style="text-align: left;">Notes</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;"><code>GET</code> / <code>PATCH</code></td>
 <td style="text-align: left;"><code>/api/profiles/me</code></td>
 <td style="text-align: left;">Authenticated</td>
-<td style="text-align: left;">Returns caller profile (decrypts <code>phone</code>)</td>
+<td style="text-align: left;">Reads/updates own profile (encrypts/decrypts <code>phone</code>)</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>PATCH</code></td>
-<td style="text-align: left;"><code>/api/profiles/me</code></td>
-<td style="text-align: left;">Authenticated</td>
-<td style="text-align: left;">Self-service update (<code>full_name</code>, encrypted <code>phone</code>, <code>avatar_url</code>, notification prefs); system fields protected</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;"><code>GET</code> / <code>PATCH</code></td>
 <td style="text-align: left;"><code>/api/profiles/organization</code></td>
-<td style="text-align: left;">Authenticated</td>
-<td style="text-align: left;">Returns caller organization (decrypts <code>contact_phone</code>)</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>PATCH</code></td>
-<td style="text-align: left;"><code>/api/profiles/organization</code></td>
-<td style="text-align: left;"><strong><code>owner</code>, <code>manager</code></strong></td>
-<td style="text-align: left;">Self-service org update (business name, <code>contact_phone</code>, logo, currency, <code>settings</code> JSONB)</td>
+<td style="text-align: left;">Read: All org · Write: <code>owner</code>, <code>manager</code></td>
+<td style="text-align: left;">Org branding, encrypted <code>contact_phone</code>, logo, currency, JSONB <code>settings</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>GET</code></td>
 <td style="text-align: left;"><code>/api/profiles/team</code></td>
 <td style="text-align: left;"><code>owner</code>, <code>manager</code>, <code>agent</code></td>
-<td style="text-align: left;">Lists org team members with decrypted <code>phone</code></td>
+<td style="text-align: left;">Lists org team members</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>POST</code></td>
-<td style="text-align: left;"><code>/api/profiles/team/invite</code></td>
-<td style="text-align: left;"><strong><code>owner</code>, <code>manager</code></strong></td>
-<td style="text-align: left;"><code>authSensitiveRateLimiter</code> (30 / 15m) — creates/invites a new staff or tenant member</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>PATCH</code></td>
-<td style="text-align: left;"><code>/api/profiles/team/:userId</code></td>
-<td style="text-align: left;"><strong><code>owner</code>, <code>manager</code></strong></td>
-<td style="text-align: left;"><code>authSensitiveRateLimiter</code> — updates member <code>role</code> or <code>is_active</code></td>
+<td style="text-align: left;"><code>POST</code> / <code>PATCH</code></td>
+<td style="text-align: left;"><code>/api/profiles/team/invite</code> · <code>/:userId</code></td>
+<td style="text-align: left;"><code>owner</code>, <code>manager</code></td>
+<td style="text-align: left;"><code>authSensitiveRateLimiter</code> — invites or adjusts role/status</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>DELETE</code></td>
 <td style="text-align: left;"><code>/api/profiles/team/:userId</code></td>
 <td style="text-align: left;"><strong><code>owner</code> only</strong></td>
-<td style="text-align: left;"><code>authSensitiveRateLimiter</code> — removes a team member account</td>
+<td style="text-align: left;"><code>authSensitiveRateLimiter</code> — deletes member account</td>
 </tr>
 </tbody>
 </table>
-<hr />
-<h2 id="chat-ai-concierge-apichat">💬 Chat &amp; AI Concierge (<code>/api/chat</code>)<a class="headerlink" href="#chat-ai-concierge-apichat" title="Permanent link">&para;</a></h2>
+<h3 id="chat-ai-apichat">Chat &amp; AI (<code>/api/chat</code>)<a class="headerlink" href="#chat-ai-apichat" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">Method</th>
-<th style="text-align: left;">Path</th>
-<th style="text-align: left;">Auth &amp; Rate Limit</th>
-<th style="text-align: left;">Description</th>
+<th style="text-align: left;">Endpoint</th>
+<th style="text-align: left;">Auth &amp; Limiter</th>
+<th style="text-align: left;">Behavior</th>
 </tr>
 </thead>
 <tbody>
@@ -1736,42 +1808,40 @@
 <td style="text-align: left;"><code>GET</code></td>
 <td style="text-align: left;"><code>/api/chat/conversations</code></td>
 <td style="text-align: left;"><code>authenticate</code></td>
-<td style="text-align: left;">Lists organization or tenant conversations</td>
+<td style="text-align: left;">Lists conversations for org or tenant</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>POST</code></td>
 <td style="text-align: left;"><code>/api/chat/conversations</code></td>
-<td style="text-align: left;"><code>optionalAuth</code> + <code>chatRateLimiter</code> (60 / 15m)</td>
-<td style="text-align: left;">Opens a <code>public_inquiry</code> (returns <code>visitor_token</code>) or authenticated <code>tenant_support</code> thread</td>
+<td style="text-align: left;"><code>optionalAuth</code> + <code>chatRateLimiter</code></td>
+<td style="text-align: left;">Starts <code>public_inquiry</code> (returns <code>visitor_token</code>) or <code>tenant_support</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>GET</code></td>
 <td style="text-align: left;"><code>/api/chat/conversations/:id/messages</code></td>
 <td style="text-align: left;"><code>optionalAuth</code></td>
-<td style="text-align: left;">Fetches history (guests supply <code>?visitor_token=...</code>)</td>
+<td style="text-align: left;">Returns message history (guests pass <code>?visitor_token=...</code>)</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>POST</code></td>
 <td style="text-align: left;"><code>/api/chat/conversations/:id/messages</code></td>
 <td style="text-align: left;"><code>optionalAuth</code> + <code>chatRateLimiter</code></td>
-<td style="text-align: left;">Appends user message and invokes <code>GeminiAiProvider</code> when <code>ai_enabled</code> is <code>true</code></td>
+<td style="text-align: left;">Saves message and generates <code>GeminiAiProvider</code> reply when <code>ai_enabled</code> is <code>true</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>PATCH</code></td>
 <td style="text-align: left;"><code>/api/chat/conversations/:id/ai-toggle</code></td>
-<td style="text-align: left;"><code>authenticate</code> (<code>owner</code>, <code>manager</code>, <code>agent</code>)</td>
-<td style="text-align: left;">Toggles <code>ai_enabled</code> on/off for human staff takeover</td>
+<td style="text-align: left;"><code>owner</code>, <code>manager</code>, <code>agent</code></td>
+<td style="text-align: left;">Switches AI on/off for human takeover</td>
 </tr>
 </tbody>
 </table>
-<hr />
-<h2 id="storage-signed-urls-apistorage">☁️ Storage Signed URLs (<code>/api/storage</code>)<a class="headerlink" href="#storage-signed-urls-apistorage" title="Permanent link">&para;</a></h2>
-<p>All endpoints require <code>authenticate</code> and verify <code>req.auth.organizationId</code> path ownership:</p>
+<h3 id="signed-storage-urls-apistorage">Signed Storage URLs (<code>/api/storage</code>)<a class="headerlink" href="#signed-storage-urls-apistorage" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">Method</th>
-<th style="text-align: left;">Path</th>
+<th style="text-align: left;">Endpoint</th>
 <th style="text-align: left;">Allowed Roles</th>
 <th style="text-align: left;">Target Buckets</th>
 </tr>
@@ -1792,13 +1862,14 @@
 <tr>
 <td style="text-align: left;"><code>POST</code></td>
 <td style="text-align: left;"><code>/api/storage/property-image-upload-url</code></td>
-<td style="text-align: left;"><strong><code>owner</code>, <code>manager</code>, <code>agent</code></strong></td>
-<td style="text-align: left;">Public <code>property-images</code> (<code>10 MB</code> limit)</td>
+<td style="text-align: left;"><code>owner</code>, <code>manager</code>, <code>agent</code></td>
+<td style="text-align: left;">Public <code>property-images</code></td>
 </tr>
 </tbody>
 </table>
+</details>
 <hr />
-<p><a href="../c-clients-inquiries-and-leases-api/">⬅️ Clients, Inquiries &amp; Leases API</a> | <a href="../../05-frontend-modules/">Next ➡️ 05 — Frontend Modules</a></p>
+<p><a href="../c-clients-inquiries-and-leases-api/">← Clients, Inquiries &amp; Leases API</a> · <a href="../../06-development-and-deployment/">Next: Setup &amp; Hosting →</a></p>
 
 
 
@@ -1833,6 +1904,10 @@
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
   
+    <div class="md-copyright__highlight">
+      Real Estate AIO Documentation
+    </div>
+  
   
     Made with
     <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
@@ -1854,7 +1929,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.expand", "navigation.indexes", "navigation.top", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>

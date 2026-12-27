@@ -1,0 +1,481 @@
+/* ============================================================================
+   Real Estate AIO Documentation — Clean Editorial Light Theme
+   Inspired by the Dyno clean white + ice-blue + royal-blue reference aesthetic
+   ============================================================================ */
+
+:root {
+  --aio-bg: #ffffff;
+  --aio-surface: #ffffff;
+  --aio-surface-subtle: #f8fafc;
+  --aio-announce-bg: #eef3ff;
+  --aio-announce-fg: #3b5598;
+  --aio-border: #e6eaf0;
+  --aio-border-strong: #d5dce6;
+  --aio-text: #111827;
+  --aio-text-body: #4b5563;
+  --aio-text-muted: #6b7280;
+  --aio-accent: #2e6bff;
+  --aio-accent-hover: #1d56e8;
+  --aio-accent-soft: #f0f5ff;
+  --aio-radius: 8px;
+}
+
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: var(--aio-bg);
+  --md-default-fg-color: var(--aio-text);
+  --md-default-fg-color--light: var(--aio-text-body);
+  --md-default-fg-color--lighter: var(--aio-text-muted);
+  --md-default-fg-color--lightest: var(--aio-border);
+  --md-primary-fg-color: #ffffff;
+  --md-primary-fg-color--light: #ffffff;
+  --md-primary-fg-color--dark: #f8fafc;
+  --md-primary-bg-color: var(--aio-text);
+  --md-accent-fg-color: var(--aio-accent);
+  --md-typeset-a-color: var(--aio-accent);
+  --md-code-bg-color: var(--aio-surface-subtle);
+  --md-code-fg-color: #1f2937;
+}
+
+/* ---------- Announcement Strip (Soft Ice-Blue Bar) ---------- */
+.md-banner {
+  background-color: var(--aio-announce-bg);
+  color: var(--aio-announce-fg);
+  border-bottom: 1px solid #dfe7fb;
+}
+
+.md-banner__inner {
+  margin-top: 0.35rem;
+  margin-bottom: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.dyno-announce-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  text-align: center;
+}
+
+.dyno-announce-inner a {
+  color: var(--aio-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.dyno-announce-inner a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Crisp White Header (Zero Heavy Shadow) ---------- */
+.md-header {
+  background-color: #ffffff;
+  color: var(--aio-text);
+  border-bottom: 1px solid var(--aio-border);
+  box-shadow: none !important;
+}
+
+.md-header__title,
+.md-header__button {
+  color: var(--aio-text);
+}
+
+.md-header__topic .md-ellipsis {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.md-search__form {
+  background-color: var(--aio-surface-subtle);
+  border: 1px solid var(--aio-border);
+  border-radius: 7px;
+  height: 1.95rem;
+  box-shadow: none;
+}
+
+.md-search__form:hover {
+  border-color: var(--aio-border-strong);
+  background-color: #ffffff;
+}
+
+.md-search__input {
+  color: var(--aio-text);
+  font-size: 0.74rem;
+}
+
+.md-search__input::placeholder,
+.md-search__icon {
+  color: var(--aio-text-muted);
+}
+
+/* ---------- Sidebar & TOC Clean Framing ---------- */
+.md-main__inner {
+  margin-top: 1.25rem;
+}
+
+.md-sidebar--primary {
+  border-right: 1px solid transparent;
+}
+
+.md-nav {
+  font-size: 0.74rem;
+  line-height: 1.5;
+}
+
+.md-nav__title {
+  color: var(--aio-text);
+  font-weight: 600;
+  box-shadow: none !important;
+}
+
+.md-nav__link {
+  color: var(--aio-text-body);
+  border-radius: 6px;
+  padding: 0.28rem 0.45rem;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.md-nav__link:hover,
+.md-nav__link:focus {
+  color: var(--aio-text);
+  background-color: var(--aio-surface-subtle);
+}
+
+.md-nav__link--active {
+  color: var(--aio-accent) !important;
+  font-weight: 600;
+  background-color: var(--aio-accent-soft);
+}
+
+.md-nav--secondary .md-nav__title {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--aio-text-muted);
+}
+
+/* ---------- Editorial Content Column & Typography ---------- */
+.md-content__inner {
+  max-width: 48rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 0.5rem;
+  padding-bottom: 3rem;
+}
+
+.md-typeset {
+  color: var(--aio-text-body);
+  font-size: 0.84rem;
+  line-height: 1.75;
+}
+
+.md-typeset h1 {
+  color: var(--aio-text);
+  font-weight: 650;
+  font-size: 1.95rem;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+}
+
+.md-typeset h2 {
+  color: var(--aio-text);
+  font-weight: 600;
+  font-size: 1.28rem;
+  letter-spacing: -0.015em;
+  margin-top: 2.1rem;
+  margin-bottom: 0.75rem;
+  padding-top: 0.25rem;
+}
+
+.md-typeset h3 {
+  color: var(--aio-text);
+  font-weight: 600;
+  font-size: 1rem;
+  margin-top: 1.5rem;
+}
+
+.md-typeset hr {
+  border: 0;
+  border-top: 1px solid var(--aio-border);
+  margin: 1.9rem 0;
+}
+
+/* Lead subtitle directly beneath H1 */
+.aio-lead {
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: var(--aio-text-body);
+  margin-bottom: 1.75rem;
+}
+
+/* ---------- Inline Buttons (Matching Reference "Sign in" Pill & Outline) ---------- */
+.aio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 1.25rem 0 1.75rem;
+}
+
+.aio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.05rem;
+  border-radius: 7px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.aio-btn--primary {
+  background-color: var(--aio-accent);
+  color: #ffffff !important;
+  border: 1px solid var(--aio-accent);
+}
+
+.aio-btn--primary:hover {
+  background-color: var(--aio-accent-hover);
+  border-color: var(--aio-accent-hover);
+}
+
+.aio-btn--secondary {
+  background-color: #ffffff;
+  color: var(--aio-text) !important;
+  border: 1px solid var(--aio-border);
+}
+
+.aio-btn--secondary:hover {
+  border-color: var(--aio-border-strong);
+  background-color: var(--aio-surface-subtle);
+}
+
+/* ---------- Stacked Link Rows ("Start here" Style from Reference) ---------- */
+.aio-link-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin: 1.1rem 0 1.75rem;
+}
+
+.aio-link-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  background-color: var(--aio-surface);
+  border: 1px solid var(--aio-border);
+  border-radius: var(--aio-radius);
+  color: var(--aio-text) !important;
+  text-decoration: none !important;
+  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+
+.aio-link-row:hover {
+  border-color: var(--aio-accent);
+  background-color: #fafcff;
+  transform: translateY(-1px);
+}
+
+.aio-link-row__title {
+  font-weight: 600;
+  font-size: 0.84rem;
+  color: var(--aio-text);
+  display: block;
+}
+
+.aio-link-row__desc {
+  font-size: 0.74rem;
+  color: var(--aio-text-muted);
+  display: block;
+  margin-top: 0.12rem;
+}
+
+.aio-link-row__arrow {
+  color: var(--aio-text-muted);
+  font-size: 0.9rem;
+  flex-shrink: 0;
+  transition: transform 160ms ease, color 160ms ease;
+}
+
+.aio-link-row:hover .aio-link-row__arrow {
+  color: var(--aio-accent);
+  transform: translate(2px, -2px);
+}
+
+/* ---------- 2-Column Category Grid ("Categories" 2x2 Cards from Reference) ---------- */
+.aio-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem;
+  margin: 1.1rem 0 2rem;
+}
+
+@media (max-width: 640px) {
+  .aio-card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.aio-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1.2rem 1.25rem;
+  background-color: var(--aio-surface);
+  border: 1px solid var(--aio-border);
+  border-radius: var(--aio-radius);
+  text-decoration: none !important;
+  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+
+.aio-card:hover {
+  border-color: var(--aio-accent);
+  background-color: #fafcff;
+  transform: translateY(-1px);
+}
+
+.aio-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 7px;
+  background-color: var(--aio-announce-bg);
+  color: var(--aio-accent);
+  font-size: 0.95rem;
+  margin-bottom: 0.35rem;
+}
+
+.aio-card__title {
+  font-size: 0.88rem;
+  font-weight: 650;
+  color: var(--aio-text);
+}
+
+.aio-card__desc {
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: var(--aio-text-muted);
+}
+
+/* ---------- Plain-Language Summary Callout & Soft Badges ---------- */
+.aio-summary-box {
+  padding: 1rem 1.15rem;
+  background-color: var(--aio-announce-bg);
+  border: 1px solid #dbe5fc;
+  border-radius: var(--aio-radius);
+  color: var(--aio-text);
+  margin: 1rem 0 1.6rem;
+}
+
+.aio-summary-box strong {
+  color: var(--aio-announce-fg);
+}
+
+.aio-badge {
+  display: inline-block;
+  padding: 0.14rem 0.52rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  background-color: var(--aio-announce-bg);
+  color: var(--aio-announce-fg);
+  border: 1px solid #dbe5fc;
+  vertical-align: middle;
+}
+
+/* ---------- Clean Collapsible "For Developers" <details> & Admonitions ---------- */
+.md-typeset details,
+.md-typeset .admonition {
+  background-color: #ffffff;
+  border: 1px solid var(--aio-border);
+  border-left: 3px solid var(--aio-accent);
+  border-radius: var(--aio-radius);
+  box-shadow: none;
+  margin: 1.25rem 0;
+  padding: 0;
+}
+
+.md-typeset details > summary {
+  background-color: var(--aio-surface-subtle);
+  color: var(--aio-text);
+  font-weight: 600;
+  font-size: 0.78rem;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+  list-style: none;
+  border-radius: 6px;
+}
+
+.md-typeset details[open] > summary {
+  border-bottom: 1px solid var(--aio-border);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.md-typeset details > :not(summary) {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* ---------- Restrained Tables & Subtle Code Blocks ---------- */
+.md-typeset table:not([class]) {
+  border: 1px solid var(--aio-border);
+  border-radius: var(--aio-radius);
+  box-shadow: none;
+  font-size: 0.76rem;
+}
+
+.md-typeset table:not([class]) th {
+  background-color: var(--aio-surface-subtle);
+  color: var(--aio-text);
+  font-weight: 600;
+  border-bottom: 1px solid var(--aio-border);
+}
+
+.md-typeset table:not([class]) td {
+  border-top: 1px solid var(--aio-border);
+}
+
+.md-typeset pre > code {
+  background-color: var(--aio-surface-subtle);
+  border: 1px solid var(--aio-border);
+  border-radius: var(--aio-radius);
+  font-size: 0.74rem;
+}
+
+.md-typeset code:not(pre code) {
+  background-color: #f3f5f8;
+  color: #1f2937;
+  border-radius: 4px;
+  padding: 0.12em 0.35em;
+  font-size: 0.85em;
+}
+
+/* ---------- Light Minimalist Footer ---------- */
+.md-footer {
+  background-color: #ffffff;
+  color: var(--aio-text-muted);
+  border-top: 1px solid var(--aio-border);
+}
+
+.md-footer-meta {
+  background-color: #ffffff;
+  color: var(--aio-text-muted);
+}
+
+.md-footer__link,
+.md-footer-meta__inner a {
+  color: var(--aio-text-body);
+}
+
+.md-footer__link:hover,
+.md-footer-meta__inner a:hover {
+  color: var(--aio-accent);
+}
