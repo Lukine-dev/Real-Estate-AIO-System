@@ -1,6 +1,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { X } from 'lucide-react';
+import { DURATION_UI, EASE_EDITORIAL } from '@/lib/motion';
 import { cn } from '@/lib/utils';
 
 interface ModalProps {
@@ -39,18 +40,19 @@ export function Modal({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.18, ease: EASE_EDITORIAL }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#111318]/40 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#0A0A0A]/45 backdrop-blur-sm"
           />
           <motion.div
             role="dialog"
             aria-modal="true"
-            initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 12 }}
+            initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 10 }}
             animate={prefersReduced ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
-            exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 8 }}
-            transition={{ duration: 0.18 }}
+            exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 8 }}
+            transition={{ duration: 0.2, ease: EASE_EDITORIAL }}
             className={cn(
-              'relative z-10 max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-[#E6E8EC] bg-white p-6 text-[#111318] shadow-2xl',
+              'relative z-10 max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-[#E6E8EC] bg-white p-6 text-[#0A0A0A] shadow-2xl',
               className,
             )}
           >
@@ -116,8 +118,9 @@ export function Drawer({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: DURATION_UI, ease: EASE_EDITORIAL }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#111318]/40 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#0A0A0A]/45 backdrop-blur-sm"
           />
           <motion.aside
             role="dialog"
@@ -125,9 +128,9 @@ export function Drawer({
             initial={prefersReduced ? { opacity: 0 } : { x: '100%' }}
             animate={prefersReduced ? { opacity: 1 } : { x: 0 }}
             exit={prefersReduced ? { opacity: 0 } : { x: '100%' }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.25, ease: EASE_EDITORIAL }}
             className={cn(
-              'relative z-10 flex h-full w-full max-w-lg flex-col overflow-hidden border-l border-[#E6E8EC] bg-white text-[#111318] shadow-2xl',
+              'relative z-10 flex h-full w-full max-w-lg flex-col overflow-hidden border-l border-[#0A0A0A]/10 bg-white text-[#0A0A0A] shadow-2xl',
               className,
             )}
           >

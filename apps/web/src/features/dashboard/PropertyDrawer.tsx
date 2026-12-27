@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { motion } from 'framer-motion';
 import {
   createPropertySchema,
   createUnitSchema,
@@ -58,6 +59,7 @@ import { EmptyState, TableSkeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/components/ui/toast';
 import { HelpTip, Tip } from '@/components/ui/tooltip';
 import { QuickAssignModal } from '@/features/dashboard/QuickAssignModal';
+import { DURATION_UI, EASE_EDITORIAL } from '@/lib/motion';
 import { useAuth } from '@/hooks/useAuth';
 import { apiClient } from '@/lib/api';
 import { invalidatePortfolioQueries, portfolioKeys } from '@/lib/queryKeys';
@@ -931,45 +933,38 @@ export function PropertyDrawer({
             </div>
           </div>
 
-          {/* Drawer Tabs (hidden during Create so user focuses on creation first) */}
+          {/* Drawer Tabs with Snappy layoutId Active Pill */}
           {mode !== 'create' && (
             <div className="mt-4 grid grid-cols-3 gap-1.5 rounded-2xl border border-[#E8EAEE] bg-[#F6F7F9] p-1">
-              <button
-                type="button"
-                onClick={() => setTab('overview')}
-                className={cn(
-                  'rounded-xl py-2 text-xs font-semibold transition-all',
-                  tab === 'overview'
-                    ? 'bg-[#111318] text-white shadow-sm'
-                    : 'text-[#6B7280] hover:text-[#111318]',
-                )}
-              >
-                Overview &amp; Details
-              </button>
-              <button
-                type="button"
-                onClick={() => setTab('units')}
-                className={cn(
-                  'rounded-xl py-2 text-xs font-semibold transition-all',
-                  tab === 'units'
-                    ? 'bg-[#111318] text-white shadow-sm'
-                    : 'text-[#6B7280] hover:text-[#111318]',
-                )}
-              >
-                Units ({totalUnits})
-              </button>
-              <button
-                type="button"
-                onClick={() => setTab('clients')}
-                className={cn(
-                  'rounded-xl py-2 text-xs font-semibold transition-all',
-                  tab === 'clients'
-                    ? 'bg-[#111318] text-white shadow-sm'
-                    : 'text-[#6B7280] hover:text-[#111318]',
-                )}
-              >
-                Clients ({linkedClients.length})
-              </button>
+              {(
+                [
+                  { id: 'overview', label: 'Overview & Details' },
+                  { id: 'units', label: `Units (${totalUnits})` },
+                  { id: 'clients', label: `Clients (${linkedClients.length})` },
+                ] as const
+              ).map((item) => {
+                const active = tab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setTab(item.id)}
+                    className={cn(
+                      'relative rounded-xl py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A255]',
+                      active ? 'text-white' : 'text-[#6B7280] hover:text-[#0A0A0A]',
+                    )}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="property-drawer-tab"
+                        transition={{ duration: DURATION_UI, ease: EASE_EDITORIAL }}
+                        className="absolute inset-0 rounded-xl bg-[#0A0A0A] shadow-sm"
+                      />
+                    )}
+                    <span className="relative z-10">{item.label}</span>
+                  </button>
+                );
+              })}
             </div>
           )}
         </div>

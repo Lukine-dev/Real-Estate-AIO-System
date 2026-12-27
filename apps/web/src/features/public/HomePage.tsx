@@ -1,15 +1,17 @@
 import { useState, type FormEvent } from 'react';
 import type { PropertyDto } from '@real-estate/shared';
 import { useQuery } from '@tanstack/react-query';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Building2 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
+import { GoldRule, ImageAperture, RevealLine } from '@/components/motion';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Drawer } from '@/components/ui/modal';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ScrollParallaxTour } from '@/components/home/ScrollParallaxTour';
 import { FloatingChatWidget } from '@/features/chat/FloatingChatWidget';
+import { DURATION_EDITORIAL, EASE_EDITORIAL, VIEWPORT_ONCE } from '@/lib/motion';
 import { portfolioKeys } from '@/lib/queryKeys';
 import { apiClient } from '@/lib/api';
 import { formatCurrency } from '@/lib/utils';
@@ -25,7 +27,6 @@ interface PublicPropertyItem extends PropertyDto {
 
 export function HomePage() {
   const navigate = useNavigate();
-  const prefersReduced = useReducedMotion();
 
   const [location, setLocation] = useState('');
   const [listingType, setListingType] = useState('');
@@ -51,15 +52,6 @@ export function HomePage() {
     navigate(`/properties?${params.toString()}`);
   };
 
-  const revealProps = prefersReduced
-    ? {}
-    : {
-        initial: { opacity: 0, y: 20 },
-        whileInView: { opacity: 1, y: 0 },
-        viewport: { once: true, margin: '-60px' },
-        transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] as const },
-      };
-
   return (
     <div className="bg-[#FFFFFF] text-[#0A0A0A]">
       {/* 1. Preserved Scroll-Linked Parallax Architectural Walkthrough */}
@@ -76,98 +68,111 @@ export function HomePage() {
       />
 
       {/* 2. Asymmetric Architectural Editorial Band ("Your Home, Your Legacy") */}
-      <motion.section
-        id="editorial-legacy"
-        {...revealProps}
-        className="bg-[#FFFFFF] py-24 sm:py-32"
-      >
+      <section id="editorial-legacy" className="bg-[#FFFFFF] py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
             {/* Left Copy + Borderless Rounded Preview Thumbnails */}
             <div className="space-y-7 lg:col-span-5">
-              <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#B8933F]">
-                Architectural Portfolio Platform
-              </p>
+              <RevealLine>
+                <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#B8933F]">
+                  Architectural Portfolio Platform
+                </p>
+              </RevealLine>
 
-              <h2 className="font-display text-4xl font-semibold leading-[1.1] tracking-tight text-[#0A0A0A] sm:text-5xl">
-                Your Home, Your Legacy, Designed Forever
-              </h2>
+              <RevealLine delay={0.08}>
+                <h2 className="font-display text-4xl font-semibold leading-[1.1] tracking-tight text-[#0A0A0A] sm:text-5xl">
+                  Your Home, Your Legacy, Designed Forever
+                </h2>
+              </RevealLine>
 
-              <p className="max-w-md text-sm leading-relaxed text-[#525252] sm:text-base">
-                More than a listing catalogue, EstateOS unites residential towers, bespoke villas,
-                encrypted client relations, and private lease workflows inside one calm operating
-                system.
-              </p>
+              <RevealLine delay={0.14}>
+                <p className="max-w-md text-sm leading-relaxed text-[#525252] sm:text-base">
+                  More than a listing catalogue, EstateOS unites residential towers, bespoke villas,
+                  encrypted client relations, and private lease workflows inside one calm operating
+                  system.
+                </p>
+              </RevealLine>
 
-              <div className="flex flex-wrap items-center gap-6 pt-1">
-                <Link
-                  to="/properties"
-                  className="inline-flex items-center gap-2 border-b border-[#C6A255] pb-1 text-xs font-medium uppercase tracking-[0.18em] text-[#0A0A0A] transition-colors hover:text-[#B8933F]"
-                >
-                  <span>Browse Catalogue</span>
-                  <ArrowRight className="h-3.5 w-3.5 text-[#C6A255]" />
-                </Link>
-                <Link
-                  to="/dashboard"
-                  className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-[#6B7280] transition-colors hover:text-[#0A0A0A]"
-                >
-                  <span>Team Dashboard</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
+              <RevealLine delay={0.2}>
+                <div className="flex flex-wrap items-center gap-6 pt-1">
+                  <Link
+                    to="/properties"
+                    className="group relative inline-flex items-center gap-2 pb-1 text-xs font-medium uppercase tracking-[0.18em] text-[#0A0A0A] transition-colors hover:text-[#B8933F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A255]"
+                  >
+                    <span>Browse Catalogue</span>
+                    <ArrowRight className="h-3.5 w-3.5 text-[#C6A255] transition-transform duration-200 group-hover:translate-x-1" />
+                    <span className="absolute inset-x-0 bottom-0 h-px bg-[#C6A255]" />
+                  </Link>
+                  <Link
+                    to="/dashboard"
+                    className="group inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-[#6B7280] transition-colors hover:text-[#0A0A0A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A255]"
+                  >
+                    <span>Team Dashboard</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#C6A255]" />
+                  </Link>
+                </div>
+              </RevealLine>
 
               {/* Borderless Rounded Thumbnail Previews sitting directly on White Canvas */}
               <div className="grid grid-cols-2 gap-4 pt-4">
-                <div className="aspect-[16/10] overflow-hidden rounded-2xl">
+                <ImageAperture delay={0.12} className="aspect-[16/10] rounded-2xl">
                   <img
                     src="/images/showcase-villa.jpg"
                     alt="Cantilevered modern residence exterior"
-                    className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-105"
                   />
-                </div>
-                <div className="aspect-[16/10] overflow-hidden rounded-2xl">
+                </ImageAperture>
+                <ImageAperture delay={0.2} className="aspect-[16/10] rounded-2xl">
                   <img
                     src="/frames/house-tour/frame_0001.webp"
                     alt="Dusk residential courtyard approach"
-                    className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-105"
                   />
-                </div>
+                </ImageAperture>
               </div>
             </div>
 
             {/* Right Isolated Architectural Visual (Zero Card Wrapper / Zero Shadow) */}
             <div className="lg:col-span-7">
-              <div className="aspect-[4/3] overflow-hidden rounded-2xl sm:aspect-[16/12]">
+              <ImageAperture delay={0.1} className="aspect-[4/3] rounded-2xl sm:aspect-[16/12]">
                 <img
                   src="/images/showcase-towers.jpg"
                   alt="Twin limestone residential towers surrounded by landscaped gardens"
-                  className="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.02]"
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-[1.03]"
                 />
-              </div>
+              </ImageAperture>
             </div>
           </div>
         </div>
-      </motion.section>
+      </section>
+
+      {/* Drawn Gold Hairline Band Divider */}
+      <div className="mx-auto max-w-7xl px-6 sm:px-10">
+        <GoldRule />
+      </div>
 
       {/* 3. Split Editorial Philosophy & Hairline Metrics */}
-      <motion.section
-        {...revealProps}
-        className="border-t border-[#C6A255]/35 bg-[#FAF9F6] py-20 sm:py-24"
-      >
+      <section className="bg-[#FAF9F6] py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div className="space-y-3">
-              <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#B8933F]">
-                Unified Operations
-              </p>
-              <h2 className="max-w-xl font-display text-3xl font-semibold leading-tight tracking-tight text-[#0A0A0A] sm:text-4xl">
-                Experience Inspired Living in Every Detail
-              </h2>
+              <RevealLine>
+                <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#B8933F]">
+                  Unified Operations
+                </p>
+              </RevealLine>
+              <RevealLine delay={0.08}>
+                <h2 className="max-w-xl font-display text-3xl font-semibold leading-tight tracking-tight text-[#0A0A0A] sm:text-4xl">
+                  Experience Inspired Living in Every Detail
+                </h2>
+              </RevealLine>
             </div>
-            <p className="max-w-sm text-sm leading-relaxed text-[#525252]">
-              Browse curated residences where architectural clarity, real-time occupancy accuracy,
-              and effortless resident care come together.
-            </p>
+            <RevealLine delay={0.14}>
+              <p className="max-w-sm text-sm leading-relaxed text-[#525252]">
+                Browse curated residences where architectural clarity, real-time occupancy
+                accuracy, and effortless resident care come together.
+              </p>
+            </RevealLine>
           </div>
 
           <div className="mt-14 grid grid-cols-2 divide-y divide-[#0A0A0A]/10 border-y border-[#0A0A0A]/10 sm:grid-cols-4 sm:divide-x sm:divide-y-0">
@@ -179,45 +184,57 @@ export function HomePage() {
               { value: '< 2 min', label: 'Concierge Response' },
               { value: 'AES-256', label: 'Encrypted PII Layer' },
               { value: '100% RLS', label: 'Tenant Data Isolation' },
-            ].map((stat) => (
-              <div key={stat.label} className="px-2 py-7 sm:px-8 first:sm:pl-0">
+            ].map((stat, idx) => (
+              <RevealLine
+                key={stat.label}
+                delay={0.05 * idx}
+                className="px-2 py-7 sm:px-8 first:sm:pl-0"
+              >
                 <p className="font-display text-3xl font-semibold tracking-tight text-[#0A0A0A] sm:text-4xl">
                   {stat.value}
                 </p>
                 <p className="mt-2 text-[11px] font-medium uppercase tracking-[0.2em] text-[#B8933F]">
                   {stat.label}
                 </p>
-              </div>
+              </RevealLine>
             ))}
           </div>
         </div>
-      </motion.section>
+      </section>
+
+      {/* Drawn Gold Hairline Band Divider */}
+      <div className="mx-auto max-w-7xl px-6 sm:px-10">
+        <GoldRule />
+      </div>
 
       {/* 4. Editorial Featured Properties (Live API — Minimal Non-Generic Cards) */}
-      <motion.section
-        id="live-portfolio"
-        {...revealProps}
-        className="bg-[#FFFFFF] py-24 sm:py-32"
-      >
+      <section id="live-portfolio" className="bg-[#FFFFFF] py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <div className="mb-14 flex flex-col justify-between gap-6 border-b border-[#0A0A0A]/10 pb-8 sm:flex-row sm:items-end">
+          <div className="mb-14 flex flex-col justify-between gap-6 pb-8 sm:flex-row sm:items-end">
             <div className="space-y-2">
-              <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#B8933F]">
-                Selected Portfolio
-              </p>
-              <h2 className="font-display text-3xl font-semibold tracking-tight text-[#0A0A0A] sm:text-5xl">
-                Featured Residences
-              </h2>
+              <RevealLine>
+                <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#B8933F]">
+                  Selected Portfolio
+                </p>
+              </RevealLine>
+              <RevealLine delay={0.08}>
+                <h2 className="font-display text-3xl font-semibold tracking-tight text-[#0A0A0A] sm:text-5xl">
+                  Featured Residences
+                </h2>
+              </RevealLine>
             </div>
 
             <Link
               to="/properties"
-              className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-[#0A0A0A] transition-colors hover:text-[#B8933F]"
+              className="group relative inline-flex items-center gap-2 pb-1 text-xs font-medium uppercase tracking-[0.2em] text-[#0A0A0A] transition-colors hover:text-[#B8933F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A255]"
             >
               <span>View Full Catalogue</span>
-              <ArrowRight className="h-4 w-4 text-[#C6A255]" />
+              <ArrowRight className="h-4 w-4 text-[#C6A255] transition-transform duration-200 group-hover:translate-x-1" />
+              <span className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-[#C6A255] transition-transform duration-300 group-hover:scale-x-100" />
             </Link>
           </div>
+
+          <GoldRule className="mb-14 opacity-40" />
 
           {isLoading ? (
             <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
@@ -236,38 +253,49 @@ export function HomePage() {
               </p>
               <div className="mt-6 flex justify-center gap-4">
                 <Link to="/login">
-                  <Button className="bg-[#0A0A0A] text-white hover:bg-[#1A1A1A]">Sign In</Button>
+                  <Button>Sign In</Button>
                 </Link>
                 <Link to="/properties">
-                  <Button variant="outline" className="border-[#0A0A0A]/20">
-                    Browse Catalogue
-                  </Button>
+                  <Button variant="outline">Browse Catalogue</Button>
                 </Link>
               </div>
             </div>
           ) : (
             <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-              {featured.map((property) => (
-                <article key={property.id} className="group flex flex-col">
+              {featured.map((property, idx) => (
+                <motion.article
+                  key={property.id}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={VIEWPORT_ONCE}
+                  transition={{
+                    duration: DURATION_EDITORIAL,
+                    delay: Math.min(idx * 0.06, 0.25),
+                    ease: EASE_EDITORIAL,
+                  }}
+                  className="group flex flex-col"
+                >
                   {/* Large Rounded Image Without Outer Box Borders */}
                   <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#FAF9F6]">
-                    {property.cover_image_url ? (
-                      <img
-                        src={property.cover_image_url}
-                        alt={property.title}
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                      />
-                    ) : (
-                      <div className="flex h-full items-center justify-center text-xs text-[#6B7280]">
-                        <Building2 className="mr-2 h-5 w-5 text-[#C6A255]" />
-                        <span>Architectural Preview</span>
-                      </div>
-                    )}
+                    <ImageAperture delay={Math.min(idx * 0.05, 0.2)} className="h-full w-full">
+                      {property.cover_image_url ? (
+                        <img
+                          src={property.cover_image_url}
+                          alt={property.title}
+                          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        />
+                      ) : (
+                        <div className="flex h-full items-center justify-center text-xs text-[#6B7280]">
+                          <Building2 className="mr-2 h-5 w-5 text-[#C6A255]" />
+                          <span>Architectural Preview</span>
+                        </div>
+                      )}
+                    </ImageAperture>
 
                     <button
                       type="button"
                       onClick={() => setQuickViewProperty(property)}
-                      className="absolute bottom-4 right-4 rounded-full bg-white/95 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#0A0A0A] opacity-95 backdrop-blur-md transition-all hover:bg-[#0A0A0A] hover:text-white sm:opacity-0 sm:group-hover:opacity-100"
+                      className="absolute bottom-4 right-4 rounded-full bg-white/95 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#0A0A0A] opacity-95 backdrop-blur-md transition-all duration-200 hover:bg-[#0A0A0A] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A255] sm:opacity-0 sm:group-hover:opacity-100"
                     >
                       Quick View
                     </button>
@@ -290,13 +318,14 @@ export function HomePage() {
                     </div>
 
                     <div className="mt-2 flex items-start justify-between gap-4">
-                      <div>
+                      <div className="min-w-0">
                         <h3 className="font-display text-xl font-semibold tracking-tight text-[#0A0A0A]">
                           <Link
                             to={`/properties/${property.slug}`}
-                            className="transition-colors hover:text-[#B8933F]"
+                            className="relative inline-block transition-colors hover:text-[#B8933F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A255]"
                           >
-                            {property.title}
+                            <span>{property.title}</span>
+                            <span className="block h-px w-full origin-left scale-x-0 bg-[#C6A255] transition-transform duration-300 group-hover:scale-x-100" />
                           </Link>
                         </h3>
                         <p className="mt-1 text-sm text-[#6B7280]">{property.city}</p>
@@ -311,12 +340,12 @@ export function HomePage() {
                       </Link>
                     </div>
                   </div>
-                </article>
+                </motion.article>
               ))}
             </div>
           )}
         </div>
-      </motion.section>
+      </section>
 
       {/* 5. Deep Obsidian Contrast Band with Brushed-Gold Hairlines */}
       <section className="bg-[#0A0A0A] py-24 text-white sm:py-32">
@@ -324,12 +353,16 @@ export function HomePage() {
           <div className="grid gap-14 lg:grid-cols-12">
             <div className="space-y-8 lg:col-span-5">
               <div className="space-y-3">
-                <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#C6A255]">
-                  How EstateOS Works
-                </p>
-                <h2 className="font-display text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl">
-                  Built for Discerning Owners, Teams &amp; Residents
-                </h2>
+                <RevealLine>
+                  <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#C6A255]">
+                    How EstateOS Works
+                  </p>
+                </RevealLine>
+                <RevealLine delay={0.08}>
+                  <h2 className="font-display text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl">
+                    Built for Discerning Owners, Teams &amp; Residents
+                  </h2>
+                </RevealLine>
               </div>
 
               <div className="divide-y divide-white/10 border-t border-white/10 text-sm text-neutral-300">
@@ -349,8 +382,8 @@ export function HomePage() {
                     title: '24/7 Realtime AI Concierge',
                     copy: 'Answer visitor and tenant questions immediately with live property context and instant human takeover.',
                   },
-                ].map((pillar) => (
-                  <div key={pillar.num} className="flex gap-5 py-5">
+                ].map((pillar, idx) => (
+                  <RevealLine key={pillar.num} delay={0.06 * idx} className="flex gap-5 py-5">
                     <span className="font-mono text-xs font-semibold text-[#C6A255]">
                       {pillar.num}
                     </span>
@@ -360,7 +393,7 @@ export function HomePage() {
                       </h3>
                       <p className="text-xs leading-relaxed text-neutral-400">{pillar.copy}</p>
                     </div>
-                  </div>
+                  </RevealLine>
                 ))}
               </div>
             </div>
@@ -386,7 +419,7 @@ export function HomePage() {
                 <Link
                   key={action.label}
                   to={action.to}
-                  className="group flex items-center justify-between py-8 transition-colors hover:border-[#C6A255]"
+                  className="group flex items-center justify-between py-8 transition-colors hover:border-[#C6A255] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A255]"
                 >
                   <div>
                     <span className="font-display text-5xl font-medium tracking-tight text-white transition-colors group-hover:text-[#C6A255] sm:text-6xl">
@@ -405,48 +438,55 @@ export function HomePage() {
       </section>
 
       {/* 6. Soft Alabaster Editorial Quote & Portal Invitation */}
-      <motion.section {...revealProps} className="bg-[#FAF9F6] py-24 sm:py-28">
+      <section className="bg-[#FAF9F6] py-24 sm:py-28">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="space-y-6 lg:col-span-7">
-              <div className="h-px w-16 bg-[#C6A255]" />
-              <blockquote className="font-serif text-2xl font-normal leading-snug text-[#0A0A0A] sm:text-4xl">
-                &ldquo;Unifying our property catalogue, private lease storage, and AI concierge
-                turned every inquiry into an effortless architectural experience.&rdquo;
-              </blockquote>
-              <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#6B7280]">
-                EstateOS Portfolio Standard · Owner Dashboard &amp; Tenant Portal
-              </p>
+              <GoldRule className="max-w-[4rem]" />
+              <RevealLine delay={0.08}>
+                <blockquote className="font-serif text-2xl font-normal leading-snug text-[#0A0A0A] sm:text-4xl">
+                  &ldquo;Unifying our property catalogue, private lease storage, and AI concierge
+                  turned every inquiry into an effortless architectural experience.&rdquo;
+                </blockquote>
+              </RevealLine>
+              <RevealLine delay={0.14}>
+                <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#6B7280]">
+                  EstateOS Portfolio Standard · Owner Dashboard &amp; Tenant Portal
+                </p>
+              </RevealLine>
 
-              <div className="flex flex-wrap items-center gap-6 pt-2">
-                <Link to="/portal">
-                  <Button className="bg-[#0A0A0A] text-white hover:bg-[#C6A255] hover:text-[#0A0A0A]">
-                    <span>Explore Tenant Portal</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </Button>
-                </Link>
-                <Link
-                  to="/dashboard"
-                  className="inline-flex items-center gap-2 border-b border-[#0A0A0A]/30 pb-1 text-xs font-medium uppercase tracking-[0.18em] text-[#0A0A0A] transition-colors hover:border-[#C6A255] hover:text-[#B8933F]"
-                >
-                  <span>Open Team Console</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
+              <RevealLine delay={0.2}>
+                <div className="flex flex-wrap items-center gap-6 pt-2">
+                  <Link to="/portal">
+                    <Button className="hover:bg-[#C6A255] hover:text-[#0A0A0A]">
+                      <span>Explore Tenant Portal</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </Button>
+                  </Link>
+                  <Link
+                    to="/dashboard"
+                    className="group relative inline-flex items-center gap-2 pb-1 text-xs font-medium uppercase tracking-[0.18em] text-[#0A0A0A] transition-colors hover:text-[#B8933F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A255]"
+                  >
+                    <span>Open Team Console</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-[#C6A255] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <span className="absolute inset-x-0 bottom-0 h-px bg-[#0A0A0A]/25 transition-colors group-hover:bg-[#C6A255]" />
+                  </Link>
+                </div>
+              </RevealLine>
             </div>
 
             <div className="lg:col-span-5">
-              <div className="aspect-[4/3] overflow-hidden rounded-2xl">
+              <ImageAperture delay={0.1} className="aspect-[4/3] rounded-2xl">
                 <img
                   src="/images/showcase-villa.jpg"
                   alt="Sunset architectural residence"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-105"
                 />
-              </div>
+              </ImageAperture>
             </div>
           </div>
         </div>
-      </motion.section>
+      </section>
 
       {/* Quick-View Drawer */}
       <Drawer
@@ -516,7 +556,7 @@ export function HomePage() {
             </div>
 
             <Link to={`/properties/${quickViewProperty.slug}`} className="block pt-2">
-              <Button className="w-full bg-[#0A0A0A] text-white hover:bg-[#C6A255] hover:text-[#0A0A0A]">
+              <Button className="w-full hover:bg-[#C6A255] hover:text-[#0A0A0A]">
                 <span>Open Full Listing &amp; Inquire</span>
                 <ArrowRight className="h-4 w-4" />
               </Button>

@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, UserCheck, X } from 'lucide-react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/hooks/useAuth';
+import { DURATION_UI, EASE_EDITORIAL } from '@/lib/motion';
 import { cn } from '@/lib/utils';
 
 export function PublicLayout() {
@@ -183,100 +185,129 @@ export function PublicLayout() {
       )}
 
       {/* Full-Screen Editorial Navigation Overlay */}
-      {menuOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Site navigation"
-          className="fixed inset-0 z-50 flex flex-col justify-between bg-[#0A0A0A] px-6 py-8 text-white sm:px-12 sm:py-10"
-        >
-          <div className="mx-auto flex w-full max-w-7xl items-center justify-between">
-            <Link
-              to="/"
-              onClick={() => setMenuOpen(false)}
-              className="inline-flex items-center gap-3 font-display text-sm font-semibold uppercase tracking-[0.26em] text-white"
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#C6A255]" />
-              <span>EstateOS</span>
-            </Link>
-            <button
-              type="button"
-              onClick={() => setMenuOpen(false)}
-              aria-label="Close navigation menu"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white transition hover:border-[#C6A255] hover:text-[#C6A255]"
-            >
-              <X className="h-5 w-5" />
-            </button>
-          </div>
-
-          <div className="mx-auto grid w-full max-w-7xl gap-10 lg:grid-cols-12 lg:items-end">
-            <nav className="divide-y divide-white/15 lg:col-span-7">
-              {[
-                { label: 'Welcome', sub: 'Architectural walkthrough & overview', to: '/' },
-                { label: 'Properties', sub: 'Browse all published residences & estates', to: '/properties' },
-                { label: 'For Rent', sub: 'Active residential & commercial leases', to: '/properties?listing_type=rent' },
-                { label: 'For Sale', sub: 'Curated acquisitions & corner lots', to: '/properties?listing_type=sale' },
-                { label: authLabel, sub: 'Access your multi-tenant workspace', to: authDestination },
-              ].map((item, idx) => (
-                <Link
-                  key={item.label}
-                  to={item.to}
-                  onClick={() => setMenuOpen(false)}
-                  className="group flex items-center justify-between py-5 transition-colors hover:border-[#C6A255]"
-                >
-                  <div className="flex items-baseline gap-5">
-                    <span className="font-mono text-xs text-[#C6A255]">
-                      0{idx + 1}
-                    </span>
-                    <div>
-                      <span className="font-display text-3xl font-medium tracking-tight text-white transition-colors group-hover:text-[#C6A255] sm:text-5xl">
-                        {item.label}
-                      </span>
-                      <p className="mt-1 text-xs text-neutral-400">{item.sub}</p>
-                    </div>
-                  </div>
-                  <ArrowUpRight className="h-6 w-6 text-neutral-500 transition-all group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-[#C6A255]" />
-                </Link>
-              ))}
-            </nav>
-
-            <div className="hidden space-y-6 border-l border-white/15 pl-10 lg:col-span-5 lg:block">
-              <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#C6A255]">
-                Portfolio Platform
-              </p>
-              <p className="max-w-sm text-sm leading-relaxed text-neutral-300">
-                Multi-tenant real estate operations unifying public architectural showcases,
-                encrypted CRM pipelines, private lease vaults, and 24/7 AI concierge messaging.
-              </p>
-              <div className="h-px w-24 bg-[#C6A255]/60" />
-              <div className="flex gap-6 text-xs uppercase tracking-[0.18em] text-neutral-400">
-                <Link
-                  to="/dashboard"
-                  onClick={() => setMenuOpen(false)}
-                  className="hover:text-white"
-                >
-                  Team Console
-                </Link>
-                <Link
-                  to="/portal"
-                  onClick={() => setMenuOpen(false)}
-                  className="hover:text-white"
-                >
-                  Tenant Portal
-                </Link>
-              </div>
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site navigation"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: DURATION_UI, ease: EASE_EDITORIAL }}
+            className="fixed inset-0 z-50 flex flex-col justify-between bg-[#0A0A0A] px-6 py-8 text-white sm:px-12 sm:py-10"
+          >
+            <div className="mx-auto flex w-full max-w-7xl items-center justify-between">
+              <Link
+                to="/"
+                onClick={() => setMenuOpen(false)}
+                className="inline-flex items-center gap-3 font-display text-sm font-semibold uppercase tracking-[0.26em] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A255]"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-[#C6A255]" />
+                <span>EstateOS</span>
+              </Link>
+              <button
+                type="button"
+                onClick={() => setMenuOpen(false)}
+                aria-label="Close navigation menu"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white transition hover:border-[#C6A255] hover:text-[#C6A255] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A255]"
+              >
+                <X className="h-5 w-5" />
+              </button>
             </div>
-          </div>
 
-          <div className="mx-auto flex w-full max-w-7xl items-center justify-between border-t border-white/10 pt-6 text-xs text-neutral-500">
-            <span>ESTATEOS MULTI-TENANT PORTFOLIO</span>
-            <span>ESC TO CLOSE</span>
-          </div>
-        </div>
-      )}
+            <div className="mx-auto grid w-full max-w-7xl gap-10 lg:grid-cols-12 lg:items-end">
+              <nav className="divide-y divide-white/15 lg:col-span-7">
+                {[
+                  { label: 'Welcome', sub: 'Architectural walkthrough & overview', to: '/' },
+                  { label: 'Properties', sub: 'Browse all published residences & estates', to: '/properties' },
+                  { label: 'For Rent', sub: 'Active residential & commercial leases', to: '/properties?listing_type=rent' },
+                  { label: 'For Sale', sub: 'Curated acquisitions & corner lots', to: '/properties?listing_type=sale' },
+                  { label: authLabel, sub: 'Access your multi-tenant workspace', to: authDestination },
+                ].map((item, idx) => (
+                  <motion.div
+                    key={item.label}
+                    initial={{ opacity: 0, y: 14 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 8 }}
+                    transition={{
+                      duration: 0.36,
+                      delay: 0.04 + idx * 0.045,
+                      ease: EASE_EDITORIAL,
+                    }}
+                  >
+                    <Link
+                      to={item.to}
+                      onClick={() => setMenuOpen(false)}
+                      className="group flex items-center justify-between py-5 transition-colors hover:border-[#C6A255] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A255]"
+                    >
+                      <div className="flex items-baseline gap-5">
+                        <span className="font-mono text-xs text-[#C6A255]">
+                          0{idx + 1}
+                        </span>
+                        <div>
+                          <span className="font-display text-3xl font-medium tracking-tight text-white transition-colors group-hover:text-[#C6A255] sm:text-5xl">
+                            {item.label}
+                          </span>
+                          <p className="mt-1 text-xs text-neutral-400">{item.sub}</p>
+                        </div>
+                      </div>
+                      <ArrowUpRight className="h-6 w-6 text-neutral-500 transition-all duration-200 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-[#C6A255]" />
+                    </Link>
+                  </motion.div>
+                ))}
+              </nav>
+
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.42, delay: 0.16, ease: EASE_EDITORIAL }}
+                className="hidden space-y-6 border-l border-white/15 pl-10 lg:col-span-5 lg:block"
+              >
+                <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#C6A255]">
+                  Portfolio Platform
+                </p>
+                <p className="max-w-sm text-sm leading-relaxed text-neutral-300">
+                  Multi-tenant real estate operations unifying public architectural showcases,
+                  encrypted CRM pipelines, private lease vaults, and 24/7 AI concierge messaging.
+                </p>
+                <div className="h-px w-24 bg-[#C6A255]/60" />
+                <div className="flex gap-6 text-xs uppercase tracking-[0.18em] text-neutral-400">
+                  <Link
+                    to="/dashboard"
+                    onClick={() => setMenuOpen(false)}
+                    className="hover:text-white"
+                  >
+                    Team Console
+                  </Link>
+                  <Link
+                    to="/portal"
+                    onClick={() => setMenuOpen(false)}
+                    className="hover:text-white"
+                  >
+                    Tenant Portal
+                  </Link>
+                </div>
+              </motion.div>
+            </div>
+
+            <div className="mx-auto flex w-full max-w-7xl items-center justify-between border-t border-white/10 pt-6 text-xs text-neutral-500">
+              <span>ESTATEOS MULTI-TENANT PORTFOLIO</span>
+              <span>ESC TO CLOSE</span>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <main className="flex-1">
-        <Outlet />
+        <motion.div
+          key={pathname}
+          initial={{ opacity: 0.92 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: DURATION_UI, ease: EASE_EDITORIAL }}
+        >
+          <Outlet />
+        </motion.div>
       </main>
 
       <footer className="border-t border-[#C6A255]/30 bg-[#0A0A0A] text-white">
