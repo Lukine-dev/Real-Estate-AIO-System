@@ -1,17 +1,41 @@
-# 02 — Architecture & Monorepo
+# How the System Works
 
-Real Estate AIO is structured as an **npm workspaces** TypeScript monorepo (`packages/*` and `apps/*`) designed for strict type sharing, clear backend layering, and clean separation between public and authenticated secrets.
+<p class="aio-lead">
+Real Estate AIO splits its responsibilities across three clean parts: what visitors see in their browser, the security & business rules engine in the middle, and the managed cloud database underneath.
+</p>
 
----
-
-## 📚 Contents in This Section
-
-| Document | Description |
-| :--- | :--- |
-| [Monorepo Structure](./a-monorepo-structure.md) | Workspaces (`@real-estate/shared`, `@real-estate/api`, `@real-estate/web`), build order, and tooling |
-| [System Architecture](./b-system-architecture.md) | Four-tier system diagram, Express layered architecture, and secret boundary design |
-| [Core Data Flows](./c-data-flows.md) | Sequence diagrams for Lease ↔ Unit ↔ Client correlation, AES-256-GCM encryption, and AI Chat |
+<div class="aio-summary-box">
+  <strong>Why this matters:</strong> Keeping screens, security checks, and sensitive keys separated means visitors enjoy a fast, responsive website while private client data and AI keys stay safely locked on the server.
+</div>
 
 ---
 
-[⬅️ Roles & Personas](../01-overview/b-roles-and-personas.md) | [Next ➡️ Monorepo Structure](./a-monorepo-structure.md)
+## Pages in This Section
+
+<div class="aio-link-list">
+  <a class="aio-link-row" href="a-monorepo-structure/">
+    <div>
+      <span class="aio-link-row__title">Project Workspace Layout</span>
+      <span class="aio-link-row__desc">How the website, API server, and shared definitions live together in one organized codebase.</span>
+    </div>
+    <span class="aio-link-row__arrow">↗</span>
+  </a>
+  <a class="aio-link-row" href="b-system-architecture/">
+    <div>
+      <span class="aio-link-row__title">System Architecture</span>
+      <span class="aio-link-row__desc">Visual map of how Vercel, Render, Supabase, and the Gemini AI assistant connect together.</span>
+    </div>
+    <span class="aio-link-row__arrow">↗</span>
+  </a>
+  <a class="aio-link-row" href="c-data-flows/">
+    <div>
+      <span class="aio-link-row__title">Everyday Workflows & Data Flows</span>
+      <span class="aio-link-row__desc">Step-by-step visual flows for assigning a lease, locking personal info, and answering live chat.</span>
+    </div>
+    <span class="aio-link-row__arrow">↗</span>
+  </a>
+</div>
+
+---
+
+[← Plain-English Glossary](../01-overview/c-glossary.md) · [Next: Project Workspace Layout →](a-monorepo-structure.md)

@@ -1,36 +1,42 @@
-# RLS & RBAC Policies
+# Permissions & Tenant Isolation
 
-Real Estate AIO enforces access control at **both** the Express API layer and inside PostgreSQL using Row Level Security (RLS).
+<p class="aio-lead">
+Real Estate AIO checks who you are and what you are allowed to touch at two separate gates—first in the backend API server, and a second time inside the database itself.
+</p>
+
+<div class="aio-summary-box">
+  <strong>Why double-checking matters:</strong> Even if a request reaches the database unexpectedly, PostgreSQL's built-in Row Level Security (RLS) padlocks still refuse any read or edit outside that user's organization and role.
+</div>
 
 ---
 
-## 🔐 Dual-Layer Enforcement Model
+## Who Can Access Each Area
+
+| Area | Public Visitor | Tenant | Agent | Manager | Owner |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Published Property Listings** | Read only | Read only | Full create & edit | Full CRUD + delete/archive | Full CRUD + delete/archive |
+| **Viewing Inquiries** | Submit new request | No CRM access | View & update pipeline, convert to client | Full access + delete | Full access + delete |
+| **CRM Clients & Notes** | None | None | View, add, edit, quick-assign | Full access + delete | Full access + delete |
+| **Leases, Invoices & Payments** | None | View own leases/invoices, pay & download receipts | View organization records | Create, edit, void, delete | Create, edit, void, delete |
+| **Maintenance Tickets** | None | Submit new tickets & view own | View, triage, assign, resolve | Full access + delete | Full access + delete |
+| **Company Settings & Team** | None | Own personal profile only | View team, edit own profile | Edit org settings, invite/update team | All Manager rights + remove team accounts |
+| **Live Chat & AI Toggle** | Start public inquiry thread | View & reply in own support thread | Reply in all org chats & toggle AI on/off | Full staff chat + AI toggle | Full staff chat + AI toggle |
+
+---
+
+<details markdown="1">
+<summary><strong>For Developers: How API Middleware & PostgreSQL RLS Work Together</strong></summary>
 
 1. **API Layer (`apps/api/src/middleware/`):**
-   - `authenticate` verifies the Bearer token with `supabaseAdmin.auth.getUser(token)`, loads `profiles` (`id`, `email`, `organization_id`, `role`, `is_active`), and rejects missing, invalid, unprovisioned, or deactivated users (`401` / `403`).
-   - `requireRoles(...allowedRoles)` gates endpoints using shared role constants (`ADMIN_ROLES = ['owner', 'manager']`, `STAFF_ROLES = ['owner', 'manager', 'agent']`, or `['owner']` for team deletion).
-2. **Database Layer (`supabase/migrations/001`, `003`, `005`):**
-   - User-scoped operations instantiate `createSupabaseUserClient(auth.accessToken)` so PostgreSQL evaluates RLS policies against `auth.uid()`, `public.current_user_org_id()`, and `public.current_user_role()`.
+   - `authenticate` validates the Bearer JWT via `supabaseAdmin.auth.getUser(token)`, checks `profiles.is_active === true`, and binds `req.auth` (`userId`, `email`, `organizationId`, `role`, `accessToken`).
+   - `requireRoles(...allowedRoles)` checks `ADMIN_ROLES` (`['owner', 'manager']`), `STAFF_ROLES` (`['owner', 'manager', 'agent']`), or `['owner']` for team deletion and returns HTTP `403 FORBIDDEN` if unauthorized.
+2. **PostgreSQL Layer (`001`, `003`, `005` migrations):**
+   - User-scoped operations execute through `createSupabaseUserClient(auth.accessToken)`.
+   - Security-definer functions `public.current_user_org_id()` and `public.current_user_role()` isolate every query to `auth.uid()`'s organization and role.
+   - `guard_profile_restricted_fields()` runs `BEFORE UPDATE` on `public.profiles` so self-service updates cannot mutate `role`, `organization_id`, or `is_active`.
+
+</details>
 
 ---
 
-## 📋 Policy Breakdown by Domain
-
-| Domain | Public / Unauthenticated | Tenant (`tenant`) | Staff (`agent`) | Admin (`owner`, `manager`) |
-| :--- | :--- | :--- | :--- | :--- |
-| **Organizations** | Published org context only where exposed via public listings | Read own org metadata | Read own org metadata | Full read & update (`/dashboard/settings`) |
-| **Profiles** | None | Read/update own profile; restricted columns guarded by trigger | Read org team; update own profile | Invite members, toggle roles/status; only `owner` deletes team members |
-| **Properties & Units** | Read `published` listings & public units; submit inquiries | Read via public routes or assigned lease context | Read all org listings/units; create/edit properties & units | Full CRUD including delete/archive (blocked if active leases exist) |
-| **Clients & Inquiries** | `POST /api/properties/inquiries` (rate-limited) | No direct CRM access | View/manage CRM & inquiries | Full CRUD + `DELETE` (`005_rls_delete_policies.sql`) |
-| **Leases, Invoices & Payments** | None | Read own leases/invoices; run checkout & download own receipts | Read/assist org records | Create/update/void/delete leases & invoices |
-| **Maintenance Tickets** | None | Create tickets & view own requests | View & triage/assign/update org tickets | Full CRUD + `DELETE` (`005_rls_delete_policies.sql`) |
-| **Chat & Realtime** | Start & participate in `public_inquiry` thread via API | Read/insert own `tenant_support` threads (`participant_user_id = auth.uid()`) | Read/reply in all org threads (`sender_type = 'staff'`) & toggle `ai_enabled` | Full staff chat access + AI toggle |
-
----
-
-> [!IMPORTANT]
-> Self-service profile endpoints (`PATCH /api/profiles/me`) and database trigger `guard_profile_restricted_fields()` ensure no user can promote their own `role` or switch `organization_id`.
-
----
-
-[⬅️ Database Schema](./a-database-schema.md) | [Next ➡️ Storage Buckets & Signed URLs](./c-storage-buckets.md)
+[← What Information Is Stored](./a-database-schema.md) · [Next: Document & Photo Storage →](c-storage-buckets.md)

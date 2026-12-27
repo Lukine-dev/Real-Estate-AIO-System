@@ -1,35 +1,53 @@
-# Storage Buckets & Signed URLs
+# Document & Photo Storage
 
-Media and legal documents are stored in **five Supabase Storage buckets** configured in `002_storage_buckets.sql` and `004_property_images_bucket.sql`.
-
----
-
-## 🪣 Bucket Inventory
-
-| Bucket ID | Visibility | Max File Size | Allowed MIME Types | Storage Path Convention | Migration |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **`org-logos`** | Public read | 5 MB (`5242880`) | `image/png`, `image/jpeg`, `image/webp`, `image/svg+xml` | `<organization_id>/...` | `002` |
-| **`avatars`** | Public read | 5 MB (`5242880`) | `image/png`, `image/jpeg`, `image/webp` | `<organization_id>/<user_id>/...` | `002` |
-| **`property-images`** | Public read | 10 MB (`10485760`) | `image/png`, `image/jpeg`, `image/webp` | `<organization_id>/<property_id>/<filename>` | `004` |
-| **`lease-docs`** | **Private** | 20 MB (`20971520`) | `application/pdf`, `image/png`, `image/jpeg` | `<organization_id>/...` | `002` |
-| **`maintenance-attachments`** | **Private** | 15 MB (`15728640`) | `image/png`, `image/jpeg`, `image/webp`, `application/pdf` | `<organization_id>/...` | `002` |
+<p class="aio-lead">
+Real Estate AIO separates public marketing photos from private contracts and repair attachments—so listing pictures load fast while legal leases stay strictly locked behind expiring guest passes.
+</p>
 
 ---
 
-## 🔐 Private Storage Access Pattern
+## Public Folders vs. Private Vaults
 
-Private buckets (`lease-docs` and `maintenance-attachments`) are **never** exposed via public URLs. Instead, `apps/api/src/modules/storage/storage.routes.ts` brokers short-lived signed URLs after checking authentication, role, and tenant path prefix (`assertOrgScopedStoragePath` / folder prefix matching `req.auth.organizationId`):
-
-1. **Uploading a Private Document or Attachment:**
-   - Client requests `POST /api/storage/signed-upload-url` with `{ bucket, filePath }`.
-   - API verifies `organization_id` prefix and creates a signed upload token/URL.
-   - Browser uploads binary directly to Supabase Storage without routing large files through Express memory.
-2. **Reading a Private Lease PDF or Attachment:**
-   - Client requests `POST /api/storage/signed-read-url` with `{ bucket, filePath }`.
-   - API verifies caller authorization and returns a time-limited signed URL for temporary viewing/downloading.
-3. **Uploading Public Property Photos:**
-   - Staff (`owner`, `manager`, `agent`) call `POST /api/storage/property-image-upload-url` targeting the `property-images` bucket (`10 MB` limit), storing clean public CDN URLs in `properties.cover_image_url` and `properties.gallery_urls`.
+| Folder (Bucket) | Who Can See It | What Goes Inside | Size Limit |
+| :--- | :--- | :--- | :--- |
+| **`property-images`** | <span class="aio-badge">Public</span> Anyone browsing listings | Property cover photos and listing gallery pictures | Up to 10 MB |
+| **`org-logos`** | <span class="aio-badge">Public</span> Anyone viewing branded pages | Agency company logos uploaded in Settings | Up to 5 MB |
+| **`avatars`** | <span class="aio-badge">Public</span> Signed-in profiles | User profile photos uploaded by staff or tenants | Up to 5 MB |
+| **`lease-docs`** | **Private Vault** — expiring links only | Signed lease PDFs and contract scans | Up to 20 MB |
+| **`maintenance-attachments`** | **Private Vault** — expiring links only | Tenant repair photos and PDF documents | Up to 15 MB |
 
 ---
 
-[⬅️ RLS & RBAC Policies](./b-rls-rbac-policies.md) | [Next ➡️ Field-Level AES-256-GCM Encryption](./d-field-encryption.md)
+## How Private Files Stay Protected
+
+Private lease contracts and maintenance attachments **never** receive permanent web URLs that someone could guess or bookmark outside the system:
+
+1. **Uploading Safely:** When a tenant attaches a photo to a repair ticket (or staff uploads a lease PDF), the backend server first confirms they belong to that company, then hands the browser a one-time upload pass straight to Supabase Storage.
+2. **Opening Safely:** When an authorized staff member or tenant clicks **View Lease PDF**, the backend verifies permissions again and issues a short-lived **Signed URL** that automatically expires shortly afterward.
+
+---
+
+<details markdown="1">
+<summary><strong>For Developers: Bucket Policies, MIME Restrictions & Storage Endpoints</strong></summary>
+
+### Bucket Specifications (`002_storage_buckets.sql` & `004_property_images_bucket.sql`)
+
+| Bucket ID | Path Convention | Allowed MIME Types | Upload Guard |
+| :--- | :--- | :--- | :--- |
+| `org-logos` | `<organization_id>/...` | `image/png`, `image/jpeg`, `image/webp`, `image/svg+xml` | Authenticated staff/admin matching org folder |
+| `avatars` | `<organization_id>/<user_id>/...` | `image/png`, `image/jpeg`, `image/webp` | Authenticated owner matching org + user folder |
+| `property-images` | `<organization_id>/<property_id>/<filename>` | `image/png`, `image/jpeg`, `image/webp` | Staff (`owner`, `manager`, `agent`) matching org folder |
+| `lease-docs` | `<organization_id>/...` | `application/pdf`, `image/png`, `image/jpeg` | Private signed URLs via `/api/storage/*` only |
+| `maintenance-attachments` | `<organization_id>/...` | `image/png`, `image/jpeg`, `image/webp`, `application/pdf` | Private signed URLs via `/api/storage/*` only |
+
+### Signed URL Endpoints (`apps/api/src/modules/storage/storage.routes.ts`)
+
+- `POST /api/storage/signed-read-url` — Brokers short-lived read URLs for `lease-docs` and `maintenance-attachments` after verifying `req.auth.organizationId` prefix via `assertOrgScopedStoragePath`.
+- `POST /api/storage/signed-upload-url` — Issues scoped upload URLs for private buckets.
+- `POST /api/storage/property-image-upload-url` — Staff-only (`owner`, `manager`, `agent`) upload URL for `property-images`.
+
+</details>
+
+---
+
+[← Permissions & Tenant Isolation](./b-rls-rbac-policies.md) · [Next: Readable Data Encryption →](d-field-encryption.md)

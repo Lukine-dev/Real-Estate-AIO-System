@@ -1,52 +1,47 @@
 # Team Dashboard & Unified Property Drawer
 
-Authenticated staff (`owner`, `manager`, `agent`) operate inside `DashboardLayout.tsx`, guarded by `<ProtectedRoute>`.
+<p class="aio-lead">
+Staff members never need to hunt through five different popups to manage a building. Creating listings, editing prices, uploading photos, adding apartments, and assigning residents all happen inside one streamlined slide-over drawer.
+</p>
+
+<div class="aio-summary-box">
+  <strong>Why it feels effortless:</strong> Everything stays connected in real time—updating a unit or assigning a tenant refreshes occupancy counters, client chips, and table badges everywhere at once without hitting refresh.
+</div>
 
 ---
 
-## 🧭 Dashboard Routes (`apps/web/src/App.tsx`)
+## Key Workspace Tools
 
-| Route | Feature Page | Key Capabilities |
-| :--- | :--- | :--- |
-| `/dashboard` | `DashboardOverviewPage.tsx` | Portfolio KPIs, occupancy overview, recent activity |
-| `/dashboard/properties` | `DashboardPropertiesPage.tsx` | Grid/Table view toggle, search/status filters, linked client chips, opens `<PropertyDrawer />` |
-| `/dashboard/properties/:id` | `DashboardPropertyDetailPage.tsx` | Direct URL detail view synchronized with the same property payload |
-| `/dashboard/properties/:id/units` | `PropertyUnitsPage.tsx` | Standalone property units view |
-| `/dashboard/clients` | `DashboardClientsPage.tsx` | Encrypted CRM directory with Property/Residence column |
-| `/dashboard/inquiries` | `DashboardInquiriesPage.tsx` | Viewing inquiry pipeline & one-click conversion to CRM Client |
-| `/dashboard/leases` | `DashboardLeasesPage.tsx` | Lease contracts, private `lease-docs` uploads & signed previews |
-| `/dashboard/invoices` | `DashboardInvoicesPage.tsx` | Create/void invoices and status filtering |
-| `/dashboard/payments` | `DashboardPaymentsPage.tsx` | Organization transaction log & receipts |
-| `/dashboard/maintenance` | `DashboardMaintenancePage.tsx` | Triage, assign, and resolve tenant maintenance tickets |
-| `/dashboard/team` | `DashboardTeamPage.tsx` | Admin invites, role switches, activation toggles (`owner`/`manager`) |
-| `/dashboard/chat` | `DashboardChatPage.tsx` | Staff inbox with live `ai_enabled` toggle & Realtime replies |
-| `/dashboard/settings` | `OrgSettingsPage.tsx` | Self-service organization branding, logo upload (`org-logos`), currency, public JSONB settings |
-| `/dashboard/profile` | `ProfileSettingsPage.tsx` | Staff self-service profile, avatar, and notification preferences |
+- **Switchable Portfolio View:** Browse properties as visual photo cards or switch to a compact operations table with search, status filters (`Draft`, `Published`, `Leased`, `Sold`, `Archived`), and occupant chips.
+- **One Unified Slide-Over Drawer:**
+  1. **Overview & Details:** Auto-generates clean website links from the property title, uploads cover and gallery images, and toggles **Publish / Unpublish** in one click.
+  2. **Units Manager:** Add, update, or delete apartments (`Vacant`, `Occupied`, `Reserved`, `Maintenance`) without leaving the property. For standalone houses or land lots without sub-units, you can assign a client directly.
+  3. **Clients & Occupants:** View every tenant or buyer linked to the property and assign someone new inline.
+- **Safe Actions:** Destructive actions confirm clearly first, prevent double-clicks while saving, and suggest **Archive** if active leases prevent deletion.
 
 ---
 
-## 🪟 Unified `<PropertyDrawer />` (`features/dashboard/PropertyDrawer.tsx`)
+<details markdown="1">
+<summary><strong>For Developers: Dashboard Routes, Drawer Architecture & Cache Keys</strong></summary>
 
-Property Create, View, Edit, Unit CRUD, Client Assignment, Archive, and Delete actions are consolidated into one slide-over `<PropertyDrawer />`:
+### Authenticated Staff Routes (`ProtectedRoute` → `['owner', 'manager', 'agent']`)
 
-- **Stale State Prevention:** Resets React Hook Form defaults cleanly via `useEffect` whenever the drawer opens or the active `property.id` changes, normalizing nullable database values so edit forms never stall.
-- **Sticky Action Header:** Status badge, quick **Publish / Unpublish** toggle, `Edit / Save` toggle, and inline confirmation for **Delete** (with **Archive** offered immediately if active leases block deletion).
-- **Three Coordinated Tabs:**
-  1. **Overview & Details:** Slug auto-generation, specs, amenities, and direct signed uploads to `property-images`.
-  2. **Units:** Inline unit creation, rent/status updates (`vacant`, `occupied`, `reserved`, `maintenance`), and deletion guards.
-  3. **Clients & Occupants:** Displays linked occupants grouped with lease status and triggers `<QuickAssignModal />` inline.
+- `/dashboard` (`DashboardOverviewPage.tsx`)
+- `/dashboard/properties` (`DashboardPropertiesPage.tsx` + `PropertyDrawer.tsx`)
+- `/dashboard/properties/:id` (`DashboardPropertyDetailPage.tsx`)
+- `/dashboard/properties/:id/units` (`PropertyUnitsPage.tsx`)
+- `/dashboard/clients` (`DashboardClientsPage.tsx`) · `/dashboard/inquiries` (`DashboardInquiriesPage.tsx`)
+- `/dashboard/leases` (`DashboardLeasesPage.tsx`) · `/dashboard/invoices` (`DashboardInvoicesPage.tsx`) · `/dashboard/payments` (`DashboardPaymentsPage.tsx`)
+- `/dashboard/maintenance` (`DashboardMaintenancePage.tsx`) · `/dashboard/chat` (`DashboardChatPage.tsx`)
+- `/dashboard/team` (`DashboardTeamPage.tsx`) · `/dashboard/settings` (`OrgSettingsPage.tsx`) · `/dashboard/profile` (`ProfileSettingsPage.tsx`)
+
+### Drawer & Cache Correlation
+
+- **`PropertyDrawer.tsx`:** Consolidates `create | view | edit` modes, runs `form.reset(...)` inside `useEffect` whenever the drawer opens or `selectedProperty.id` changes, and normalizes nullable fields cleanly for React Hook Form + Zod.
+- **`invalidatePortfolioQueries` (`apps/web/src/lib/queryKeys.ts`):** After any property, unit, client, inquiry, or lease mutation, simultaneously invalidates `['properties']`, `['properties', propertyId]`, `['units', propertyId]`, `['clients']`, `['clients', clientId]`, `['leases']`, and `['inquiries']`.
+
+</details>
 
 ---
 
-## 🔁 Shared Query Cache Correlation (`lib/queryKeys.ts`)
-
-Every property, unit, client, inquiry, or lease mutation invokes `invalidatePortfolioQueries(queryClient, { propertyId, clientId })`, simultaneously refreshing:
-
-- `['properties']` and `['properties', propertyId]`
-- `['units', propertyId]` (or `['units']`)
-- `['clients']` and `['clients', clientId]`
-- `['leases']` and `['inquiries']`
-
----
-
-[⬅️ Public Site & Scroll Parallax](./a-public-site-and-parallax.md) | [Next ➡️ CRM Clients & Tenant Portal](./c-crm-clients-and-tenant-portal.md)
+[← Public Showcase & Listings](./a-public-site-and-parallax.md) · [Next: Client CRM & Tenant Portal →](c-crm-clients-and-tenant-portal.md)

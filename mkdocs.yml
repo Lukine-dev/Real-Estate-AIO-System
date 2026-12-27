@@ -1,28 +1,40 @@
 site_name: Real Estate AIO Documentation
-site_description: Engineering, architecture, security, API, frontend, and operations documentation for the Real Estate AIO (EstateOS) multi-tenant platform.
+site_description: Clear, plain-language and engineering documentation for the Real Estate AIO (EstateOS) portfolio management platform.
 repo_name: real-estate-aio-system
+copyright: Real Estate AIO Documentation
 
 theme:
   name: material
+  custom_dir: docs/overrides
+  font:
+    text: Inter
+    code: JetBrains Mono
   features:
     - navigation.sections
     - navigation.expand
     - navigation.indexes
     - navigation.top
     - content.code.copy
+    - search.suggest
+    - search.highlight
   palette:
     - scheme: default
-      primary: amber
-      accent: amber
+      primary: white
+      accent: blue
+
+extra_css:
+  - stylesheets/extra.css
 
 markdown_extensions:
   - toc:
       permalink: true
   - admonition
+  - attr_list
+  - md_in_html
   - tables
   - footnotes
   - def_list
-  - attr_list
+  - pymdownx.details
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
@@ -31,37 +43,38 @@ markdown_extensions:
 
 nav:
   - Home: index.md
-  - Overview:
+  - Getting Started:
       - 01-overview/index.md
-      - Platform Features: 01-overview/a-platform-features.md
-      - Roles & Personas: 01-overview/b-roles-and-personas.md
-  - Architecture & Monorepo:
+      - What Real Estate AIO Does: 01-overview/a-platform-features.md
+      - Who Uses the Platform (Roles): 01-overview/b-roles-and-personas.md
+      - Plain-English Glossary: 01-overview/c-glossary.md
+  - How the System Works:
       - 02-architecture/index.md
-      - Monorepo Structure: 02-architecture/a-monorepo-structure.md
+      - Project Workspace Layout: 02-architecture/a-monorepo-structure.md
       - System Architecture: 02-architecture/b-system-architecture.md
-      - Core Data Flows: 02-architecture/c-data-flows.md
-  - Database & Security:
+      - Everyday Workflows & Data Flows: 02-architecture/c-data-flows.md
+  - Security & Data Protection:
       - 03-database-and-security/index.md
-      - Database Schema: 03-database-and-security/a-database-schema.md
-      - RLS & RBAC Policies: 03-database-and-security/b-rls-rbac-policies.md
-      - Storage Buckets & Signed URLs: 03-database-and-security/c-storage-buckets.md
-      - Field-Level AES-256-GCM Encryption: 03-database-and-security/d-field-encryption.md
-  - API Reference:
+      - What Information Is Stored: 03-database-and-security/a-database-schema.md
+      - Permissions & Tenant Isolation: 03-database-and-security/b-rls-rbac-policies.md
+      - Document & Photo Storage: 03-database-and-security/c-storage-buckets.md
+      - Readable Data Encryption: 03-database-and-security/d-field-encryption.md
+  - Feature Modules (Frontend):
+      - 05-frontend-modules/index.md
+      - Public Showcase & Listings: 05-frontend-modules/a-public-site-and-parallax.md
+      - Team Dashboard & Property Drawer: 05-frontend-modules/b-team-dashboard-and-property-drawer.md
+      - Client CRM & Tenant Portal: 05-frontend-modules/c-crm-clients-and-tenant-portal.md
+      - Live Chat & AI Concierge: 05-frontend-modules/d-realtime-chat-and-ai-concierge.md
+  - API Reference (For Developers):
       - 04-api-reference/index.md
-      - Auth, Health, Rate Limits & Errors: 04-api-reference/a-auth-health-and-errors.md
+      - Auth, Health, Limits & Errors: 04-api-reference/a-auth-health-and-errors.md
       - Properties & Units API: 04-api-reference/b-properties-and-units-api.md
       - Clients, Inquiries & Leases API: 04-api-reference/c-clients-inquiries-and-leases-api.md
       - Payments, Maintenance, Profiles, Chat & Storage API: 04-api-reference/d-payments-maintenance-profiles-chat-storage-api.md
-  - Frontend Modules:
-      - 05-frontend-modules/index.md
-      - Public Site & Scroll Parallax: 05-frontend-modules/a-public-site-and-parallax.md
-      - Team Dashboard & Property Drawer: 05-frontend-modules/b-team-dashboard-and-property-drawer.md
-      - CRM Clients & Tenant Portal: 05-frontend-modules/c-crm-clients-and-tenant-portal.md
-      - Realtime Chat & AI Concierge: 05-frontend-modules/d-realtime-chat-and-ai-concierge.md
-  - Development & Deployment:
+  - Setup & Hosting:
       - 06-development-and-deployment/index.md
-      - Local Development Setup: 06-development-and-deployment/a-local-development.md
-      - Environment Variables Reference: 06-development-and-deployment/b-environment-variables.md
-      - Database Migrations & Encrypted Seeding: 06-development-and-deployment/c-database-seeding.md
-      - Production Deployment (Vercel, Render, Supabase): 06-development-and-deployment/d-deployment-render-vercel.md
-      - Keep-Alive & Operations Guide: 06-development-and-deployment/e-keep-alive-and-operations.md
+      - Local Quick Start: 06-development-and-deployment/a-local-development.md
+      - Environment Keys Reference: 06-development-and-deployment/b-environment-variables.md
+      - Database Setup & Sample Data: 06-development-and-deployment/c-database-seeding.md
+      - Going Live (Vercel, Render & Supabase): 06-development-and-deployment/d-deployment-render-vercel.md
+      - Keeping the App Awake & Monitoring: 06-development-and-deployment/e-keep-alive-and-operations.md

@@ -1,56 +1,54 @@
-# Keep-Alive & Operations Guide
+# Keeping the App Awake & Monitoring
 
-Render's free web service tier spins down inactive instances after periods of no inbound HTTP traffic. Real Estate AIO includes a zero-DB, unauthenticated health endpoint paired with scheduled pinging so cold starts stay minimal.
-
----
-
-## 🩺 1. Zero-Overhead Health Endpoint
-
-- **Method & URL:** `GET https://<your-api-url>.onrender.com/api/health`
-- **Behavior:** Mounted in `apps/api/src/app.ts` **before** authentication, Supabase calls, Gemini initialization, and API rate limiters (`apps/api/src/modules/health/health.routes.ts`).
-- **Response:** `200 OK` with `{ "status": "ok", "uptime": <seconds>, "timestamp": "<iso>" }`.
+<p class="aio-lead">
+Free backend hosting on Render automatically goes to sleep when nobody visits for a short time, causing a noticeable pause on the next click. A tiny check-in ping every 10–12 minutes keeps your server wide awake—without waking the database or spending AI quota.
+</p>
 
 ---
 
-## ⏰ 2. Recommended External Keep-Alive (`cron-job.org` / `UptimeRobot`)
+## Option 1 (Recommended): External Uptime Monitor
 
-For reliable 10–12 minute intervals on Render free tier:
+Tools like **UptimeRobot** or **cron-job.org** are free, dependable, and alert you immediately if the server ever goes offline:
 
-1. Create a monitor in **UptimeRobot** or **cron-job.org**.
-2. Set HTTP Method to **`GET`**.
-3. Set Target URL to **`https://<your-api-url>.onrender.com/api/health`**.
-4. Set Interval to **Every 10 minutes** (or **12 minutes**).
+1. Create a free monitor in **UptimeRobot** or **cron-job.org**.
+2. Set the **Request Type (Method)** to **`GET`**.
+3. Paste your live health URL: `https://<your-api-url>.onrender.com/api/health`.
+4. Set the check interval to **10 or 12 minutes**.
+
+Because `/api/health` skips authentication, database calls, and Gemini AI altogether, every ping finishes in milliseconds with zero extra load.
 
 ---
 
-## 🤖 3. GitHub Actions Backup Cron (`.github/workflows/keep-alive.yml`)
+## Option 2: Built-In GitHub Actions Backup Cron
 
-The repository ships a scheduled workflow (`*/12 * * * *`) as a built-in backup:
+This repository also includes a ready-to-use backup schedule (`.github/workflows/keep-alive.yml`) that pings your server automatically:
 
 1. Open your GitHub repository → **Settings → Secrets and variables → Actions**.
-2. Add a Repository Secret named **`API_HEALTH_URL`** with value `https://<your-api-url>.onrender.com/api/health`.
-3. Trigger manually once under **Actions → Keep API Awake → Run workflow** to verify a green `200 OK` curl response.
+2. Add a secret named **`API_HEALTH_URL`** containing `https://<your-api-url>.onrender.com/api/health`.
+3. Open the **Actions** tab → **Keep API Awake** → click **Run workflow** once to confirm a green check.
 
-> [!NOTE]
-> GitHub Actions scheduled workflows can experience queue delays during peak UTC minutes, so pairing with an external monitor (`cron-job.org` / `UptimeRobot`) ensures consistent uptime.
+*(Note: GitHub's scheduled runners can occasionally delay during peak traffic, so pairing with Option 1 gives the smoothest uptime.)*
 
 ---
 
-## 📚 4. Publishing These Docs to GitHub Pages
+## Publishing These Docs to GitHub Pages
 
-This documentation repository mirrors the **MkDocs Material** structure (`mkdocs.yml`) and includes `.github/workflows/deploy-mkdocs.yml`:
+Your documentation site uses **MkDocs Material** (`mkdocs.yml`) and ships with `.github/workflows/deploy-mkdocs.yml`:
 
-1. Ensure GitHub **Settings → Pages → Source** is set to **Deploy from a branch** → **`gh-pages`** (`/ (root)`).
-2. Commit and push `mkdocs.yml`, `docs/`, and `.github/workflows/deploy-mkdocs.yml` to `main`.
-3. GitHub Actions installs `mkdocs-material`, validates links with `mkdocs build --strict`, and publishes the static documentation site automatically.
+1. Push `mkdocs.yml`, `docs/`, and `.github/workflows/deploy-mkdocs.yml` to `main`.
+2. In GitHub **Settings → Pages**, set the publishing source to **Deploy from a branch** → **`gh-pages`** (`/ (root)`).
+3. GitHub automatically validates every link (`mkdocs build --strict`) and publishes updates cleanly.
 
-Preview locally anytime:
+<details markdown="1">
+<summary><strong>For Developers: Local Preview Command</strong></summary>
 
 ```bash
 pip install mkdocs mkdocs-material
 mkdocs serve
 ```
 
+</details>
+
 ---
 
-[⬅️ Production Deployment (Vercel, Render, Supabase)](./d-deployment-render-vercel.md) | [Home 🏠](../index.md)
+[← Going Live (Vercel, Render & Supabase)](./d-deployment-render-vercel.md) · [Home →](../index.md)

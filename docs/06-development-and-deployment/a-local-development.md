@@ -1,78 +1,73 @@
-# Local Development Setup
+# Local Quick Start
 
-Follow these steps to run **@real-estate/shared**, **@real-estate/api**, and **@real-estate/web** locally.
-
----
-
-## 🧰 Prerequisites
-
-- **Node.js `>= 20.0.0`** (`engines` field in root `package.json`)
-- **npm** (workspaces enabled)
-- A configured **Supabase** project with migrations `001`–`005` applied
+<p class="aio-lead">
+Run the full Real Estate AIO platform on your own computer in four straightforward steps—so you can test listings, dashboard edits, tenant payments, and live chat safely before going live.
+</p>
 
 ---
 
-## 🚀 Step-by-Step Setup
+## Before You Start
+
+- **Node.js `20` or newer** installed on your machine
+- A free **Supabase** project created online (for database, sign-in, and image storage)
+
+---
+
+## 4-Step Setup
+
+1. **Install all workspace packages** from the project's main folder so the website, backend, and shared rules link together.
+2. **Copy the two environment templates** (`apps/api/.env.example` and `apps/web/.env.example`) into `.env` files and fill in your Supabase keys.
+3. **Compile the shared rulebook (`@real-estate/shared`)** once so both apps share the latest forms and statuses.
+4. **Launch both apps together** (`http://localhost:5173` for the website, `http://localhost:4000` for the API).
+
+---
+
+<details markdown="1" open>
+<summary><strong>For Developers: Exact Terminal Commands</strong></summary>
 
 ### 1. Install Dependencies
-
-From the repository root:
 
 ```bash
 npm install
 ```
 
-### 2. Configure Environment Files
+### 2. Copy Environment Files
 
-Copy both template files and enter your own project credentials (see [Environment Variables Reference](./b-environment-variables.md)):
-
+**macOS / Linux / Git Bash:**
 ```bash
 cp apps/api/.env.example apps/api/.env
 cp apps/web/.env.example apps/web/.env
 ```
 
-On Windows PowerShell:
-
+**Windows PowerShell:**
 ```powershell
 Copy-Item apps/api/.env.example apps/api/.env
 Copy-Item apps/web/.env.example apps/web/.env
 ```
 
-### 3. Build Shared Workspace Types First
-
-Both `@real-estate/api` and `@real-estate/web` import `@real-estate/shared`, so compile the shared workspace before running individual services:
+### 3. Build Shared Types & Start Both Dev Servers
 
 ```bash
 npm run build:shared
-```
-
-### 4. Start Development Servers
-
-Run both API (`http://localhost:4000`) and Vite Web SPA (`http://localhost:5173`) concurrently:
-
-```bash
 npm run dev
 ```
 
-Or run them individually:
+Or run each server separately:
 
 ```bash
 npm run dev:api
 npm run dev:web
 ```
 
----
-
-## 🧪 Verification Commands
+### 4. Verify Code Health
 
 ```bash
-# Typecheck all 3 workspaces
 npm run typecheck
-
-# Full production compilation (shared -> api -> web)
 npm run build
 ```
 
+</details>
+
 ---
 
-[⬅️ Section Index](./index.md) | [Next ➡️ Environment Variables Reference](./b-environment-variables.md)
+[← Setup & Hosting](./index.md) · [Next: Environment Keys Reference →](b-environment-variables.md)
