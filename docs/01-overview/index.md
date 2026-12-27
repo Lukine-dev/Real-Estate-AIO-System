@@ -1,25 +1,49 @@
-# 01 — Platform Overview
+# Getting Started
 
-Real Estate AIO is designed to eliminate fragmented spreadsheets, disconnected CRM lists, and static listing sites by giving real estate organizations an end-to-end operational core with multi-tenant isolation.
+<p class="aio-lead">
+Real Estate AIO replaces scattered spreadsheets, disconnected listing sites, and manual email threads with one shared workspace built specifically for property portfolios.
+</p>
 
----
-
-## 📚 Contents in This Section
-
-| Document | Description |
-| :--- | :--- |
-| [Platform Features](./a-platform-features.md) | Summary of public listings, portfolio/unit management, CRM, billing, maintenance, and AI chat modules |
-| [Roles & Personas](./b-roles-and-personas.md) | Breakdown of the four RBAC roles (`owner`, `manager`, `agent`, `tenant`) plus public unauthenticated visitors |
+<div class="aio-summary-box">
+  <strong>In plain English:</strong> Your agency gets a modern public website to attract prospects, a private command center for your staff, and an online portal where tenants pay rent and request repairs—all sharing the same live records.
+</div>
 
 ---
 
-## 🎯 Architectural Goals
+## Pages in This Section
 
-- **Multi-Tenant Organization Isolation:** Every domain table carries an `organization_id` foreign key enforced at both the API layer and PostgreSQL RLS policies.
-- **Bidirectional Property ↔ Client Correlation:** Properties aggregate linked occupants and occupancy ratios, while CRM client profiles surface assigned residences, active leases, and upcoming expiry indicators.
-- **Self-Service Operations:** Organization admins customize branding, logos, currency, and public site settings without developer intervention, while tenants and staff manage their own avatars and notification preferences safely.
-- **Swappable Integrations:** Payment processing (`PaymentProvider`) and AI chat (`AiProvider`) are defined behind clean TypeScript interfaces so prototype or free-tier implementations can be swapped for production gateways without rewriting controllers or UI flows.
+<div class="aio-link-list">
+  <a class="aio-link-row" href="a-platform-features/">
+    <div>
+      <span class="aio-link-row__title">What Real Estate AIO Does</span>
+      <span class="aio-link-row__desc">A non-technical walkthrough of all six core modules, from public listings to AI chat.</span>
+    </div>
+    <span class="aio-link-row__arrow">↗</span>
+  </a>
+  <a class="aio-link-row" href="b-roles-and-personas/">
+    <div>
+      <span class="aio-link-row__title">Who Uses the Platform (Roles)</span>
+      <span class="aio-link-row__desc">How Owners, Managers, Agents, Tenants, and visitors experience the app safely.</span>
+    </div>
+    <span class="aio-link-row__arrow">↗</span>
+  </a>
+  <a class="aio-link-row" href="c-glossary/">
+    <div>
+      <span class="aio-link-row__title">Plain-English Glossary</span>
+      <span class="aio-link-row__desc">Simple definitions for every technical word used across these pages.</span>
+    </div>
+    <span class="aio-link-row__arrow">↗</span>
+  </a>
+</div>
 
 ---
 
-[⬅️ Home](../index.md) | [Next ➡️ Platform Features](./a-platform-features.md)
+## Why Teams Choose This Architecture
+
+- **Every Agency Stays Separate:** Multiple real estate organizations can run on the same platform without ever seeing each other's properties, clients, or files.
+- **No Out-of-Sync Numbers:** Assigning a lease to an apartment automatically marks that unit as occupied and classifies the client as an active tenant or buyer.
+- **Customizable Without Coding:** Owners can update company names, logos, currency, and contact details directly from Settings, while tenants manage their own phone numbers and photos.
+
+---
+
+[← Home](../index.md) · [Next: What Real Estate AIO Does →](a-platform-features.md)

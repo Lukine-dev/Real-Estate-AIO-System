@@ -1,48 +1,55 @@
 # Clients, Inquiries & Leases API
 
-Routers documented on this page: **`/api/clients`**, **`/api/inquiries`**, and **`/api/leases`**.
+<p class="aio-lead">
+Keeps customer contacts, incoming viewing leads, and formal lease contracts tightly coordinated—while automatically scrambling private phone numbers and notes at rest.
+</p>
 
 ---
 
-## 👥 CRM Clients (`/api/clients`)
+## Everyday Rules Enforced Here
 
-Requires `authenticate`. Encrypts `phone` and `notes` on write and decrypts on authorized read:
+- **Automatic Encryption & Decryption:** CRM phone numbers, staff notes, and prospect inquiry details are encrypted when saved and decrypted only for authorized team members.
+- **No Double-Booked Units:** Activating a lease checks if the chosen unit already has an active tenant and stops conflicts with a clear warning.
+- **Automatic Status Sync:** Creating, activating, or ending a lease updates the unit (`Occupied`, `Reserved`, or `Vacant`) and client classification (`Tenant` or `Buyer`) automatically.
 
-| Method | Path | Allowed Roles | Description |
+---
+
+<details markdown="1" open>
+<summary><strong>For Developers: /api/clients, /api/inquiries & /api/leases Endpoints</strong></summary>
+
+### CRM Clients (`/api/clients`)
+
+| Method | Endpoint | Allowed Roles | Notes |
 | :--- | :--- | :--- | :--- |
-| `GET` | `/api/clients` | Staff (`owner`, `manager`, `agent`) | Lists CRM clients with search/type filtering and bidirectional `linked_properties` summaries |
-| `POST` | `/api/clients` | Staff (`owner`, `manager`, `agent`) | Creates a new CRM client (`lead`, `prospect`, `tenant`, `buyer`) |
-| `POST` | `/api/clients/quick-assign` | Staff (`owner`, `manager`, `agent`) | Links a client to a property/unit by creating a lease record, validating conflicts, and syncing unit/client statuses |
-| `GET` | `/api/clients/:id` | Staff (`owner`, `manager`, `agent`) | Returns full client profile with decrypted PII and linked property/lease cards |
-| `PATCH` | `/api/clients/:id` | Staff (`owner`, `manager`, `agent`) | Updates client details or classification |
-| `DELETE` | `/api/clients/:id` | **`owner`, `manager`** | Removes a client record (blocked if active leases depend on it) |
+| `GET` | `/api/clients` | `owner`, `manager`, `agent` | Lists decrypted clients with bidirectional `linked_properties` summaries |
+| `POST` | `/api/clients` | `owner`, `manager`, `agent` | Creates CRM client; encrypts `phone` and `notes` |
+| `POST` | `/api/clients/quick-assign` | `owner`, `manager`, `agent` | Creates/links lease to assign a client to a property/unit cleanly |
+| `GET` | `/api/clients/:id` | `owner`, `manager`, `agent` | Returns full decrypted client record + linked residences |
+| `PATCH` | `/api/clients/:id` | `owner`, `manager`, `agent` | Updates client record |
+| `DELETE` | `/api/clients/:id` | `owner`, `manager` | Deletes client unless linked to active leases |
 
----
+### Viewing Inquiries (`/api/inquiries`)
 
-## 📩 Viewing Inquiries (`/api/inquiries`)
-
-Mounted in `apps/api/src/modules/clients/clients.routes.ts` for authenticated staff management:
-
-| Method | Path | Allowed Roles | Description |
+| Method | Endpoint | Allowed Roles | Notes |
 | :--- | :--- | :--- | :--- |
-| `GET` | `/api/inquiries` | Staff | Lists organization inquiries with decrypted `phone` and `message` |
-| `PATCH` | `/api/inquiries/:id` | Staff | Updates pipeline `status` (`new`, `contacted`, `scheduled`, `closed`) or assigns an agent |
-| `POST` | `/api/inquiries/:id/convert` | Staff | One-click conversion from viewing inquiry to a CRM `clients` record |
-| `DELETE` | `/api/inquiries/:id` | **`owner`, `manager`** | Deletes an inquiry record |
+| `GET` | `/api/inquiries` | `owner`, `manager`, `agent` | Lists org inquiries with decrypted `phone` and `message` |
+| `PATCH` | `/api/inquiries/:id` | `owner`, `manager`, `agent` | Advances pipeline (`new` → `contacted` → `scheduled` → `closed`) or assigns agent |
+| `POST` | `/api/inquiries/:id/convert` | `owner`, `manager`, `agent` | Converts inquiry into a CRM `clients` record |
+| `DELETE` | `/api/inquiries/:id` | `owner`, `manager` | Deletes inquiry |
 
----
+### Leases (`/api/leases`)
 
-## 📜 Leases (`/api/leases`)
+Validates private `document_path` ownership via `assertOrgScopedStoragePath(input.document_path, auth.organizationId)`:
 
-Requires `authenticate`. Private `document_path` values are validated via `assertOrgScopedStoragePath(input.document_path, auth.organizationId)`:
-
-| Method | Path | Allowed Roles | Description |
+| Method | Endpoint | Allowed Roles | Notes |
 | :--- | :--- | :--- | :--- |
-| `GET` | `/api/leases` | Authenticated in org | Lists leases (`tenant` role is filtered strictly to `tenant_user_id === auth.userId`; staff sees full org) |
-| `POST` | `/api/leases` | Staff (`owner`, `manager`) | Creates a lease, rejects conflicting active leases on occupied units, recomputes unit status (`occupied`/`reserved`), and syncs `client_type` |
-| `PATCH` | `/api/leases/:id` | Staff (`owner`, `manager`) | Updates dates, terms, private `document_path`, or status (terminating/expiring last active lease frees unit back to `vacant`) |
-| `DELETE` | `/api/leases/:id` | **`owner`, `manager`** | Removes a lease and recomputes affected unit status |
+| `GET` | `/api/leases` | Authenticated in org | Tenants see only `tenant_user_id === auth.userId`; staff sees full org |
+| `POST` | `/api/leases` | `owner`, `manager` | Creates lease, prevents active unit conflicts, recomputes unit status, syncs `client_type` |
+| `PATCH` | `/api/leases/:id` | `owner`, `manager` | Updates terms, PDF path, or status; terminating/expiring last active lease frees unit to `vacant` |
+| `DELETE` | `/api/leases/:id` | `owner`, `manager` | Deletes lease and recomputes unit availability |
+
+</details>
 
 ---
 
-[⬅️ Properties & Units API](./b-properties-and-units-api.md) | [Next ➡️ Payments, Maintenance, Profiles, Chat & Storage API](./d-payments-maintenance-profiles-chat-storage-api.md)
+[← Properties & Units API](./b-properties-and-units-api.md) · [Next: Payments, Maintenance, Profiles, Chat & Storage API →](d-payments-maintenance-profiles-chat-storage-api.md)

@@ -1,54 +1,100 @@
-# Real Estate AIO Documentation Portal
+# Welcome to Real Estate AIO
 
-Welcome to the technical documentation for **Real Estate AIO (EstateOS)** — a multi-tenant Real Estate Portfolio & Property Management Platform built as a TypeScript monorepo.
+<p class="aio-lead">
+Whether you are managing properties, welcoming tenants, or deploying the codebase, this guide walks you through everything Real Estate AIO can do—explained clearly first, with technical specifications neatly tucked away for developers.
+</p>
 
----
-
-## 📌 Project Metadata
-
-| Field | Details |
-| :--- | :--- |
-| **Platform Name** | Real Estate AIO (EstateOS) |
-| **Monorepo Workspaces** | `@real-estate/shared`, `@real-estate/api`, `@real-estate/web` |
-| **Frontend Stack** | React 19, Vite 7, TypeScript, Tailwind CSS, shadcn/ui patterns, Framer Motion, TanStack Query v5, React Hook Form + Zod |
-| **Backend Stack** | Node.js `>=20`, Express 4, TypeScript, Zod, Helmet, CORS, `express-rate-limit` |
-| **Database & Platform** | Supabase (PostgreSQL, Auth, Storage, Realtime WebSockets) |
-| **AI & Payments** | Swappable `AiProvider` (Gemini API default) & `PaymentProvider` (`PrototypePaymentProvider`) |
-| **Security Highlights** | Supabase JWT + RBAC (`owner`, `manager`, `agent`, `tenant`), PostgreSQL RLS, Short-Lived Signed URLs, AES-256-GCM PII Encryption |
-| **Hosting Targets** | Vercel (`apps/web`), Render (`apps/api` via `render.yaml`), Supabase Cloud |
+<div class="aio-actions">
+  <a class="aio-btn aio-btn--primary" href="01-overview/a-platform-features/">Explore Platform Features</a>
+  <a class="aio-btn aio-btn--secondary" href="06-development-and-deployment/a-local-development/">Developer Quick Start</a>
+</div>
 
 ---
 
-## 🧭 Platform Overview
+## Start here
 
-Real Estate AIO unifies three interfaces under a single multi-tenant organization architecture:
+Real Estate AIO combines a public listing showcase, an internal management dashboard, a self-service tenant portal, and an AI-assisted chat concierge into one connected system. Pick where you would like to begin:
 
-1. **Public Portfolio & Concierge (`/`, `/properties`, `/properties/:slug`):** Unauthenticated visitors explore published listings, experience a 418-frame WebP scroll-linked architectural hero, submit viewing inquiries, and chat with the AI concierge.
-2. **Owner & Team Operations Dashboard (`/dashboard`):** Organization owners, managers, and agents manage properties, multi-unit inventories, CRM clients, viewing inquiries, leases, invoices, prototype payments, maintenance tickets, team invitations, and organization settings.
-3. **Client & Tenant Self-Service Portal (`/portal`):** Tenants review active leases, pay open invoices with simulated checkout and receipts, file maintenance requests with private photo attachments, and manage their own profile settings.
+<div class="aio-link-list">
+  <a class="aio-link-row" href="01-overview/a-platform-features/">
+    <div>
+      <span class="aio-link-row__title">What Real Estate AIO Does</span>
+      <span class="aio-link-row__desc">A plain-English tour of public listings, property & unit management, CRM, payments, and live chat.</span>
+    </div>
+    <span class="aio-link-row__arrow">↗</span>
+  </a>
+  <a class="aio-link-row" href="01-overview/b-roles-and-personas/">
+    <div>
+      <span class="aio-link-row__title">Who Uses the Platform (Roles)</span>
+      <span class="aio-link-row__desc">See what Owners, Managers, Agents, Tenants, and public visitors can view and do.</span>
+    </div>
+    <span class="aio-link-row__arrow">↗</span>
+  </a>
+  <a class="aio-link-row" href="01-overview/c-glossary/">
+    <div>
+      <span class="aio-link-row__title">Plain-English Glossary</span>
+      <span class="aio-link-row__desc">Quick definitions of technical terms like encryption, API, workspace, and signed URLs.</span>
+    </div>
+    <span class="aio-link-row__arrow">↗</span>
+  </a>
+  <a class="aio-link-row" href="06-development-and-deployment/a-local-development/">
+    <div>
+      <span class="aio-link-row__title">Local Quick Start</span>
+      <span class="aio-link-row__desc">Step-by-step setup to install packages, load sample properties, and launch the app on your machine.</span>
+    </div>
+    <span class="aio-link-row__arrow">↗</span>
+  </a>
+</div>
 
 ---
 
-## 📖 Suggested Reading Flow
+## Categories
 
-1. Start with **[01 — Platform Overview](./01-overview/index.md)** to understand core modules and role capabilities.
-2. Review **[02 — Architecture & Monorepo](./02-architecture/index.md)** for workspace boundaries and data-flow diagrams.
-3. Inspect **[03 — Database & Security](./03-database-and-security/index.md)** for schema design, RLS/RBAC rules, Storage buckets, and AES-256-GCM encryption.
-4. Use **[04 — API Reference](./04-api-reference/index.md)** as the route-by-route backend contract guide.
-5. Explore **[05 — Frontend Modules](./05-frontend-modules/index.md)** for UI routes, state invalidation, and Realtime chat integration.
-6. Follow **[06 — Development & Deployment](./06-development-and-deployment/index.md)** to configure environments, seed encrypted demo data, deploy to Vercel/Render, and keep the API warm.
+<div class="aio-card-grid">
+  <a class="aio-card" href="01-overview/">
+    <span class="aio-card__icon">🏠</span>
+    <span class="aio-card__title">Getting Started</span>
+    <span class="aio-card__desc">Understand core capabilities, user permissions, and everyday terminology without reading code.</span>
+  </a>
+  <a class="aio-card" href="02-architecture/">
+    <span class="aio-card__icon">🧭</span>
+    <span class="aio-card__title">How the System Works</span>
+    <span class="aio-card__desc">Visual diagrams showing how the website, backend rules engine, database, and AI chat work together.</span>
+  </a>
+  <a class="aio-card" href="03-database-and-security/">
+    <span class="aio-card__icon">🔒</span>
+    <span class="aio-card__title">Security & Data Protection</span>
+    <span class="aio-card__desc">How tenant separation, private document locks, and personal data encryption keep portfolios safe.</span>
+  </a>
+  <a class="aio-card" href="05-frontend-modules/">
+    <span class="aio-card__icon">✨</span>
+    <span class="aio-card__title">Screens & User Guides</span>
+    <span class="aio-card__desc">Explore the interactive welcome hero, unified Property Drawer, Client CRM, and Tenant Portal.</span>
+  </a>
+  <a class="aio-card" href="04-api-reference/">
+    <span class="aio-card__icon">🔌</span>
+    <span class="aio-card__title">API Reference (For Developers)</span>
+    <span class="aio-card__desc">Complete backend route tables, security checks, rate limits, and JSON error standards.</span>
+  </a>
+  <a class="aio-card" href="06-development-and-deployment/">
+    <span class="aio-card__icon">🚀</span>
+    <span class="aio-card__title">Setup & Hosting</span>
+    <span class="aio-card__desc">Environment keys, sample data seeding, Vercel & Render deployment, and uptime monitoring.</span>
+  </a>
+</div>
 
 ---
 
-## 🔗 Quick Links
+<details markdown="1">
+<summary><strong>For Developers: Platform Stack & Summary Specifications</strong></summary>
 
-- Root Repository Overview: `README.md` (at repository root)
-- [System Architecture & Diagrams](./02-architecture/b-system-architecture.md)
-- [AES-256-GCM Field Encryption](./03-database-and-security/d-field-encryption.md)
-- [API Endpoints Reference](./04-api-reference/a-auth-health-and-errors.md)
-- [Encrypted Database Seeding](./06-development-and-deployment/c-database-seeding.md)
-- [Vercel, Render & Keep-Alive Setup](./06-development-and-deployment/d-deployment-render-vercel.md)
+| Component | Technology Used | Purpose |
+| :--- | :--- | :--- |
+| **Monorepo** | npm Workspaces (`packages/*`, `apps/*`), Node.js `>=20` | Keeps frontend, backend, and shared rules in sync |
+| **Shared Package** | `@real-estate/shared` (TypeScript + Zod) | Single source of truth for validation & data shapes |
+| **Frontend App** | `@real-estate/web` (React 19, Vite 7, Tailwind CSS, Framer Motion, TanStack Query v5) | Public showcase, Team Dashboard, and Tenant Portal |
+| **Backend API** | `@real-estate/api` (Express 4, Helmet, CORS, `express-rate-limit`) | Auth verification, RBAC rules, AES-256-GCM encryption, AI & payments |
+| **Database & Infra** | Supabase (PostgreSQL + RLS, Auth, Storage, Realtime WebSockets) | Multi-tenant persistence, file storage, and live chat updates |
+| **Hosting Blueprint** | Vercel (`apps/web`), Render (`render.yaml` for `apps/api`) | Automated builds from GitHub |
 
----
-
-[Next ➡️ Platform Overview](./01-overview/index.md)
+</details>

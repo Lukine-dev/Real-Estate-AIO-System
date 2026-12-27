@@ -1,91 +1,108 @@
-# Core Data Flows
+# Everyday Workflows & Data Flows
 
-This page documents the three critical cross-layer workflows in Real Estate AIO using Mermaid sequence diagrams.
+<p class="aio-lead">
+See what happens behind the scenes during the platform's three signature moments: assigning a resident to a unit, protecting personal phone numbers, and answering live chat questions.
+</p>
 
 ---
 
-## 🔄 1. Lease Assignment & Occupancy Synchronization
+## 1. Assigning a Lease Keeps Everything in Sync
 
-Creating, updating, or terminating a lease through `LeasesService` (`apps/api/src/modules/leases/leases.service.ts`) or `POST /api/clients/quick-assign` keeps **Unit status**, **Client classification**, and **TanStack Query UI caches** synchronized automatically:
+When a manager assigns a client to an apartment, the system updates **three places at once** so occupancy numbers never drift out of date:
+
+1. Creates the lease contract.
+2. Automatically switches the apartment from **Vacant** to **Occupied** (or **Reserved** if saved as a draft) and refuses double-booking if someone already lives there.
+3. Updates the client's label to **Tenant** (for rentals) or **Buyer** (for sales) and refreshes every screen immediately.
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#EEF3FF', 'primaryTextColor': '#111827', 'primaryBorderColor': '#BFD2FF', 'lineColor': '#64748B', 'secondaryColor': '#F8FAFC', 'tertiaryColor': '#FFFFFF' }}}%%
 sequenceDiagram
     actor Staff as Owner / Manager
-    participant Web as apps/web (React Query)
-    participant API as apps/api (LeasesService)
-    participant DB as Supabase PostgreSQL
+    participant Web as Dashboard Screen
+    participant API as Backend Rules Engine
+    participant DB as Database
 
-    Staff->>Web: Assign Client to Property/Unit (status = active)
-    Web->>API: POST /api/leases (Bearer JWT)
-    API->>DB: Verify property & unit belong to organization_id
-    API->>DB: Check no conflicting active lease exists on unit
-    alt Unit already has an active lease
-        API-->>Web: 409 Conflict (clear warning message)
-    else Slot available
-        API->>DB: Insert lease record
-        API->>DB: Recompute unit status (active -> occupied, draft -> reserved)
-        API->>DB: Sync client_type (rent -> tenant, sale -> buyer)
-        API-->>Web: 201 Created + lease DTO
-        Web->>Web: Invalidate ['properties'], ['properties', id], ['units', id], ['clients']
+    Staff->>Web: Assign Client to Unit (Active Lease)
+    Web->>API: Submit lease request
+    API->>DB: Verify property & unit belong to same company
+    API->>DB: Check if unit already has an active lease
+    alt Unit is already occupied
+        API-->>Web: 409 Conflict — warn before double-booking
+    else Unit is available
+        API->>DB: Save lease record
+        API->>DB: Set Unit = Occupied (or Reserved for Draft)
+        API->>DB: Set Client Type = Tenant (or Buyer)
+        API-->>Web: Saved cleanly
+        Web->>Web: Refresh Properties, Units & Clients views together
     end
 ```
 
 ---
 
-## 🔐 2. AES-256-GCM Encryption & Decryption Pipeline
+## 2. Locking & Unlocking Private Contact Details
 
-Sensitive PII columns are encrypted before writes and decrypted only after JWT, `is_active`, `organization_id`, and RBAC checks succeed:
+Phone numbers, inquiry messages, and CRM notes are scrambled before they ever touch the database, and are only unlocked when an authorized staff member or account owner asks to see them:
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#EEF3FF', 'primaryTextColor': '#111827', 'primaryBorderColor': '#BFD2FF', 'lineColor': '#64748B', 'secondaryColor': '#F8FAFC', 'tertiaryColor': '#FFFFFF' }}}%%
 sequenceDiagram
-    actor User as Authenticated User / Public Visitor
-    participant API as Express Route + Auth/RBAC
-    participant Crypto as src/lib/crypto.ts
-    participant DB as Supabase PostgreSQL
+    actor User as Visitor or Staff
+    participant API as Security Checkpoint
+    participant Crypto as Encryption Helper
+    participant DB as Database
 
-    User->>API: Submit client/inquiry/profile/org phone or notes
-    API->>API: Sanitize control chars & validate with Zod
-    API->>Crypto: encryptField(plaintext)
-    Crypto-->>API: enc:v1:<iv>:<authTag>:<ciphertext>
-    API->>DB: Store ciphertext string
+    User->>API: Submits phone number or private note
+    API->>Crypto: Scramble with secret key (AES-256-GCM)
+    Crypto-->>API: Locked ciphertext (enc:v1:...)
+    API->>DB: Stores locked text safely
 
-    Note over User,DB: Subsequent Authorized Read
-    User->>API: GET /api/clients (Bearer JWT)
-    API->>API: Verify JWT + Role + org_id
-    API->>DB: Fetch rows scoped to organization_id
-    DB-->>API: Encrypted row values
-    API->>Crypto: decryptField(value) (tries current key, then previous key)
-    Crypto-->>API: Plaintext returned in JSON response
+    Note over User,DB: Later, authorized manager opens CRM
+    User->>API: Requests client list (with valid sign-in token)
+    API->>API: Checks role & organization ownership
+    API->>DB: Reads locked text for that organization
+    API->>Crypto: Unlocks readable text using current or previous key
+    Crypto-->>User: Displays clean phone number & notes
 ```
 
 ---
 
-## 🤖 3. Realtime Chat & AI Concierge Flow
+## 3. Instant Chat & AI-to-Human Handover
 
-Public visitors and authenticated tenants communicate over live Supabase Realtime channels backed by `GeminiAiProvider`:
+Messages appear live without refreshing the page. By default, the AI assistant replies using real details about the building or tenant lease—until a human staff member steps in:
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#EEF3FF', 'primaryTextColor': '#111827', 'primaryBorderColor': '#BFD2FF', 'lineColor': '#64748B', 'secondaryColor': '#F8FAFC', 'tertiaryColor': '#FFFFFF' }}}%%
 sequenceDiagram
     actor User as Visitor or Tenant
-    participant Widget as FloatingChatWidget
-    participant RT as Supabase Realtime
-    participant API as apps/api (ChatService)
-    participant AI as GeminiAiProvider
+    participant Widget as Floating Chat Box
+    participant Live as Live Message Channel
+    participant API as Chat Service
+    participant AI as Gemini AI Assistant
 
-    Widget->>RT: Subscribe to conversations & chat_messages
-    User->>Widget: Send question
-    Widget->>API: POST /api/chat/conversations/:id/messages
-    API->>API: Enforce chatRateLimiter (60 req / 15 min)
-    API->>RT: Insert user message -> broadcast via supabase_realtime
-    alt conversation.ai_enabled == true
-        API->>AI: generateReply(history, propertySummary, leaseSummary)
-        AI-->>API: Context-aware response (or local fallback)
-        API->>RT: Insert AI reply -> broadcast immediately to UI
-    else Staff human takeover active (ai_enabled == false)
-        API-->>Widget: Stored for staff response in /dashboard/chat
+    Widget->>Live: Listen for new messages
+    User->>Widget: Types a question
+    Widget->>API: Send message (rate-limited for safety)
+    API->>Live: Save & broadcast message immediately
+    alt AI Concierge is ON
+        API->>AI: Send conversation + property/lease context
+        AI-->>API: Context-grounded reply (or safe local fallback)
+        API->>Live: Save & broadcast AI reply to screen
+    else Staff switched AI OFF (Human Takeover)
+        API-->>Widget: Saved for team member reply in /dashboard/chat
     end
 ```
 
 ---
 
-[⬅️ System Architecture](./b-system-architecture.md) | [Next ➡️ 03 — Database & Security](../03-database-and-security/index.md)
+<details markdown="1">
+<summary><strong>For Developers: Source Files Behind These Workflows</strong></summary>
+
+- **Lease ↔ Unit ↔ Client Synchronization:** `apps/api/src/modules/leases/leases.service.ts` + `apps/api/src/modules/clients/clients.service.ts` (`quickAssign`), paired with `invalidatePortfolioQueries` in `apps/web/src/lib/queryKeys.ts`.
+- **Field-Level Encryption:** `apps/api/src/lib/crypto.ts` (`encryptField`, `decryptField`, key rotation via `FIELD_ENCRYPTION_PREVIOUS_KEY`).
+- **Realtime Chat & AI Takeover:** `apps/api/src/modules/chat/chat.service.ts` + `gemini-ai.provider.ts`, paired with `apps/web/src/features/chat/useRealtimeChat.ts`.
+
+</details>
+
+---
+
+[← System Architecture](./b-system-architecture.md) · [Next: Security & Data Protection →](../03-database-and-security/index.md)

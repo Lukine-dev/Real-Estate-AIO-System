@@ -1,47 +1,58 @@
-# Environment Variables Reference
+# Environment Keys Reference
 
-Real Estate AIO strictly isolates server-side secrets inside `apps/api` while keeping browser variables inside `apps/web`.
+<p class="aio-lead">
+Real Estate AIO stores configuration settings in two separate places so secret keys stay locked inside the backend server while public website addresses stay safely separated.
+</p>
 
-> [!WARNING]
-> Never place `SUPABASE_SERVICE_ROLE_KEY`, `FIELD_ENCRYPTION_KEY`, `FIELD_ENCRYPTION_PREVIOUS_KEY`, or `GEMINI_API_KEY` into `apps/web/.env` or any `VITE_*` variable.
+<div class="aio-summary-box">
+  <strong>Golden security rule:</strong> Only the website file (<code>apps/web/.env</code>) is allowed to start names with <code>VITE_</code>. Never place your encryption key, AI key, or Supabase service-role key inside the website configuration.
+</div>
 
 ---
 
-## 🖥️ Backend Variables (`apps/api/.env`)
+## Which Keys Live Where?
 
-Defined and validated via Zod at startup in `apps/api/src/config/env.ts` (template: `apps/api/.env.example`):
+- **Backend Keys (`apps/api/.env`):** Hold sensitive passwords and secret keys—used for verifying logins, unlocking encrypted phone numbers, signing private PDF links, and calling Google Gemini AI.
+- **Website Keys (`apps/web/.env`):** Hold only your public Supabase project URL, public anon key (protected by database Row Level Security), and the address where the backend API lives.
+
+---
+
+<details markdown="1" open>
+<summary><strong>For Developers: Complete Variable Tables & Key Generator</strong></summary>
+
+### Backend Variables (`apps/api/.env` — from `apps/api/.env.example`)
+
+Validated on startup via Zod in `apps/api/src/config/env.ts`:
 
 | Variable | Required | Default | Purpose |
 | :--- | :--- | :--- | :--- |
-| `NODE_ENV` | Optional | `development` | `development`, `test`, or `production` (hides stack/internal details on 500 errors in production) |
-| `PORT` | Optional | `4000` | Express listening port |
-| `CORS_ORIGIN` | Optional | `http://localhost:5173` | Allowed frontend origin(s), e.g., `https://<your-app>.vercel.app` (comma-separated supported) |
+| `NODE_ENV` | Optional | `development` | `development`, `test`, or `production` |
+| `PORT` | Optional | `4000` | Express server port |
+| `CORS_ORIGIN` | Optional | `http://localhost:5173` | Allowed frontend origin(s), comma-separated |
 | `SUPABASE_URL` | **Yes** | — | Supabase project URL (`https://<your-project-ref>.supabase.co`) |
-| `SUPABASE_ANON_KEY` | **Yes** | — | Supabase anon key used when instantiating user-scoped RLS clients |
-| `SUPABASE_SERVICE_ROLE_KEY` | **Yes** | — | Server-only admin key for auth verification, storage signing, and seeding |
+| `SUPABASE_ANON_KEY` | **Yes** | — | Public Supabase anon key used for user-scoped RLS queries |
+| `SUPABASE_SERVICE_ROLE_KEY` | **Yes** | — | Server-only admin key for auth checks, storage signing, and seeding |
 | `FIELD_ENCRYPTION_KEY` | Recommended | — | 32-byte hex/base64 key for AES-256-GCM PII encryption |
-| `FIELD_ENCRYPTION_PREVIOUS_KEY` | Optional | — | Previous encryption key retained temporarily during zero-downtime key rotation |
-| `GEMINI_API_KEY` | Optional | — | Google Gemini API key (if omitted, `GeminiAiProvider` returns safe local fallback responses) |
-| `GEMINI_MODEL` | Optional | `gemini-2.5-flash` | Target Gemini model identifier |
+| `FIELD_ENCRYPTION_PREVIOUS_KEY` | Optional | — | Backup key retained during zero-downtime key rotation |
+| `GEMINI_API_KEY` | Optional | — | Google Gemini API key (omitting triggers clean local fallback chat replies) |
+| `GEMINI_MODEL` | Optional | `gemini-2.5-flash` | Gemini model ID |
 
-Generate a 32-byte hex key for `FIELD_ENCRYPTION_KEY`:
+**Generate a 32-byte hex encryption key:**
 
 ```bash
 node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```
 
----
-
-## 🌐 Frontend Variables (`apps/web/.env`)
-
-Template: `apps/web/.env.example`:
+### Website Variables (`apps/web/.env` — from `apps/web/.env.example`)
 
 | Variable | Required | Example Value | Purpose |
 | :--- | :--- | :--- | :--- |
 | `VITE_SUPABASE_URL` | **Yes** | `https://<your-project-ref>.supabase.co` | Public Supabase URL for Auth & Realtime WebSockets |
-| `VITE_SUPABASE_ANON_KEY` | **Yes** | `<your-supabase-anon-key>` | Public anon key safe for browser usage with RLS |
-| `VITE_API_BASE_URL` | **Yes** | `http://localhost:4000/api` (dev) / `https://<your-api>.onrender.com/api` (prod) | Target base URL for `apiClient` REST requests |
+| `VITE_SUPABASE_ANON_KEY` | **Yes** | `<your-supabase-anon-key>` | Public anon key gated by database RLS |
+| `VITE_API_BASE_URL` | **Yes** | `http://localhost:4000/api` | Target API base URL (`https://<your-api>.onrender.com/api` in prod) |
+
+</details>
 
 ---
 
-[⬅️ Local Development Setup](./a-local-development.md) | [Next ➡️ Database Migrations & Encrypted Seeding](./c-database-seeding.md)
+[← Local Quick Start](./a-local-development.md) · [Next: Database Setup & Sample Data →](c-database-seeding.md)

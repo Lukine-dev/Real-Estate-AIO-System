@@ -1,53 +1,67 @@
-# Monorepo Structure
+# Project Workspace Layout
 
-The repository root `package.json` configures npm workspaces (`packages/*` and `apps/*`) and requires **Node.js `>=20.0.0`** with **TypeScript `^5.8.2`**.
+<p class="aio-lead">
+Instead of scattering website code, backend server code, and validation rules across separate repositories, Real Estate AIO organizes everything inside one shared folder structure (called a <em>monorepo</em>).
+</p>
+
+<div class="aio-summary-box">
+  <strong>The key benefit:</strong> Whenever a property field or status changes—such as adding a new unit status—both the website screens and the backend server adopt the exact same rule immediately, preventing mismatches.
+</div>
 
 ---
 
-## 📦 Workspace Packages
+## The Three Building Blocks
 
-| Package | Path | Role & Key Dependencies |
+| Building Block | Everyday Role | Who Touches It |
 | :--- | :--- | :--- |
-| **`@real-estate/shared`** | `packages/shared` | Single source of truth for domain enums (`enums.ts`) and Zod DTO/query/mutation schemas (`schemas/`). Compiled first via `build:shared`. |
-| **`@real-estate/api`** | `apps/api` | Express 4 + TypeScript backend (`helmet`, `cors`, `express-rate-limit`, `zod`, `@supabase/supabase-js`, `dotenv`), plus `scripts/seed.ts`. |
-| **`@real-estate/web`** | `apps/web` | React 19 + Vite 7 + Tailwind CSS + Framer Motion + React Router v7 + TanStack Query v5 + React Hook Form + Zod + Radix UI Tooltip. |
+| **1. The Website (`apps/web`)** | Everything visitors, staff, and tenants see and click—from the public listing gallery to the dashboard and tenant portal. | Visitors, Tenants, Staff, Frontend Devs |
+| **2. The Backend Server (`apps/api`)** | The invisible checkpoint that verifies sign-ins, encrypts private data, enforces permissions, and talks to AI and storage safely. | Protected server runtime only |
+| **3. The Shared Rulebook (`packages/shared`)** | One shared dictionary of allowed statuses (`Vacant`, `Occupied`, `Published`) and form validation rules used by both sides. | Shared by `apps/web` and `apps/api` |
+
+Alongside those three folders, the **`supabase/`** directory holds the numbered database blueprints (`migrations/`) that build tables, file buckets, and database padlocks cleanly.
 
 ---
 
-## 🗂️ Root & Workspace Scripts
+<details markdown="1">
+<summary><strong>For Developers: Workspace Packages, Build Scripts & Directory Tree</strong></summary>
 
-Defined in the root `package.json`:
+Root `package.json` configures **npm workspaces** (`packages/*`, `apps/*`) targeting **Node.js `>=20.0.0`** and **TypeScript `^5.8.2`**.
 
-| Script | Command | Purpose |
+### Workspace Packages
+
+| Package Name | Path | Core Stack |
 | :--- | :--- | :--- |
-| `build:shared` | `npm run build --workspace=@real-estate/shared` | Compiles shared DTOs and Zod schemas so API and Web can import `@real-estate/shared` |
-| `dev:api` | `npm run dev --workspace=@real-estate/api` | Runs Express API in watch mode (`tsx watch src/index.ts`) |
-| `dev:web` | `npm run dev --workspace=@real-estate/web` | Starts Vite development server |
-| `dev` | `npm run build:shared && concurrently ...` | Builds shared package first, then runs `dev:api` and `dev:web` together |
-| `build` | Builds `shared` → `api` → `web` | Full production compilation pipeline (`tsc` + `vite build`) |
-| `typecheck` | Typechecks `shared`, `api`, and `web` | Strict `--noEmit` verification across every package |
+| `@real-estate/shared` | `packages/shared` | Shared enums (`enums.ts`) & Zod schemas (`schemas/*.ts`) |
+| `@real-estate/api` | `apps/api` | Express 4, Zod, Helmet, CORS, `express-rate-limit`, `@supabase/supabase-js`, `tsx` |
+| `@real-estate/web` | `apps/web` | React 19, Vite 7, Tailwind CSS, Framer Motion, React Router v7, TanStack Query v5, React Hook Form + Zod |
 
-Additional API workspace script (`apps/api/package.json`):
+### Workspace Commands
 
-- `npm run seed --workspace=@real-estate/api` (`tsx scripts/seed.ts`) — Runs the idempotent, encryption-aware Supabase demo data seeder.
+| Command | Purpose |
+| :--- | :--- |
+| `npm run build:shared` | Compiles `@real-estate/shared` first so API and Web resolve updated types |
+| `npm run dev` | Builds shared package, then runs `dev:api` (`:4000`) and `dev:web` (`:5173`) concurrently |
+| `npm run build` | Compiles `shared` → `api` → `web` for production |
+| `npm run typecheck` | Runs `tsc --noEmit` across all three workspaces |
+| `npm run seed --workspace=@real-estate/api` | Seeds idempotent demo data with encrypted PII fields (`apps/api/scripts/seed.ts`) |
 
----
-
-## 📁 Shared Package Layout (`packages/shared/src/`)
+### Shared Schemas Folder (`packages/shared/src/`)
 
 ```text
 packages/shared/src/
-├── index.ts                # Re-exports enums and all schema modules
+├── index.ts                # Re-exports enums and schemas
 ├── enums.ts                # USER_ROLES, PROPERTY_TYPES, PROPERTY_STATUSES, UNIT_STATUSES, ...
 └── schemas/
-    ├── common.ts           # Pagination, error/success envelopes, shared primitives
-    ├── properties.ts       # Property, Unit, and Viewing Inquiry schemas & DTOs
-    ├── clients.ts          # CRM Client and Quick-Assign schemas & DTOs
+    ├── common.ts           # Pagination and standard response helpers
+    ├── properties.ts       # Property, Unit, and Viewing Inquiry schemas
+    ├── clients.ts          # CRM Client and Quick-Assign schemas
     ├── profiles.ts         # Organization settings, self profile, and team invite schemas
-    ├── payments.ts         # Lease/Invoice/Payment schemas & prototype checkout DTOs
+    ├── payments.ts         # Lease, Invoice, and Prototype Payment schemas
     └── chat.ts             # Conversation, chat message, and AI toggle schemas
 ```
 
+</details>
+
 ---
 
-[⬅️ Section Index](./index.md) | [Next ➡️ System Architecture](./b-system-architecture.md)
+[← How the System Works](./index.md) · [Next: System Architecture →](b-system-architecture.md)

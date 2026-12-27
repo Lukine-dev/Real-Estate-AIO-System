@@ -1,78 +1,69 @@
-# Auth, Health, Rate Limits & Errors
+# Auth, Health, Limits & Errors
 
-Every HTTP request to `apps/api/src/app.ts` traverses a hardened middleware pipeline before reaching feature routers.
-
----
-
-## 🩺 Lightweight Health Check
-
-| Method | Path | Auth | Middleware Bypass | Response |
-| :--- | :--- | :--- | :--- | :--- |
-| `GET` | `/api/health` | None | Mounted **before** `apiRateLimiter`, strict `CORS_ORIGIN`, auth, Supabase queries, and Gemini calls | `200 OK` JSON |
-
-Example response (`apps/api/src/modules/health/health.routes.ts`):
-
-```json
-{
-  "status": "ok",
-  "uptime": 124.51,
-  "timestamp": "2026-01-01T00:00:00.000Z"
-}
-```
-
-> [!NOTE]
-> `app.set('trust proxy', 1)` is configured before rate limiting so Render reverse-proxy `X-Forwarded-For` headers do not trigger `ERR_ERL_UNEXPECTED_X_FORWARDED_FOR`.
+<p class="aio-lead">
+Before any request reaches a property, client, or lease record, it passes through protective checkpoints that confirm identity, stop automated spam floods, and return clear error feedback if something goes wrong.
+</p>
 
 ---
 
-## 🛡️ Security Middleware Pipeline
+## Built-In Protections in Plain Language
 
-1. **`helmet`:** Sets protective HTTP response headers.
-2. **Permissive Health CORS + Strict App CORS:** `GET /api/health` permits monitoring pings from any origin; all `/api/*` endpoints enforce `CORS_ORIGIN` (comma-separated origins supported).
-3. **JSON Body Limit & Sanitization:** `express.json({ limit: '2mb' })` followed by `sanitizeRequest` (`src/middleware/sanitize.ts`), which strips null bytes and non-printable ASCII control characters and drops `__proto__`, `constructor`, and `prototype` keys.
-4. **Authentication (`authenticate` / `optionalAuth`):**
-   - Expects `Authorization: Bearer <supabase-jwt>`.
-   - Calls `supabaseAdmin.auth.getUser(token)`, verifies an active `public.profiles` row (`is_active === true`), and populates `req.auth`.
+- **Instant Health Check (`/api/health`):** A lightweight heartbeat check that replies immediately without waking up the database or spending AI credits—used by uptime monitors to keep the server responsive.
+- **Anti-Spam Rate Limits:** Prevents bots from flooding your viewing inquiry inbox, live chat AI, or team invite controls with rapid automated requests.
+- **Human-Friendly Error Messages:** Whether a required form field is missing or an apartment is already leased, the API replies with clear status codes (`400`, `401`, `403`, `404`, `409`, `429`) and readable messages instead of crashing.
 
 ---
 
-## ⏱️ Rate Limiters (`apps/api/src/middleware/rateLimiters.ts`)
+<details markdown="1" open>
+<summary><strong>For Developers: Security Middleware, Rate Limits & Error Envelope</strong></summary>
 
-| Limiter | Window | Max Requests | Applied To |
+### Health Check (`apps/api/src/modules/health/health.routes.ts`)
+
+Mounted **before** `apiRateLimiter`, strict `CORS_ORIGIN`, `authenticate`, Supabase calls, and Gemini initialization:
+
+- **Route:** `GET /api/health` → `200 OK`
+- **Payload:** `{ "status": "ok", "uptime": <number>, "timestamp": "<iso>" }`
+- **Proxy Support:** `app.set('trust proxy', 1)` runs immediately after `express()` so Render `X-Forwarded-For` headers never trigger `ERR_ERL_UNEXPECTED_X_FORWARDED_FOR`.
+
+### Middleware Pipeline (`apps/api/src/app.ts`)
+
+1. `helmet()` security headers
+2. Permissive CORS on `/api/health`; strict `CORS_ORIGIN` enforcement on `/api/*`
+3. `express.json({ limit: '2mb' })` + `sanitizeRequest` (strips null bytes & ASCII control chars and blocks prototype-pollution keys)
+4. `authenticate` / `optionalAuth` verifying Supabase JWTs + active profile check
+
+### Rate Limiters (`apps/api/src/middleware/rateLimiters.ts`)
+
+| Limiter | Window | Max Requests | Targets |
 | :--- | :--- | :--- | :--- |
-| `apiRateLimiter` | 15 minutes | `300` | Baseline `/api/*` routes (after `/api/health`) |
-| `publicInquiryRateLimiter` | 15 minutes | `15` | `POST /api/properties/inquiries` |
-| `chatRateLimiter` | 15 minutes | `60` | `POST /api/chat/conversations`, `POST /api/chat/conversations/:id/messages` |
-| `authSensitiveRateLimiter` | 15 minutes | `30` | `POST /api/profiles/team/invite`, `PATCH /api/profiles/team/:userId`, `DELETE /api/profiles/team/:userId` |
+| `apiRateLimiter` | 15 min | `300` | General `/api/*` traffic |
+| `publicInquiryRateLimiter` | 15 min | `15` | `POST /api/properties/inquiries` |
+| `chatRateLimiter` | 15 min | `60` | Chat conversation start & message routes |
+| `authSensitiveRateLimiter` | 15 min | `30` | Team invite, role update, and member removal |
 
-Rate-limit rejections return HTTP `429` with code `RATE_LIMIT_EXCEEDED`.
-
----
-
-## ❌ Error Envelope & HTTP Status Codes
-
-Errors are centralized through `errorHandler` and `notFoundHandler` (`src/middleware/errorHandler.ts`, `src/common/errors.ts`):
+### Standard Error Format (`errorHandler.ts` & `errors.ts`)
 
 ```json
 {
   "success": false,
   "error": {
-    "code": "VALIDATION_ERROR",
-    "message": "Request validation failed",
-    "details": {}
+    "code": "CONFLICT",
+    "message": "Resource conflict"
   }
 }
 ```
 
-| Exception Class | Status | Code | Typical Trigger |
+| Class / Trigger | Status | Code | Common Cause |
 | :--- | :--- | :--- | :--- |
-| `ZodError` | `400` | `VALIDATION_ERROR` | Schema mismatch on body/query/params |
-| `BadRequestError` | `400` | `BAD_REQUEST` | Invalid state transition or malformed path |
-| `UnauthorizedError` | `401` | `UNAUTHORIZED` | Missing, invalid, or expired Bearer JWT |
-| `ForbiddenError` | `403` | `FORBIDDEN` | Disallowed RBAC role or deactivated user (`is_active = false`) |
-| `NotFoundError` | `404` | `NOT_FOUND` | Missing route or non-existent tenant-scoped record |
-| `ConflictError` | `409` | `CONFLICT` | Double-booking an occupied unit or deleting an entity with active leases |
+| `ZodError` | `400` | `VALIDATION_ERROR` | Invalid request body, query, or params |
+| `BadRequestError` | `400` | `BAD_REQUEST` | Invalid state transition or malformed storage path |
+| `UnauthorizedError` | `401` | `UNAUTHORIZED` | Missing, expired, or invalid Bearer token |
+| `ForbiddenError` | `403` | `FORBIDDEN` | Role not permitted or account deactivated |
+| `NotFoundError` | `404` | `NOT_FOUND` | Unknown route or record outside caller organization |
+| `ConflictError` | `409` | `CONFLICT` | Occupied unit conflict or delete blocked by active lease |
+
+</details>
 
 ---
 
-[⬅️ Section Index](./index.md) | [Next ➡️ Properties & Units API](./b-properties-and-units-api.md)
+[← API Reference](./index.md) · [Next: Properties & Units API →](b-properties-and-units-api.md)

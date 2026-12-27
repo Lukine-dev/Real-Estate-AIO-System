@@ -1,57 +1,79 @@
-# Platform Features
+# What Real Estate AIO Does
 
-This page catalogs the implemented functional modules across `@real-estate/web`, `@real-estate/api`, and `supabase`.
-
----
-
-## 🌐 1. Public Showcase & Listing Catalogue
-
-- **Scroll-Linked Architectural Hero (`/`):** Interactive `<ScrollParallaxTour />` component scrubbing 418 compressed WebP frames (`apps/web/public/frames/house-tour/`) using Framer Motion (`useScroll` + `useSpring`) with `prefers-reduced-motion` fallback and light-toned showcase cards.
-- **Filterable Catalogue (`/properties`):** Unauthenticated browsing of `published` listings filtered by search query, city, listing type (`rent` | `sale`), and property type (`residential`, `commercial`, `industrial`, `land`, `mixed_use`).
-- **Listing Detail & Viewing Intake (`/properties/:slug`):** Displays gallery images, property specs, available unit breakdown, and a rate-limited viewing inquiry submission form (`POST /api/properties/inquiries`).
+<p class="aio-lead">
+Real Estate AIO covers the complete lifecycle of a property—from first public inquiry to signed lease, monthly rent collection, maintenance care, and resident messaging.
+</p>
 
 ---
 
-## 🏢 2. Portfolio, Units & Unified Property Drawer
+## 1. Public Showcase & Listing Catalogue
 
-- **Grid & Compact Table Views:** Switchable portfolio view with search, status filters (`draft`, `published`, `leased`, `sold`, `archived`), occupancy ratios, and linked client chips.
-- **Unified `<PropertyDrawer />`:** Single slide-over workspace supporting `create`, `view`, and `edit` modes with three tabs:
-  1. **Overview & Details:** Auto-generated slugs, pricing, specs, amenities, and direct signed uploads to the public `property-images` bucket.
-  2. **Units Manager:** Inline creation, status toggling (`vacant`, `occupied`, `reserved`, `maintenance`), and deletion guards when active leases exist.
-  3. **Clients & Occupants:** Displays tenants/buyers linked via leases, conflict checks for occupied units, and inline quick-assign lease creation.
+Turn static real estate photos into an inviting digital storefront for prospective renters and buyers:
 
----
-
-## 👥 3. CRM Clients & Viewing Inquiries Pipeline
-
-- **Encrypted Client Profiles (`/dashboard/clients`):** Stores sensitive `phone` and `notes` values encrypted at rest with AES-256-GCM while displaying linked properties and lease status.
-- **Inquiry Pipeline (`/dashboard/inquiries`):** Tracks public inquiries through `new` → `contacted` → `scheduled` → `closed`, supports agent assignment, and enables one-click conversion of an inquiry into a CRM client record (`POST /api/inquiries/:id/convert`).
-- **Quick-Assign Lease Flow (`POST /api/clients/quick-assign`):** Connects a client to a property or vacant unit in one step and automatically updates unit status and client classification (`tenant` or `buyer`).
+- **Guided Visual Welcome:** Scrolling down the welcome page moves smoothly through a full-frame architectural walkthrough before revealing featured listings and quick filters.
+- **Instant Property Search:** Visitors can filter available rentals and sales by location, property category (residential, commercial, industrial, land, or mixed-use), and keyword—without creating an account.
+- **Viewing Request Forms:** Interested prospects submit viewing requests directly from any listing page, which flow straight into your staff inbox.
 
 ---
 
-## 📄 4. Leases, Invoices & Prototype Payments
+## 2. Portfolio, Units & the Unified Property Drawer
 
-- **Lease Lifecycle (`/dashboard/leases`):** Associates an organization's property/unit and client, stores private lease PDFs in the `lease-docs` bucket (accessed solely via short-lived signed URLs), and synchronizes unit occupancy state.
-- **Invoicing (`/dashboard/invoices`):** Supports `draft`, `open`, `paid`, `overdue`, and `void` invoice statuses.
-- **Prototype Checkout (`/portal/payments` & `/dashboard/payments`):** Uses `PrototypePaymentProvider` implementing `PaymentProvider` to create simulated checkout sessions (`proto_*`), confirm success or failure outcomes, mark paid invoices automatically, and build itemized payment receipts (`RCPT-YYYY-XXXXXX`).
+Manage single homes, land parcels, and multi-unit apartment buildings from one consistent screen:
 
----
-
-## 🛠️ 5. Maintenance & Self-Service Profiles
-
-- **Maintenance Tickets (`/dashboard/maintenance`, `/portal/maintenance`):** Tenants submit prioritized requests (`low`, `medium`, `high`, `urgent`) with private file attachments in `maintenance-attachments`; staff triage, assign agents, and resolve tickets.
-- **Organization Branding (`/dashboard/settings`):** `owner` and `manager` roles configure business name, encrypted contact phone, currency, `org-logos` branding, and JSONB public settings.
-- **Personal Profiles (`/dashboard/profile`, `/portal/profile`):** Authenticated users update display name, encrypted phone, `avatars` photo, and notification preferences. Database trigger `guard_profile_restricted_fields()` prevents self-escalation of `role`, `organization_id`, or `is_active`.
+- **Flexible Views:** Switch between a visual card gallery and a compact operations table showing status badges (`Draft`, `Published`, `Leased`, `Sold`, `Archived`) and occupancy counts.
+- **Everything Inside One Slide-Over Drawer:** Click any property to view details, edit pricing or photos, add/update apartments, and assign occupants in one place—no bouncing between popups.
+- **Safe Archiving:** If a building still has active leases attached, the system blocks accidental deletion and offers a safe **Archive** option so financial history is preserved.
 
 ---
 
-## 🤖 6. Real-Time Chat & Gemini AI Concierge
+## 3. Client Directory (CRM) & Inquiry Pipeline
 
-- **Supabase Realtime Subscriptions:** `conversations` and `chat_messages` are added to the `supabase_realtime` publication with typing/presence support in `useRealtimeChat.ts`.
-- **Swappable AI Assistant (`GeminiAiProvider`):** Defaults to `GEMINI_MODEL=gemini-2.5-flash` (with a deterministic local fallback if `GEMINI_API_KEY` is omitted or upstream returns an error) grounded in live property and tenant lease summaries.
-- **Human Takeover Toggle:** Staff (`owner`, `manager`, `agent`) can toggle `ai_enabled` per conversation via `PATCH /api/chat/conversations/:id/ai-toggle`.
+Keep track of leads, prospects, active tenants, and buyers with zero guesswork:
+
+- **Inquiry-to-Client Conversion:** Move new viewing requests through `New` → `Contacted` → `Scheduled` → `Closed`, assign an agent, and convert qualified leads into permanent client records in one click.
+- **Bidirectional Cross-Links:** Open a property to see every resident living there, or open a client profile to see their exact unit, lease timeline, and expiring-soon alerts.
+- **Conflict Prevention:** Trying to assign a second active tenant to an already-occupied apartment triggers a clear conflict alert automatically.
 
 ---
 
-[⬅️ Section Index](./index.md) | [Next ➡️ Roles & Personas](./b-roles-and-personas.md)
+## 4. Leases, Invoices & Prototype Payments
+
+Connect contracts directly to unit availability and billing:
+
+- **Automated Unit Statuses:** Activating a lease marks a unit **Occupied**; saving a draft marks it **Reserved**; ending the last active lease marks it **Vacant** again.
+- **Private Contract Vault:** Lease PDFs stay locked inside private storage—only authorized staff and the assigned tenant can open them via temporary secure links.
+- **Built-In Payment Simulation:** Tenants review open or overdue invoices, test payment methods (card, bank transfer, wallet), and download itemized receipts.
+
+---
+
+## 5. Maintenance Care & Self-Service Profiles
+
+- **Photo-Backed Repair Tickets:** Tenants submit repair requests with urgency levels (`Low`, `Medium`, `High`, `Urgent`) and private photos; staff triage, assign team members, and close resolved jobs.
+- **Self-Service Organization & Personal Settings:** Owners/managers upload company logos and configure currency/contact details, while every user manages their own name, avatar, and notification preferences.
+
+---
+
+## 6. Live Chat & AI Concierge
+
+- **Instant Question Answering:** A built-in chat assistant answers public and tenant questions using live property details and lease context—24 hours a day.
+- **Human Takeover Anytime:** Staff can pause the AI assistant on any conversation with one switch and reply personally in real time.
+
+---
+
+<details markdown="1">
+<summary><strong>For Developers: Module Mapping & Technical Identifiers</strong></summary>
+
+| Capability | Frontend Feature / Route | Backend Module (`apps/api/src/modules/`) |
+| :--- | :--- | :--- |
+| Public Showcase & Listings | `/` (`HomePage.tsx` + `ScrollParallaxTour.tsx`), `/properties`, `/properties/:slug` | `properties` (`/public`, `/public/:slug`, `/inquiries`) |
+| Unified Portfolio & Units | `/dashboard/properties`, `PropertyDrawer.tsx`, `PropertyUnitsPage.tsx` | `properties` (`GET/POST/PATCH/DELETE` + `/:id/units`) |
+| CRM Clients & Inquiries | `/dashboard/clients`, `/dashboard/inquiries`, `QuickAssignModal.tsx` | `clients` (`/clients`, `/inquiries`, `/clients/quick-assign`) |
+| Leases, Invoices & Payments | `/dashboard/leases`, `/dashboard/invoices`, `/portal/payments` | `leases`, `payments` (`PrototypePaymentProvider`) |
+| Maintenance & Profiles | `/dashboard/maintenance`, `/portal/maintenance`, `/dashboard/settings`, `/portal/profile` | `maintenance`, `profiles`, `storage` (signed URLs) |
+| Live Chat & AI | `FloatingChatWidget.tsx`, `useRealtimeChat.ts`, `/dashboard/chat` | `chat` (`GeminiAiProvider` + `supabase_realtime`) |
+
+</details>
+
+---
+
+[← Getting Started](./index.md) · [Next: Who Uses the Platform →](b-roles-and-personas.md)

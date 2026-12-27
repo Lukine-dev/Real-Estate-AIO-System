@@ -1,72 +1,74 @@
 # Payments, Maintenance, Profiles, Chat & Storage API
 
-This reference covers operational, self-service, and real-time routes across the remaining 5 backend modules.
+<p class="aio-lead">
+Handles day-to-day billing, simulated rent checkout, repair ticket tracking, self-service profile & agency settings, AI chat conversations, and expiring passes for private files.
+</p>
 
 ---
 
-## 💳 Invoices & Prototype Payments (`/api/payments`)
+## Module Highlights
 
-| Method | Path | Allowed Roles | Description |
+- **Safe Payment Testing:** `PrototypePaymentProvider` creates simulated checkout sessions (`proto_*`), lets users confirm success or decline outcomes, marks invoices paid, and generates itemized receipts without processing real money.
+- **Self-Service With Guardrails:** Anyone can update their own name, phone, and avatar; only Owners and Managers can update organization settings or invite team members; only Owners can remove team accounts.
+- **Expiring File Passes:** Private lease PDFs and repair ticket photos are accessed exclusively through short-lived signed URLs after checking company ownership.
+
+---
+
+<details markdown="1" open>
+<summary><strong>For Developers: Endpoints Across Payments, Maintenance, Profiles, Chat & Storage</strong></summary>
+
+### Invoices & Payments (`/api/payments`)
+
+| Method | Endpoint | Allowed Roles | Behavior |
 | :--- | :--- | :--- | :--- |
-| `GET` | `/api/payments/invoices` | Authenticated in org | Lists invoices (scoped to own tenant invoices for `tenant` role) |
-| `POST` | `/api/payments/invoices` | **`owner`, `manager`** | Creates a new invoice (`draft`, `open`, etc.) |
-| `PATCH` | `/api/payments/invoices/:id` | **`owner`, `manager`** | Updates invoice status (e.g., mark `void` or `overdue`) |
-| `DELETE` | `/api/payments/invoices/:id` | **`owner`, `manager`** | Deletes a non-settled invoice |
-| `GET` | `/api/payments` | Authenticated in org | Lists payment transactions |
-| `POST` | `/api/payments/checkout` | Authenticated in org | Initiates a `PrototypePaymentProvider` checkout session (`prototype_card`, `prototype_bank_transfer`, `prototype_wallet`) |
-| `POST` | `/api/payments/confirm` | Authenticated in org | Confirms `succeeded` or simulated `failed` payment outcome and marks paid invoices automatically |
-| `GET` | `/api/payments/:paymentId/receipt` | Authenticated in org | Returns structured `PaymentReceiptDto` (`RCPT-YYYY-XXXXXX`) for succeeded payments |
+| `GET` | `/api/payments/invoices` | Authenticated in org | Lists invoices (tenants see only own) |
+| `POST` | `/api/payments/invoices` | `owner`, `manager` | Creates invoice |
+| `PATCH` | `/api/payments/invoices/:id` | `owner`, `manager` | Updates status (`open`, `overdue`, `void`, etc.) |
+| `DELETE` | `/api/payments/invoices/:id` | `owner`, `manager` | Deletes invoice |
+| `GET` | `/api/payments` | Authenticated in org | Lists payment history |
+| `POST` | `/api/payments/checkout` | Authenticated in org | Starts `PrototypePaymentProvider` session (`prototype_card`, `prototype_bank_transfer`, `prototype_wallet`) |
+| `POST` | `/api/payments/confirm` | Authenticated in org | Confirms `succeeded` or `failed` simulation and marks invoice paid on success |
+| `GET` | `/api/payments/:paymentId/receipt` | Authenticated in org | Generates `PaymentReceiptDto` (`RCPT-YYYY-XXXXXX`) |
 
----
+### Maintenance (`/api/maintenance`)
 
-## 🛠️ Maintenance Tickets (`/api/maintenance`)
-
-| Method | Path | Allowed Roles | Description |
+| Method | Endpoint | Allowed Roles | Behavior |
 | :--- | :--- | :--- | :--- |
-| `GET` | `/api/maintenance` | Authenticated in org | Lists maintenance tickets (tenants see own tickets; staff sees all org tickets) |
-| `POST` | `/api/maintenance` | Authenticated in org | Creates a maintenance ticket with optional private `maintenance-attachments` paths |
-| `PATCH` | `/api/maintenance/:id` | **`owner`, `manager`, `agent`** | Triages priority/status (`open`, `in_progress`, `resolved`, `closed`) and assigns staff |
-| `DELETE` | `/api/maintenance/:id` | **`owner`, `manager`** | Deletes a maintenance ticket |
+| `GET` | `/api/maintenance` | Authenticated in org | Lists repair tickets (scoped cleanly for tenants vs. staff) |
+| `POST` | `/api/maintenance` | Authenticated in org | Submits ticket with private `maintenance-attachments` paths |
+| `PATCH` | `/api/maintenance/:id` | `owner`, `manager`, `agent` | Triages priority/status and assigns team members |
+| `DELETE` | `/api/maintenance/:id` | `owner`, `manager` | Deletes ticket |
 
----
+### Profiles, Settings & Team (`/api/profiles`)
 
-## 👤 Profiles, Organization Settings & Team (`/api/profiles`)
-
-| Method | Path | Allowed Roles | Rate Limiter / Notes |
+| Method | Endpoint | Allowed Roles | Notes |
 | :--- | :--- | :--- | :--- |
-| `GET` | `/api/profiles/me` | Authenticated | Returns caller profile (decrypts `phone`) |
-| `PATCH` | `/api/profiles/me` | Authenticated | Self-service update (`full_name`, encrypted `phone`, `avatar_url`, notification prefs); system fields protected |
-| `GET` | `/api/profiles/organization` | Authenticated | Returns caller organization (decrypts `contact_phone`) |
-| `PATCH` | `/api/profiles/organization` | **`owner`, `manager`** | Self-service org update (business name, `contact_phone`, logo, currency, `settings` JSONB) |
-| `GET` | `/api/profiles/team` | `owner`, `manager`, `agent` | Lists org team members with decrypted `phone` |
-| `POST` | `/api/profiles/team/invite` | **`owner`, `manager`** | `authSensitiveRateLimiter` (30 / 15m) — creates/invites a new staff or tenant member |
-| `PATCH` | `/api/profiles/team/:userId` | **`owner`, `manager`** | `authSensitiveRateLimiter` — updates member `role` or `is_active` |
-| `DELETE` | `/api/profiles/team/:userId` | **`owner` only** | `authSensitiveRateLimiter` — removes a team member account |
+| `GET` / `PATCH` | `/api/profiles/me` | Authenticated | Reads/updates own profile (encrypts/decrypts `phone`) |
+| `GET` / `PATCH` | `/api/profiles/organization` | Read: All org · Write: `owner`, `manager` | Org branding, encrypted `contact_phone`, logo, currency, JSONB `settings` |
+| `GET` | `/api/profiles/team` | `owner`, `manager`, `agent` | Lists org team members |
+| `POST` / `PATCH` | `/api/profiles/team/invite` · `/:userId` | `owner`, `manager` | `authSensitiveRateLimiter` — invites or adjusts role/status |
+| `DELETE` | `/api/profiles/team/:userId` | **`owner` only** | `authSensitiveRateLimiter` — deletes member account |
 
----
+### Chat & AI (`/api/chat`)
 
-## 💬 Chat & AI Concierge (`/api/chat`)
-
-| Method | Path | Auth & Rate Limit | Description |
+| Method | Endpoint | Auth & Limiter | Behavior |
 | :--- | :--- | :--- | :--- |
-| `GET` | `/api/chat/conversations` | `authenticate` | Lists organization or tenant conversations |
-| `POST` | `/api/chat/conversations` | `optionalAuth` + `chatRateLimiter` (60 / 15m) | Opens a `public_inquiry` (returns `visitor_token`) or authenticated `tenant_support` thread |
-| `GET` | `/api/chat/conversations/:id/messages` | `optionalAuth` | Fetches history (guests supply `?visitor_token=...`) |
-| `POST` | `/api/chat/conversations/:id/messages` | `optionalAuth` + `chatRateLimiter` | Appends user message and invokes `GeminiAiProvider` when `ai_enabled` is `true` |
-| `PATCH` | `/api/chat/conversations/:id/ai-toggle` | `authenticate` (`owner`, `manager`, `agent`) | Toggles `ai_enabled` on/off for human staff takeover |
+| `GET` | `/api/chat/conversations` | `authenticate` | Lists conversations for org or tenant |
+| `POST` | `/api/chat/conversations` | `optionalAuth` + `chatRateLimiter` | Starts `public_inquiry` (returns `visitor_token`) or `tenant_support` |
+| `GET` | `/api/chat/conversations/:id/messages` | `optionalAuth` | Returns message history (guests pass `?visitor_token=...`) |
+| `POST` | `/api/chat/conversations/:id/messages` | `optionalAuth` + `chatRateLimiter` | Saves message and generates `GeminiAiProvider` reply when `ai_enabled` is `true` |
+| `PATCH` | `/api/chat/conversations/:id/ai-toggle` | `owner`, `manager`, `agent` | Switches AI on/off for human takeover |
 
----
+### Signed Storage URLs (`/api/storage`)
 
-## ☁️ Storage Signed URLs (`/api/storage`)
-
-All endpoints require `authenticate` and verify `req.auth.organizationId` path ownership:
-
-| Method | Path | Allowed Roles | Target Buckets |
+| Method | Endpoint | Allowed Roles | Target Buckets |
 | :--- | :--- | :--- | :--- |
 | `POST` | `/api/storage/signed-read-url` | Authenticated in org | Private `lease-docs`, `maintenance-attachments` |
 | `POST` | `/api/storage/signed-upload-url` | Authenticated in org | Private `lease-docs`, `maintenance-attachments` |
-| `POST` | `/api/storage/property-image-upload-url` | **`owner`, `manager`, `agent`** | Public `property-images` (`10 MB` limit) |
+| `POST` | `/api/storage/property-image-upload-url` | `owner`, `manager`, `agent` | Public `property-images` |
+
+</details>
 
 ---
 
-[⬅️ Clients, Inquiries & Leases API](./c-clients-inquiries-and-leases-api.md) | [Next ➡️ 05 — Frontend Modules](../05-frontend-modules/index.md)
+[← Clients, Inquiries & Leases API](./c-clients-inquiries-and-leases-api.md) · [Next: Setup & Hosting →](../06-development-and-deployment/index.md)
