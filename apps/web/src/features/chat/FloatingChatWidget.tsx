@@ -86,18 +86,18 @@ export function FloatingChatWidget({
       {!open ? (
         <Button
           size="lg"
-          className="rounded-full shadow-[0_12px_32px_rgba(17,19,24,0.22)]"
+          className="rounded-full border border-[#C6A255]/50 bg-[#0A0A0A] text-white shadow-[0_12px_32px_rgba(10,10,10,0.22)] hover:bg-[#1A1A1A]"
           onClick={() => setOpen(true)}
         >
-          <MessageSquare className="h-4 w-4" />
+          <MessageSquare className="h-4 w-4 text-[#C6A255]" />
           <span>{profile ? 'Support Chat' : 'Ask AI / Agent'}</span>
         </Button>
       ) : (
         <div className="flex h-[480px] w-[360px] flex-col overflow-hidden rounded-3xl border border-[#E5E7EB] bg-white shadow-[0_24px_60px_rgba(17,19,24,0.18)]">
-          <div className="flex items-center justify-between bg-[#111318] px-4 py-3.5 text-white">
+          <div className="flex items-center justify-between border-b border-[#C6A255]/30 bg-[#0A0A0A] px-4 py-3.5 text-white">
             <div>
               <div className="flex items-center gap-2 text-sm font-semibold">
-                <Bot className="h-4 w-4 text-[#D99B66]" />
+                <Bot className="h-4 w-4 text-[#C6A255]" />
                 <span>{propertyTitle ? `Inquiry: ${propertyTitle}` : 'Portfolio Assistant'}</span>
               </div>
               <p className="text-xs text-slate-300">

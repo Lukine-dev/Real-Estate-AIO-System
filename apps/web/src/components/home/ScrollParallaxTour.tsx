@@ -11,10 +11,8 @@ import {
   ArrowDown,
   ArrowRight,
   ChevronDown,
-  Compass,
   MapPin,
   Search,
-  Sparkles,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
@@ -52,25 +50,25 @@ const ROOM_CALLOUTS: RoomCallout[] = [
     code: '01',
     title: '01 — Double-Height Living',
     subtitle:
-      'Floor-to-ceiling low-iron glazing, recessed perimeter lighting, and seamless indoor-outdoor flow managed in real time.',
-    badge: '20% – 40% • Main Lounge',
-    positionClass: 'left-4 bottom-24 sm:left-10 sm:bottom-28',
+      'Floor-to-ceiling glazing, recessed perimeter illumination, and effortless indoor-outdoor flow managed in real time.',
+    badge: 'Main Lounge · 20% – 40%',
+    positionClass: 'left-6 bottom-24 sm:left-10 sm:bottom-28',
   },
   {
     code: '02',
     title: '02 — Open Travertine Kitchen',
     subtitle:
       'Monolithic stone island, bespoke timber joinery, and automated lease & utility readiness verified at move-in.',
-    badge: '45% – 68% • Culinary Core',
-    positionClass: 'right-4 bottom-24 sm:right-10 sm:bottom-28',
+    badge: 'Culinary Core · 45% – 68%',
+    positionClass: 'right-6 bottom-24 sm:right-10 sm:bottom-28',
   },
   {
     code: '03',
     title: '03 — Private Dusk Terrace',
     subtitle:
       'Cantilevered glass balustrade overlooking landscaped courtyards with 24/7 resident portal & AI concierge support.',
-    badge: '72% – 95% • Upper Suite',
-    positionClass: 'left-4 bottom-24 sm:left-10 sm:bottom-28',
+    badge: 'Upper Suite · 72% – 95%',
+    positionClass: 'left-6 bottom-24 sm:left-10 sm:bottom-28',
   },
 ];
 
@@ -304,25 +302,25 @@ export function ScrollParallaxTour({
   const searchBar = (
     <form
       onSubmit={onSearchSubmit}
-      className="grid w-full max-w-3xl items-center gap-2 rounded-2xl border border-[#E6D5B8] bg-white/95 p-2 text-[#111318] shadow-[0_24px_60px_rgba(17,19,24,0.12)] backdrop-blur-xl sm:grid-cols-12 sm:rounded-full sm:pl-5"
+      className="mx-auto grid w-full max-w-2xl items-center gap-2 rounded-2xl border border-[#C6A255]/45 bg-white/95 p-1.5 text-[#0A0A0A] backdrop-blur-xl sm:grid-cols-12 sm:rounded-full sm:pl-5"
     >
-      <div className="flex items-center gap-2.5 sm:col-span-5 sm:border-r sm:border-[#ECEEF2] sm:pr-3">
-        <MapPin className="h-4 w-4 shrink-0 text-[#B98338]" />
+      <div className="flex items-center gap-2.5 sm:col-span-5 sm:border-r sm:border-[#0A0A0A]/10 sm:pr-3">
+        <MapPin className="h-4 w-4 shrink-0 text-[#B8933F]" />
         <input
           type="text"
           value={location}
           onChange={(e) => onLocationChange(e.target.value)}
-          placeholder="City, building, or address..."
-          className="h-10 w-full bg-transparent text-sm text-[#111318] placeholder:text-[#8B929E] focus:outline-none"
+          placeholder="City, residence, or address..."
+          className="h-10 w-full bg-transparent text-sm text-[#0A0A0A] placeholder:text-[#737373] focus:outline-none"
         />
       </div>
 
-      <div className="sm:col-span-3 sm:border-r sm:border-[#ECEEF2] sm:px-2">
+      <div className="sm:col-span-3 sm:border-r sm:border-[#0A0A0A]/10 sm:px-2">
         <select
           value={propertyType}
           onChange={(e) => onPropertyTypeChange(e.target.value)}
           aria-label="Property type"
-          className="h-10 w-full bg-transparent text-sm font-medium text-[#111318] focus:outline-none"
+          className="h-10 w-full bg-transparent text-xs font-medium uppercase tracking-wider text-[#0A0A0A] focus:outline-none"
         >
           <option value="">All Types</option>
           <option value="residential">Residential</option>
@@ -338,7 +336,7 @@ export function ScrollParallaxTour({
           value={listingType}
           onChange={(e) => onListingTypeChange(e.target.value)}
           aria-label="Listing type"
-          className="h-10 w-full bg-transparent text-sm font-medium text-[#111318] focus:outline-none"
+          className="h-10 w-full bg-transparent text-xs font-medium uppercase tracking-wider text-[#0A0A0A] focus:outline-none"
         >
           <option value="">Rent &amp; Sale</option>
           <option value="rent">For Rent</option>
@@ -350,7 +348,7 @@ export function ScrollParallaxTour({
         <Button
           type="submit"
           size="icon"
-          className="h-10 w-full rounded-xl bg-gradient-to-r from-[#B98338] to-[#D99B66] text-white hover:opacity-95 sm:w-10 sm:rounded-full"
+          className="h-10 w-full rounded-xl bg-[#0A0A0A] text-white transition-colors hover:bg-[#C6A255] hover:text-[#0A0A0A] sm:w-10 sm:rounded-full"
           aria-label="Search properties"
         >
           <Search className="h-4 w-4" />
@@ -359,38 +357,46 @@ export function ScrollParallaxTour({
     </form>
   );
 
-  // Reduced-Motion Static Light-Mode Hero
+  // Reduced-Motion Static Hero (White, Black & Gold)
   if (prefersReduced) {
     return (
-      <section className="relative flex min-h-[640px] w-full items-center overflow-hidden bg-[#F6F7F9] py-16 text-[#111318]">
+      <section className="relative flex min-h-[700px] w-full items-center overflow-hidden bg-[#0A0A0A] pt-24 pb-28 text-white">
         <img
           src={getFrameUrl(0)}
           alt="Dusk architectural residence exterior"
-          className="absolute inset-0 h-full w-full object-cover opacity-35"
+          className="absolute inset-0 h-full w-full object-cover opacity-55"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#FAF7F2]/90 via-white/70 to-[#F6F7F9]" />
-        <div className="relative z-10 mx-auto max-w-6xl space-y-6 px-4 sm:px-6">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#E6D5B8] bg-white px-4 py-1.5 text-xs font-semibold text-[#111318] shadow-sm">
-            <span className="h-2 w-2 rounded-full bg-[#C88A3B]" />
-            <span>Multi-Tenant Real Estate Portfolio &amp; Management</span>
-          </span>
-          <h1 className="max-w-3xl font-display text-4xl font-extrabold tracking-tight text-[#111318] sm:text-6xl">
-            Step Inside Architecture That{' '}
-            <span className="text-[#B98338]">Moves With You</span>
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0A]/75 via-[#0A0A0A]/35 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-b from-transparent via-white/70 to-[#FFFFFF]" />
+
+        <div className="relative z-10 mx-auto max-w-4xl space-y-6 px-6 text-center sm:px-10">
+          <p className="text-xs font-medium uppercase tracking-[0.26em] text-[#C6A255]">
+            Architectural Portfolio &amp; Management
+          </p>
+          <h1 className="font-display text-4xl font-semibold tracking-tight text-white sm:text-6xl">
+            Exceptional Living Starts Here
           </h1>
-          <p className="max-w-xl text-base text-[#525866] sm:text-lg">
-            Curated residential estates and modern towers backed by automated leases,
-            AES-256 encrypted CRM workflows, and AI concierge.
+          <p className="mx-auto max-w-xl text-sm leading-relaxed text-neutral-200 sm:text-base">
+            Experience timeless architecture, curated residential towers, encrypted client
+            operations, and 24/7 AI concierge assistance.
           </p>
           {searchBar}
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap justify-center gap-4 pt-2">
             <Link to="/properties">
-              <Button size="lg">
-                <span>Browse {totalPublished > 0 ? `${totalPublished} ` : ''}Properties</span>
+              <Button
+                size="lg"
+                className="bg-[#0A0A0A] text-white border border-[#C6A255]/50 hover:bg-[#C6A255] hover:text-[#0A0A0A]"
+              >
+                <span>See {totalPublished > 0 ? `${totalPublished} ` : ''}Properties</span>
                 <ArrowRight className="h-4 w-4" />
               </Button>
             </Link>
-            <Button size="lg" variant="outline" onClick={scrollToListings} className="bg-white">
+            <Button
+              size="lg"
+              variant="outline"
+              onClick={scrollToListings}
+              className="border-white/50 bg-white/90 text-[#0A0A0A] hover:border-[#C6A255] hover:bg-white"
+            >
               Skip to Listings
             </Button>
           </div>
@@ -400,8 +406,8 @@ export function ScrollParallaxTour({
   }
 
   return (
-    <div ref={containerRef} className="relative h-[450vh] w-full bg-[#F6F7F9] text-[#111318]">
-      <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#F6F7F9]">
+    <div ref={containerRef} className="relative h-[450vh] w-full bg-[#FFFFFF] text-[#0A0A0A]">
+      <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#0A0A0A]">
         {/* Immediate fallback image underneath until first WebP frame draws */}
         <img
           src={getFrameUrl(0)}
@@ -417,154 +423,148 @@ export function ScrollParallaxTour({
           className="relative z-0 block h-full w-full"
         />
 
-        {/* Warm Light Alabaster Scrim & Vignette (keeps photography bright while white/gold UI pops) */}
-        <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-b from-[#FAF7F2]/65 via-white/10 to-[#F6F7F9]/75" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-32 bg-gradient-to-t from-[#F6F7F9] to-transparent" />
+        {/* Subtle Dark Sky Gradient for Crisp White Headline + Soft Bottom White Exit Fade */}
+        <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-b from-[#0A0A0A]/70 via-[#0A0A0A]/15 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-44 bg-gradient-to-b from-transparent via-white/70 to-[#FFFFFF]" />
 
-        {/* Top HUD Bar: White Pill Cards with Gold Accents & Dark Text */}
-        <div className="pointer-events-none absolute inset-x-0 top-4 z-30 mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-[#E6D5B8] bg-white/95 px-3.5 py-1.5 text-[11px] font-semibold text-[#111318] shadow-sm backdrop-blur-xl">
-            <Compass className="h-3.5 w-3.5 text-[#B98338]" />
-            <span>Interactive Property Tour</span>
-            <span className="hidden text-[#D6DCE5] sm:inline">|</span>
-            <span className="hidden font-mono text-[10px] font-bold text-[#9A6B26] sm:inline">
-              {Math.round((loadedCount / TOTAL_FRAMES) * 100)}% ready
+        {/* Sub-Header Controls: Positioned cleanly below Minimal Top Nav */}
+        <div className="pointer-events-none absolute inset-x-0 top-20 z-30 mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 sm:px-10">
+          <div className="inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-[#0A0A0A]/65 px-3.5 py-1.5 text-[11px] font-medium tracking-wider text-white backdrop-blur-md">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#C6A255]" />
+            <span className="uppercase tracking-[0.16em]">Walkthrough</span>
+            <span className="hidden text-white/30 sm:inline">|</span>
+            <span className="hidden font-mono text-[10px] text-[#C6A255] sm:inline">
+              {Math.round((loadedCount / TOTAL_FRAMES) * 100)}%
             </span>
           </div>
 
           <button
             type="button"
             onClick={scrollToListings}
-            className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-[#E6D5B8] bg-white/95 px-4 py-1.5 text-xs font-semibold text-[#111318] shadow-sm backdrop-blur-xl transition hover:border-[#C88A3B] hover:bg-[#FBF5EA]"
+            className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-[#C6A255]/60 bg-[#0A0A0A]/70 px-4 py-1.5 text-xs font-medium tracking-wide text-white backdrop-blur-md transition-colors hover:border-[#C6A255] hover:bg-white hover:text-[#0A0A0A]"
           >
             <span>Skip to Listings</span>
-            <ArrowDown className="h-3.5 w-3.5 text-[#B98338]" />
+            <ArrowDown className="h-3.5 w-3.5 text-[#C6A255]" />
           </button>
         </div>
 
-        {/* 0% – 15%: Exterior Hero Foreground (White Card with Gold Accents & Dark Text) */}
+        {/* 0% – 15%: Airy Centered Editorial Hero Foreground */}
         <motion.div
           style={{ opacity: heroOpacity, y: heroY }}
-          className={`absolute inset-0 z-20 flex flex-col justify-center px-4 pt-10 sm:px-6 ${
+          className={`absolute inset-0 z-20 flex flex-col items-center justify-start px-6 pt-32 text-center sm:px-10 sm:pt-36 ${
             heroActive ? 'pointer-events-auto' : 'pointer-events-none'
           }`}
         >
-          <div className="mx-auto w-full max-w-5xl space-y-5 rounded-[28px] border border-[#E6D5B8] bg-white/90 p-6 shadow-[0_30px_80px_rgba(17,19,24,0.14)] backdrop-blur-xl sm:p-10">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#E4CEAA] bg-[#FBF5EA] px-4 py-1.5 text-xs font-semibold text-[#8A5D1F]">
-              <span className="h-2 w-2 rounded-full bg-[#C88A3B]" />
-              <span>Multi-Tenant Real Estate Portfolio &amp; Management</span>
-            </span>
-
-            <h1 className="max-w-3xl font-display text-4xl font-extrabold tracking-tight text-[#111318] sm:text-5xl lg:text-6xl lg:leading-[1.06]">
-              Find What{' '}
-              <span className="bg-gradient-to-r from-[#9A6B26] via-[#C88A3B] to-[#D99B66] bg-clip-text text-transparent">
-                Moves You
-              </span>
-            </h1>
-
-            <p className="max-w-2xl text-sm text-[#525866] sm:text-base">
-              Scroll to walk through curated residences and commercial developments — backed by live
-              unit availability, automated leases, encrypted CRM, and AI concierge.
+          <div className="mx-auto w-full max-w-3xl space-y-5">
+            <p className="text-xs font-medium uppercase tracking-[0.28em] text-[#C6A255]">
+              Multi-Tenant Real Estate Portfolio
             </p>
 
-            {searchBar}
+            <h1 className="font-display text-4xl font-semibold tracking-tight text-white drop-shadow-[0_2px_20px_rgba(0,0,0,0.35)] sm:text-6xl lg:leading-[1.08]">
+              Exceptional Living
+              <span className="block font-normal text-white/95">Starts Here</span>
+            </h1>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <p className="mx-auto max-w-xl text-sm leading-relaxed text-white/85 sm:text-base">
+              Scroll to walk inside timeless architecture—backed by live unit availability,
+              automated leases, and private concierge support.
+            </p>
+
+            <div className="pt-2">{searchBar}</div>
+
+            <div className="flex flex-wrap items-center justify-center gap-4 pt-1">
               <Link to="/properties">
-                <Button size="lg">
-                  <span>See {totalPublished > 0 ? `${totalPublished} ` : ''}Properties</span>
+                <Button
+                  size="lg"
+                  className="border border-[#C6A255]/60 bg-[#0A0A0A] text-white hover:bg-[#C6A255] hover:text-[#0A0A0A]"
+                >
+                  <span>Browse {totalPublished > 0 ? `${totalPublished} ` : ''}Residences</span>
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </Link>
-              <a href="#platform-showcase">
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="border-[#E6D5B8] bg-white text-[#111318] hover:border-[#C88A3B] hover:bg-[#FBF5EA]"
-                >
-                  Explore Platform &amp; Portfolio
-                </Button>
+              <a
+                href="#editorial-legacy"
+                className="inline-flex items-center gap-2 border-b border-[#C6A255]/70 pb-0.5 text-xs font-medium uppercase tracking-[0.2em] text-white transition-colors hover:text-[#C6A255]"
+              >
+                Explore Platform
               </a>
             </div>
           </div>
 
-          {/* Scroll to Explore Cue */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-8 flex flex-col items-center gap-1.5 text-xs text-[#111318]">
-            <span className="rounded-full border border-[#E6D5B8] bg-white/95 px-4 py-1.5 font-semibold tracking-wide shadow-sm backdrop-blur-md">
-              Scroll to Explore Interior
+          {/* Minimal Scroll Cue */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-10 flex flex-col items-center gap-1.5 text-[#0A0A0A]">
+            <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#0A0A0A]/80">
+              Scroll to Explore
             </span>
-            <ChevronDown className="h-4 w-4 animate-bounce text-[#B98338]" />
+            <ChevronDown className="h-4 w-4 animate-bounce text-[#B8933F]" />
           </div>
         </motion.div>
 
-        {/* 20% – 40%: Callout 01 — White Card with Gold Accents & Dark Text */}
+        {/* 20% – 40%: Callout 01 — Crisp White & Brushed Gold */}
         <motion.div
           style={{ opacity: livingOpacity, y: livingY }}
           className={`pointer-events-none absolute z-20 max-w-sm ${ROOM_CALLOUTS[0]!.positionClass}`}
         >
-          <div className="rounded-2xl border border-[#E6D5B8] border-l-4 border-l-[#C88A3B] bg-white/95 p-5 text-[#111318] shadow-[0_20px_50px_rgba(17,19,24,0.16)] backdrop-blur-xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E4CEAA] bg-[#FBF5EA] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#9A6B26]">
-              <Sparkles className="h-3 w-3 text-[#C88A3B]" />
+          <div className="rounded-xl border border-[#C6A255]/50 border-l-2 border-l-[#C6A255] bg-[#FFFFFF]/95 p-5 text-[#0A0A0A] backdrop-blur-xl">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#B8933F]">
               {ROOM_CALLOUTS[0]!.badge}
-            </span>
-            <h2 className="mt-2.5 font-display text-lg font-bold text-[#111318]">
+            </p>
+            <h2 className="mt-2 font-display text-lg font-semibold tracking-tight text-[#0A0A0A]">
               {ROOM_CALLOUTS[0]!.title}
             </h2>
-            <p className="mt-1 text-xs leading-relaxed text-[#525866]">
+            <p className="mt-1.5 text-xs leading-relaxed text-[#525252]">
               {ROOM_CALLOUTS[0]!.subtitle}
             </p>
           </div>
         </motion.div>
 
-        {/* 45% – 68%: Callout 02 — White Card with Gold Accents & Dark Text */}
+        {/* 45% – 68%: Callout 02 — Crisp White & Brushed Gold */}
         <motion.div
           style={{ opacity: kitchenOpacity, y: kitchenY }}
           className={`pointer-events-none absolute z-20 max-w-sm ${ROOM_CALLOUTS[1]!.positionClass}`}
         >
-          <div className="rounded-2xl border border-[#E6D5B8] border-l-4 border-l-[#C88A3B] bg-white/95 p-5 text-[#111318] shadow-[0_20px_50px_rgba(17,19,24,0.16)] backdrop-blur-xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E4CEAA] bg-[#FBF5EA] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#9A6B26]">
-              <Sparkles className="h-3 w-3 text-[#C88A3B]" />
+          <div className="rounded-xl border border-[#C6A255]/50 border-l-2 border-l-[#C6A255] bg-[#FFFFFF]/95 p-5 text-[#0A0A0A] backdrop-blur-xl">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#B8933F]">
               {ROOM_CALLOUTS[1]!.badge}
-            </span>
-            <h2 className="mt-2.5 font-display text-lg font-bold text-[#111318]">
+            </p>
+            <h2 className="mt-2 font-display text-lg font-semibold tracking-tight text-[#0A0A0A]">
               {ROOM_CALLOUTS[1]!.title}
             </h2>
-            <p className="mt-1 text-xs leading-relaxed text-[#525866]">
+            <p className="mt-1.5 text-xs leading-relaxed text-[#525252]">
               {ROOM_CALLOUTS[1]!.subtitle}
             </p>
           </div>
         </motion.div>
 
-        {/* 72% – 95%: Callout 03 — White Card with Gold Accents & Dark Text */}
+        {/* 72% – 95%: Callout 03 — Crisp White & Brushed Gold */}
         <motion.div
           style={{ opacity: suiteOpacity, y: suiteY }}
           className={`pointer-events-none absolute z-20 max-w-sm ${ROOM_CALLOUTS[2]!.positionClass}`}
         >
-          <div className="rounded-2xl border border-[#E6D5B8] border-l-4 border-l-[#C88A3B] bg-white/95 p-5 text-[#111318] shadow-[0_20px_50px_rgba(17,19,24,0.16)] backdrop-blur-xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E4CEAA] bg-[#FBF5EA] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#9A6B26]">
-              <Sparkles className="h-3 w-3 text-[#C88A3B]" />
+          <div className="rounded-xl border border-[#C6A255]/50 border-l-2 border-l-[#C6A255] bg-[#FFFFFF]/95 p-5 text-[#0A0A0A] backdrop-blur-xl">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#B8933F]">
               {ROOM_CALLOUTS[2]!.badge}
-            </span>
-            <h2 className="mt-2.5 font-display text-lg font-bold text-[#111318]">
+            </p>
+            <h2 className="mt-2 font-display text-lg font-semibold tracking-tight text-[#0A0A0A]">
               {ROOM_CALLOUTS[2]!.title}
             </h2>
-            <p className="mt-1 text-xs leading-relaxed text-[#525866]">
+            <p className="mt-1.5 text-xs leading-relaxed text-[#525252]">
               {ROOM_CALLOUTS[2]!.subtitle}
             </p>
           </div>
         </motion.div>
 
-        {/* 95% – 100%: Seamless Warm Alabaster Exit Vignette */}
+        {/* 95% – 100%: Seamless Pure White Gradient Exit Blend */}
         <motion.div
           style={{ opacity: exitScrimOpacity }}
-          className="pointer-events-none absolute inset-0 z-20 bg-[#F6F7F9]"
+          className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-b from-transparent via-white/75 to-[#FFFFFF]"
         />
 
-        {/* Thin Glowing Gold Scroll Progress Bar along Bottom Edge */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[3px] bg-white/60">
+        {/* Fine Brushed-Gold Scroll Progress Hairline */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-[2px] bg-[#0A0A0A]/10">
           <motion.div
             style={{ scaleX: smoothProgress, transformOrigin: '0% 50%' }}
-            className="h-full w-full bg-gradient-to-r from-[#B98338] via-[#D99B66] to-[#E6C07B] shadow-[0_0_12px_rgba(200,138,59,0.55)]"
+            className="h-full w-full bg-gradient-to-r from-[#B8933F] via-[#C6A255] to-[#DFC07C]"
           />
         </div>
       </div>
