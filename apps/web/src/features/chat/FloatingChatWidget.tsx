@@ -1,11 +1,13 @@
 import { useState, type FormEvent } from 'react';
 import type { ChatMessageDto, ConversationDto } from '@real-estate/shared';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Bot, MessageSquare, Send, User, X } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useAuth } from '@/hooks/useAuth';
 import { apiClient } from '@/lib/api';
+import { DURATION_UI, EASE_EDITORIAL } from '@/lib/motion';
 import { cn } from '@/lib/utils';
 import { useRealtimeChat } from './useRealtimeChat';
 
@@ -83,21 +85,38 @@ export function FloatingChatWidget({
 
   return (
     <div className="fixed bottom-5 right-5 z-50">
-      {!open ? (
-        <Button
-          size="lg"
-          className="rounded-full shadow-[0_12px_32px_rgba(17,19,24,0.22)]"
-          onClick={() => setOpen(true)}
-        >
-          <MessageSquare className="h-4 w-4" />
-          <span>{profile ? 'Support Chat' : 'Ask AI / Agent'}</span>
-        </Button>
-      ) : (
-        <div className="flex h-[480px] w-[360px] flex-col overflow-hidden rounded-3xl border border-[#E5E7EB] bg-white shadow-[0_24px_60px_rgba(17,19,24,0.18)]">
-          <div className="flex items-center justify-between bg-[#111318] px-4 py-3.5 text-white">
+      <AnimatePresence mode="wait">
+        {!open ? (
+          <motion.div
+            key="chat-trigger"
+            initial={{ opacity: 0, scale: 0.94, y: 6 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.94, y: 6 }}
+            transition={{ duration: DURATION_UI, ease: EASE_EDITORIAL }}
+          >
+            <Button
+              size="lg"
+              className="rounded-full border border-[#C6A255]/50 bg-[#0A0A0A] text-white shadow-[0_12px_32px_rgba(10,10,10,0.22)] hover:bg-[#1A1A1A]"
+              onClick={() => setOpen(true)}
+            >
+              <MessageSquare className="h-4 w-4 text-[#C6A255]" />
+              <span>{profile ? 'Support Chat' : 'Ask AI / Agent'}</span>
+            </Button>
+          </motion.div>
+        ) : (
+          <motion.div
+            key="chat-panel"
+            initial={{ opacity: 0, scale: 0.96, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: 12 }}
+            transition={{ duration: DURATION_UI, ease: EASE_EDITORIAL }}
+            style={{ transformOrigin: 'bottom right' }}
+            className="flex h-[480px] w-[360px] flex-col overflow-hidden rounded-3xl border border-[#E5E7EB] bg-white shadow-[0_24px_60px_rgba(17,19,24,0.18)]"
+          >
+          <div className="flex items-center justify-between border-b border-[#C6A255]/30 bg-[#0A0A0A] px-4 py-3.5 text-white">
             <div>
               <div className="flex items-center gap-2 text-sm font-semibold">
-                <Bot className="h-4 w-4 text-[#D99B66]" />
+                <Bot className="h-4 w-4 text-[#C6A255]" />
                 <span>{propertyTitle ? `Inquiry: ${propertyTitle}` : 'Portfolio Assistant'}</span>
               </div>
               <p className="text-xs text-slate-300">
@@ -205,8 +224,9 @@ export function FloatingChatWidget({
               <Send className="h-4 w-4" />
             </Button>
           </form>
-        </div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

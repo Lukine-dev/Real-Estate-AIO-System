@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import {
   Bell,
   Building2,
@@ -22,10 +23,11 @@ import {
   Wrench,
   X,
 } from 'lucide-react';
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/hooks/useAuth';
+import { EASE_EDITORIAL } from '@/lib/motion';
 import { cn } from '@/lib/utils';
 
 const navSections = [
@@ -66,6 +68,7 @@ const navSections = [
 export function DashboardLayout() {
   const { profile, organization, signOut } = useAuth();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [quickQuery, setQuickQuery] = useState('');
@@ -270,7 +273,14 @@ export function DashboardLayout() {
         </header>
 
         <main className="flex-1 p-4 sm:p-6">
-          <Outlet />
+          <motion.div
+            key={pathname}
+            initial={{ opacity: 0.92 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.18, ease: EASE_EDITORIAL }}
+          >
+            <Outlet />
+          </motion.div>
         </main>
       </div>
     </div>

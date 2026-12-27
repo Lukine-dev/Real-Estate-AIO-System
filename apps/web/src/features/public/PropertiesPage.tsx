@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { PropertyDto } from '@real-estate/shared';
 import { useQuery } from '@tanstack/react-query';
+import { motion } from 'framer-motion';
 import {
   ArrowUpRight,
   BedDouble,
@@ -16,10 +17,10 @@ import {
 } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { EmptyState, PaginationBar, Skeleton } from '@/components/ui/skeleton';
 import { apiClient } from '@/lib/api';
+import { EASE_EDITORIAL } from '@/lib/motion';
 import { cn, formatCurrency } from '@/lib/utils';
 
 interface PublicPropertyItem extends PropertyDto {
@@ -102,7 +103,7 @@ export function PropertiesPage() {
           </div>
         </div>
 
-        {/* Category Icon Tabs */}
+        {/* Category Icon Tabs with Shared layoutId Gold Underline */}
         <div className="mt-5 flex items-center gap-6 overflow-x-auto border-t border-[#F1F2F5] pt-4">
           {CATEGORY_TABS.map((tab) => {
             const active = propertyType === tab.value;
@@ -115,14 +116,21 @@ export function PropertiesPage() {
                   updateFilter({ property_type: tab.value });
                 }}
                 className={cn(
-                  'flex shrink-0 flex-col items-center gap-1.5 border-b-2 pb-2 text-xs font-medium transition-colors',
+                  'relative flex shrink-0 flex-col items-center gap-1.5 pb-2.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A255]',
                   active
-                    ? 'border-[#111318] text-[#111318]'
-                    : 'border-transparent text-[#6B7280] hover:text-[#111318]',
+                    ? 'text-[#0A0A0A]'
+                    : 'text-[#6B7280] hover:text-[#0A0A0A]',
                 )}
               >
-                <tab.icon className={cn('h-4 w-4', active ? 'text-[#D99B66]' : 'text-[#9AA1AE]')} />
+                <tab.icon className={cn('h-4 w-4 transition-colors', active ? 'text-[#C6A255]' : 'text-[#9AA1AE]')} />
                 <span>{tab.label}</span>
+                {active && (
+                  <motion.span
+                    layoutId="catalogue-category-underline"
+                    transition={{ duration: 0.22, ease: EASE_EDITORIAL }}
+                    className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-[#C6A255]"
+                  />
+                )}
               </button>
             );
           })}
@@ -182,75 +190,85 @@ export function PropertiesPage() {
       )}
 
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {items.map((property) => (
-          <Link
+        {items.map((property, idx) => (
+          <motion.div
             key={property.id}
-            to={`/properties/${property.slug}`}
-            className="group flex flex-col overflow-hidden rounded-2xl border border-[#E8EAEE] bg-white p-3 shadow-[0_4px_20px_rgba(17,19,24,0.03)] transition-all hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(17,19,24,0.08)]"
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: 0.36,
+              delay: Math.min(idx * 0.035, 0.24),
+              ease: EASE_EDITORIAL,
+            }}
           >
-            <div className="relative h-44 w-full overflow-hidden rounded-xl bg-[#F1F2F5]">
-              {property.cover_image_url ? (
-                <img
-                  src={property.cover_image_url}
-                  alt={property.title}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              ) : (
-                <div className="architectural-grid-light flex h-full items-center justify-center text-xs text-[#6B7280]">
-                  No cover image
+            <Link
+              to={`/properties/${property.slug}`}
+              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E8EAEE] bg-white p-3 shadow-[0_4px_20px_rgba(17,19,24,0.03)] transition-all duration-200 hover:-translate-y-1 hover:border-[#C6A255]/60 hover:shadow-[0_14px_32px_rgba(17,19,24,0.08)]"
+            >
+              <div className="relative h-44 w-full overflow-hidden rounded-xl bg-[#F1F2F5]">
+                {property.cover_image_url ? (
+                  <img
+                    src={property.cover_image_url}
+                    alt={property.title}
+                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                ) : (
+                  <div className="architectural-grid-light flex h-full items-center justify-center text-xs text-[#6B7280]">
+                    No cover image
+                  </div>
+                )}
+                <div className="absolute left-2.5 top-2.5">
+                  <Badge>{property.listing_type === 'rent' ? 'For Rent' : 'For Sale'}</Badge>
                 </div>
-              )}
-              <div className="absolute left-2.5 top-2.5">
-                <Badge>{property.listing_type === 'rent' ? 'For Rent' : 'For Sale'}</Badge>
-              </div>
-              <span className="absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#111318] shadow-sm transition-transform group-hover:scale-105">
-                <ArrowUpRight className="h-4 w-4" />
-              </span>
-            </div>
-
-            <div className="flex flex-1 flex-col justify-between pt-3">
-              <div>
-                <div className="flex items-center gap-1.5">
-                  <Badge variant="secondary" className="text-[10px]">
-                    {property.property_type.replace('_', ' ')}
-                  </Badge>
-                </div>
-                <h3 className="mt-2 truncate font-display text-base font-bold text-[#111318]">
-                  {property.title}
-                </h3>
-                <p className="mt-0.5 flex items-center gap-1 truncate text-xs text-[#6B7280]">
-                  <MapPin className="h-3 w-3 shrink-0 text-[#D99B66]" />
-                  <span className="truncate">
-                    {property.address_line1}, {property.city}
-                  </span>
-                </p>
-              </div>
-
-              <div className="mt-3 flex items-center justify-between border-t border-[#F1F2F5] pt-2.5 text-xs text-[#6B7280]">
-                <div className="flex items-center gap-2.5">
-                  {property.bedrooms !== null && (
-                    <span className="inline-flex items-center gap-1">
-                      <BedDouble className="h-3.5 w-3.5" />
-                      {property.bedrooms}
-                    </span>
-                  )}
-                  {property.area_sqft !== null && (
-                    <span className="inline-flex items-center gap-1">
-                      <Maximize2 className="h-3.5 w-3.5" />
-                      {property.area_sqft}
-                    </span>
-                  )}
-                </div>
-                <span className="font-display text-sm font-bold text-[#111318]">
-                  {formatCurrency(
-                    Number(property.price),
-                    property.organizations?.currency ?? 'USD',
-                  )}
-                  {property.listing_type === 'rent' ? '/mo' : ''}
+                <span className="absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-[#0A0A0A] shadow-sm transition-transform duration-200 group-hover:scale-105 group-hover:text-[#B8933F]">
+                  <ArrowUpRight className="h-4 w-4" />
                 </span>
               </div>
-            </div>
-          </Link>
+
+              <div className="flex flex-1 flex-col justify-between pt-3">
+                <div>
+                  <div className="flex items-center gap-1.5">
+                    <Badge variant="secondary" className="text-[10px]">
+                      {property.property_type.replace('_', ' ')}
+                    </Badge>
+                  </div>
+                  <h3 className="mt-2 truncate font-display text-base font-bold text-[#0A0A0A] transition-colors group-hover:text-[#B8933F]">
+                    {property.title}
+                  </h3>
+                  <p className="mt-0.5 flex items-center gap-1 truncate text-xs text-[#6B7280]">
+                    <MapPin className="h-3 w-3 shrink-0 text-[#C6A255]" />
+                    <span className="truncate">
+                      {property.address_line1}, {property.city}
+                    </span>
+                  </p>
+                </div>
+
+                <div className="mt-3 flex items-center justify-between border-t border-[#F1F2F5] pt-2.5 text-xs text-[#6B7280]">
+                  <div className="flex items-center gap-2.5">
+                    {property.bedrooms !== null && (
+                      <span className="inline-flex items-center gap-1">
+                        <BedDouble className="h-3.5 w-3.5" />
+                        {property.bedrooms}
+                      </span>
+                    )}
+                    {property.area_sqft !== null && (
+                      <span className="inline-flex items-center gap-1">
+                        <Maximize2 className="h-3.5 w-3.5" />
+                        {property.area_sqft}
+                      </span>
+                    )}
+                  </div>
+                  <span className="font-display text-sm font-bold text-[#0A0A0A]">
+                    {formatCurrency(
+                      Number(property.price),
+                      property.organizations?.currency ?? 'USD',
+                    )}
+                    {property.listing_type === 'rent' ? '/mo' : ''}
+                  </span>
+                </div>
+              </div>
+            </Link>
+          </motion.div>
         ))}
       </div>
 

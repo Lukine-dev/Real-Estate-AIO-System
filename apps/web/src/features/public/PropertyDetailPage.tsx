@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   createViewingInquirySchema,
@@ -7,17 +7,22 @@ import {
   type UnitDto,
 } from '@real-estate/shared';
 import { useMutation, useQuery } from '@tanstack/react-query';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeft,
+  ArrowRight,
   Bath,
   BedDouble,
   Building2,
   CheckCircle2,
+  Expand,
   MapPin,
   Maximize2,
+  X,
 } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { Link, useParams } from 'react-router-dom';
+import { ImageAperture } from '@/components/motion';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -26,6 +31,7 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/components/ui/toast';
 import { FloatingChatWidget } from '@/features/chat/FloatingChatWidget';
 import { apiClient } from '@/lib/api';
+import { DURATION_UI, EASE_EDITORIAL } from '@/lib/motion';
 import { portfolioKeys } from '@/lib/queryKeys';
 import { formatCurrency } from '@/lib/utils';
 
@@ -48,6 +54,7 @@ export function PropertyDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const { toast } = useToast();
   const [submitted, setSubmitted] = useState(false);
+  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
   const { data: property, isLoading, error } = useQuery({
     queryKey: portfolioKeys.publicProperty(slug),
@@ -57,6 +64,26 @@ export function PropertyDetailPage() {
       return res.data;
     },
   });
+
+  const lightboxCount = property
+    ? (property.cover_image_url ? 1 : 0) + (property.gallery_urls?.length ?? 0)
+    : 0;
+
+  useEffect(() => {
+    if (lightboxIdx === null || lightboxCount === 0) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxIdx(null);
+      else if (e.key === 'ArrowRight') {
+        setLightboxIdx((prev) => (prev === null ? null : (prev + 1) % lightboxCount));
+      } else if (e.key === 'ArrowLeft') {
+        setLightboxIdx((prev) =>
+          prev === null ? null : (prev - 1 + lightboxCount) % lightboxCount,
+        );
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightboxIdx, lightboxCount]);
 
   const form = useForm<Omit<CreateViewingInquiryInput, 'property_id'>>({
     resolver: zodResolver(createViewingInquirySchema.omit({ property_id: true })),
@@ -105,26 +132,43 @@ export function PropertyDetailPage() {
 
   const currency = property.organizations?.currency ?? 'USD';
   const gallery = property.gallery_urls ?? [];
+  const lightboxImages = [
+    ...(property.cover_image_url ? [property.cover_image_url] : []),
+    ...gallery,
+  ];
 
   return (
     <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
       <Link
         to="/properties"
-        className="inline-flex items-center gap-2 text-sm font-medium text-[#6B7280] hover:text-[#111318]"
+        className="inline-flex items-center gap-2 text-sm font-medium text-[#6B7280] transition-colors hover:text-[#0A0A0A]"
       >
         <ArrowLeft className="h-4 w-4" />
         <span>Back to Catalogue</span>
       </Link>
 
-      {/* Homely-inspired Asymmetric Photo Grid (Photo 1) */}
+      {/* Editorial Photo Grid with ImageAperture & Lightbox Trigger */}
       <div className="grid gap-4 lg:grid-cols-4">
-        <div className="overflow-hidden rounded-3xl border border-[#E8EAEE] bg-white lg:col-span-3">
+        <div className="group relative overflow-hidden rounded-3xl border border-[#E8EAEE] bg-white lg:col-span-3">
           {property.cover_image_url ? (
-            <img
-              src={property.cover_image_url}
-              alt={property.title}
-              className="h-[340px] w-full object-cover sm:h-[400px]"
-            />
+            <ImageAperture className="h-[340px] w-full sm:h-[400px]">
+              <button
+                type="button"
+                onClick={() => setLightboxIdx(0)}
+                className="relative block h-full w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A255]"
+                aria-label="Open full photo gallery"
+              >
+                <img
+                  src={property.cover_image_url}
+                  alt={property.title}
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                />
+                <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-medium text-[#0A0A0A] shadow-sm backdrop-blur-md transition-colors group-hover:bg-[#0A0A0A] group-hover:text-white">
+                  <Expand className="h-3.5 w-3.5 text-[#C6A255]" />
+                  <span>View Gallery ({lightboxImages.length})</span>
+                </span>
+              </button>
+            </ImageAperture>
           ) : (
             <div className="architectural-grid-light flex h-[340px] items-center justify-center text-sm text-[#6B7280]">
               No cover photo uploaded
@@ -138,11 +182,20 @@ export function PropertyDetailPage() {
               className="h-24 overflow-hidden rounded-2xl border border-[#E8EAEE] bg-white lg:h-[125px]"
             >
               {gallery[idx] ? (
-                <img
-                  src={gallery[idx]}
-                  alt={`${property.title} view ${idx + 1}`}
-                  className="h-full w-full object-cover"
-                />
+                <ImageAperture delay={0.08 * (idx + 1)} className="h-full w-full">
+                  <button
+                    type="button"
+                    onClick={() => setLightboxIdx((property.cover_image_url ? 1 : 0) + idx)}
+                    className="group/thumb block h-full w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6A255]"
+                    aria-label={`Inspect gallery photo ${idx + 1}`}
+                  >
+                    <img
+                      src={gallery[idx]}
+                      alt={`${property.title} view ${idx + 1}`}
+                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover/thumb:scale-105"
+                    />
+                  </button>
+                </ImageAperture>
               ) : (
                 <div className="architectural-grid-light flex h-full items-center justify-center text-[11px] text-[#9AA1AE]">
                   Gallery {idx + 1}
@@ -294,22 +347,35 @@ export function PropertyDetailPage() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              {submitted ? (
-                <div className="space-y-3 rounded-2xl border border-[#BBF7D0] bg-[#E6F9ED] p-4 text-sm text-[#15803D]">
-                  <div className="flex items-center gap-2 font-semibold">
-                    <CheckCircle2 className="h-4 w-4" />
-                    <span>Inquiry Submitted</span>
-                  </div>
-                  <p>The property team has received your viewing request and will follow up.</p>
-                  <Button size="sm" variant="outline" onClick={() => setSubmitted(false)}>
-                    Send Another Inquiry
-                  </Button>
-                </div>
-              ) : (
-                <form
-                  onSubmit={form.handleSubmit((values) => inquiryMutation.mutate(values))}
-                  className="space-y-4"
-                >
+              <AnimatePresence mode="wait">
+                {submitted ? (
+                  <motion.div
+                    key="submitted"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: DURATION_UI, ease: EASE_EDITORIAL }}
+                    className="space-y-3 rounded-2xl border border-[#BBF7D0] bg-[#E6F9ED] p-4 text-sm text-[#15803D]"
+                  >
+                    <div className="flex items-center gap-2 font-semibold">
+                      <CheckCircle2 className="h-4 w-4" />
+                      <span>Inquiry Submitted</span>
+                    </div>
+                    <p>The property team has received your viewing request and will follow up.</p>
+                    <Button size="sm" variant="outline" onClick={() => setSubmitted(false)}>
+                      Send Another Inquiry
+                    </Button>
+                  </motion.div>
+                ) : (
+                  <motion.form
+                    key="form"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: DURATION_UI, ease: EASE_EDITORIAL }}
+                    onSubmit={form.handleSubmit((values) => inquiryMutation.mutate(values))}
+                    className="space-y-4"
+                  >
                   <div className="space-y-1.5">
                     <Label htmlFor="name">Full Name</Label>
                     <Input id="name" {...form.register('name')} placeholder="Jane Doe" />
@@ -357,12 +423,86 @@ export function PropertyDetailPage() {
                   <Button type="submit" className="w-full" disabled={inquiryMutation.isPending}>
                     {inquiryMutation.isPending ? 'Submitting...' : 'Submit Viewing Request'}
                   </Button>
-                </form>
-              )}
+                  </motion.form>
+                )}
+              </AnimatePresence>
             </CardContent>
           </Card>
         </div>
       </div>
+
+      {/* Editorial Gallery Lightbox */}
+      <AnimatePresence>
+        {lightboxIdx !== null && lightboxImages[lightboxIdx] && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Property gallery lightbox"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: DURATION_UI, ease: EASE_EDITORIAL }}
+            onClick={() => setLightboxIdx(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#0A0A0A]/90 p-4 backdrop-blur-md"
+          >
+            <button
+              type="button"
+              onClick={() => setLightboxIdx(null)}
+              aria-label="Close gallery"
+              className="absolute right-6 top-6 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white transition hover:border-[#C6A255] hover:text-[#C6A255]"
+            >
+              <X className="h-5 w-5" />
+            </button>
+
+            <motion.div
+              key={lightboxIdx}
+              initial={{ opacity: 0, scale: 0.97 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.97 }}
+              transition={{ duration: DURATION_UI, ease: EASE_EDITORIAL }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-h-[82vh] max-w-5xl overflow-hidden rounded-2xl border border-[#C6A255]/30 bg-black"
+            >
+              <img
+                src={lightboxImages[lightboxIdx]}
+                alt={`${property.title} image ${lightboxIdx + 1}`}
+                className="max-h-[82vh] w-auto object-contain"
+              />
+            </motion.div>
+
+            {lightboxImages.length > 1 && (
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className="absolute bottom-6 flex items-center gap-4 rounded-full border border-white/20 bg-[#0A0A0A]/80 px-4 py-2 text-xs text-white"
+              >
+                <button
+                  type="button"
+                  onClick={() =>
+                    setLightboxIdx(
+                      (lightboxIdx - 1 + lightboxImages.length) % lightboxImages.length,
+                    )
+                  }
+                  aria-label="Previous image"
+                  className="p-1 hover:text-[#C6A255]"
+                >
+                  <ArrowLeft className="h-4 w-4" />
+                </button>
+                <span className="font-mono text-[#C6A255]">
+                  {lightboxIdx + 1} / {lightboxImages.length}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setLightboxIdx((lightboxIdx + 1) % lightboxImages.length)}
+                  aria-label="Next image"
+                  className="p-1 hover:text-[#C6A255]"
+                >
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              </div>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <FloatingChatWidget
         organizationId={property.organization_id}
