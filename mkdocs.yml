@@ -1,0 +1,67 @@
+site_name: Real Estate AIO Documentation
+site_description: Engineering, architecture, security, API, frontend, and operations documentation for the Real Estate AIO (EstateOS) multi-tenant platform.
+repo_name: real-estate-aio-system
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.expand
+    - navigation.indexes
+    - navigation.top
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: amber
+      accent: amber
+
+markdown_extensions:
+  - toc:
+      permalink: true
+  - admonition
+  - tables
+  - footnotes
+  - def_list
+  - attr_list
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Home: index.md
+  - Overview:
+      - 01-overview/index.md
+      - Platform Features: 01-overview/a-platform-features.md
+      - Roles & Personas: 01-overview/b-roles-and-personas.md
+  - Architecture & Monorepo:
+      - 02-architecture/index.md
+      - Monorepo Structure: 02-architecture/a-monorepo-structure.md
+      - System Architecture: 02-architecture/b-system-architecture.md
+      - Core Data Flows: 02-architecture/c-data-flows.md
+  - Database & Security:
+      - 03-database-and-security/index.md
+      - Database Schema: 03-database-and-security/a-database-schema.md
+      - RLS & RBAC Policies: 03-database-and-security/b-rls-rbac-policies.md
+      - Storage Buckets & Signed URLs: 03-database-and-security/c-storage-buckets.md
+      - Field-Level AES-256-GCM Encryption: 03-database-and-security/d-field-encryption.md
+  - API Reference:
+      - 04-api-reference/index.md
+      - Auth, Health, Rate Limits & Errors: 04-api-reference/a-auth-health-and-errors.md
+      - Properties & Units API: 04-api-reference/b-properties-and-units-api.md
+      - Clients, Inquiries & Leases API: 04-api-reference/c-clients-inquiries-and-leases-api.md
+      - Payments, Maintenance, Profiles, Chat & Storage API: 04-api-reference/d-payments-maintenance-profiles-chat-storage-api.md
+  - Frontend Modules:
+      - 05-frontend-modules/index.md
+      - Public Site & Scroll Parallax: 05-frontend-modules/a-public-site-and-parallax.md
+      - Team Dashboard & Property Drawer: 05-frontend-modules/b-team-dashboard-and-property-drawer.md
+      - CRM Clients & Tenant Portal: 05-frontend-modules/c-crm-clients-and-tenant-portal.md
+      - Realtime Chat & AI Concierge: 05-frontend-modules/d-realtime-chat-and-ai-concierge.md
+  - Development & Deployment:
+      - 06-development-and-deployment/index.md
+      - Local Development Setup: 06-development-and-deployment/a-local-development.md
+      - Environment Variables Reference: 06-development-and-deployment/b-environment-variables.md
+      - Database Migrations & Encrypted Seeding: 06-development-and-deployment/c-database-seeding.md
+      - Production Deployment (Vercel, Render, Supabase): 06-development-and-deployment/d-deployment-render-vercel.md
+      - Keep-Alive & Operations Guide: 06-development-and-deployment/e-keep-alive-and-operations.md
