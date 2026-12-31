@@ -219,15 +219,17 @@ export class LeasesRepository {
       .select('status')
       .eq('unit_id', unitId)
       .eq('organization_id', organizationId)
-      .in('status', ['active', 'draft']);
+      .in('status', ['active', 'draft', 'pending_signature']);
 
     if (error) throw new BadRequestError(error.message);
 
     const hasActive = (leases ?? []).some((l) => l.status === 'active');
-    const hasDraft = (leases ?? []).some((l) => l.status === 'draft');
+    const hasReserved = (leases ?? []).some(
+      (l) => l.status === 'draft' || l.status === 'pending_signature',
+    );
     const nextStatus: UnitDto['status'] = hasActive
       ? 'occupied'
-      : hasDraft
+      : hasReserved
         ? 'reserved'
         : 'vacant';
 

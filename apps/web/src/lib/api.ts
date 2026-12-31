@@ -68,5 +68,24 @@ export const apiClient = {
       method: 'PATCH',
       body: body !== undefined ? JSON.stringify(body) : undefined,
     }),
+  put: <T>(path: string, body?: unknown) =>
+    request<T>(path, {
+      method: 'PUT',
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+    }),
   delete: <T>(path: string) => request<T>(path, { method: 'DELETE' }),
+  downloadText: async (path: string): Promise<string> => {
+    const {
+      data: { session },
+    } = await supabase.auth.getSession();
+    const headers = new Headers();
+    if (session?.access_token) {
+      headers.set('Authorization', `Bearer ${session.access_token}`);
+    }
+    const response = await fetch(`${API_BASE_URL}${path}`, { headers });
+    if (!response.ok) {
+      throw new ApiClientError(response.status, 'EXPORT_ERROR', 'Export request failed');
+    }
+    return response.text();
+  },
 };

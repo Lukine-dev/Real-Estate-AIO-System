@@ -36,6 +36,10 @@ Validated on startup via Zod in `apps/api/src/config/env.ts`:
 | `FIELD_ENCRYPTION_PREVIOUS_KEY` | Optional | — | Backup key retained during zero-downtime key rotation |
 | `GEMINI_API_KEY` | Optional | — | Google Gemini API key (omitting triggers clean local fallback chat replies) |
 | `GEMINI_MODEL` | Optional | `gemini-2.5-flash` | Gemini model ID |
+| `CRON_SECRET` | Recommended | — | Shared secret required in `x-cron-secret` header for `POST /api/jobs/run-automations` |
+| `INQUIRY_WEBHOOK_SECRET` | Recommended | — | Shared secret checked in `x-webhook-secret` header on `POST /api/inquiries/webhook/:source` |
+| `RESEND_API_KEY` | Optional | — | Resend email API key (omitting logs automated emails cleanly in dev console) |
+| `MAIL_FROM` | Optional | `EstateOS <noreply@estateos.local>` | Sender header for automated sequence & booking confirmation emails |
 
 **Generate a 32-byte hex encryption key:**
 

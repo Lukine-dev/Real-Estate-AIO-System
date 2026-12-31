@@ -4,6 +4,7 @@ import type {
   CreateInvoiceInput,
   InvoiceListQuery,
   PaymentListQuery,
+  RecordPaymentInput,
   UpdateInvoiceInput,
 } from '@real-estate/shared';
 import { BadRequestError, ForbiddenError } from '../../common/errors.js';
@@ -146,5 +147,27 @@ export class PaymentsService {
     const payment = await this.repo.findPaymentById(client, paymentId);
     const invoice = await this.repo.findInvoiceById(client, payment.invoice_id);
     return this.provider.buildReceipt(payment, invoice);
+  }
+
+  async recordManualPayment(auth: AuthContext, input: RecordPaymentInput) {
+    const client = createSupabaseUserClient(auth.accessToken);
+    const invoice = await this.repo.findInvoiceById(client, input.invoice_id);
+    if (invoice.organization_id !== auth.organizationId) {
+      throw new ForbiddenError('Invoice belongs to a different organization');
+    }
+    if (invoice.status === 'void') {
+      throw new BadRequestError('Cannot record payment against a void invoice');
+    }
+    return this.repo.recordManualPayment({
+      organization_id: auth.organizationId,
+      invoice_id: invoice.id,
+      tenant_user_id: invoice.tenant_user_id,
+      amount: input.amount_paid,
+      currency: invoice.currency,
+      payment_method: input.payment_method,
+      reference_no: input.reference_no ?? null,
+      notes: input.notes ?? null,
+      paid_at: input.paid_at ?? new Date().toISOString(),
+    });
   }
 }

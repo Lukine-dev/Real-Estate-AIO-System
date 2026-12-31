@@ -17,6 +17,12 @@ export const clientSchema = z.object({
   phone: z.string().max(40).nullable(),
   client_type: z.enum(CLIENT_TYPES),
   notes: z.string().max(4000).nullable(),
+  tags: z.array(z.string()).default([]),
+  budget_min: z.coerce.number().nullable().optional(),
+  budget_max: z.coerce.number().nullable().optional(),
+  preferred_location: z.string().nullable().optional(),
+  source: z.string().default('website'),
+  lead_score: z.coerce.number().int().default(0),
   created_at: z.string(),
   updated_at: z.string(),
 });
@@ -32,7 +38,7 @@ export interface LinkedPropertySummary {
   unit_number: string | null;
   address_line1: string;
   city: string;
-  lease_status: 'draft' | 'active' | 'expired' | 'terminated';
+  lease_status: 'draft' | 'pending_signature' | 'active' | 'expired' | 'terminated';
   start_date: string;
   end_date: string;
   monthly_rent: number;
@@ -52,7 +58,7 @@ export const quickAssignClientSchema = z
     end_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Use YYYY-MM-DD format'),
     monthly_rent: z.coerce.number().nonnegative(),
     security_deposit: z.coerce.number().nonnegative().default(0),
-    status: z.enum(['draft', 'active']).default('active'),
+    status: z.enum(['draft', 'pending_signature', 'active']).default('active'),
   })
   .refine((data) => data.end_date >= data.start_date, {
     message: 'end_date must be on or after start_date',
@@ -69,6 +75,12 @@ export const createClientSchema = z.object({
   assigned_agent_id: uuidSchema.nullable().optional(),
   user_id: uuidSchema.nullable().optional(),
   notes: z.string().trim().max(4000).nullable().optional(),
+  tags: z.array(z.string().trim().max(40)).max(20).optional(),
+  budget_min: z.coerce.number().nonnegative().nullable().optional(),
+  budget_max: z.coerce.number().nonnegative().nullable().optional(),
+  preferred_location: z.string().trim().max(140).nullable().optional(),
+  source: z.string().trim().max(60).optional(),
+  lead_score: z.coerce.number().int().min(0).max(100).optional(),
 });
 
 export type CreateClientInput = z.infer<typeof createClientSchema>;
@@ -151,6 +163,10 @@ export const maintenanceTicketSchema = z.object({
   unit_id: uuidSchema.nullable(),
   reported_by: uuidSchema.nullable(),
   assigned_to: uuidSchema.nullable(),
+  assigned_vendor_id: uuidSchema.nullable().optional(),
+  scheduled_date: z.string().nullable().optional(),
+  estimated_cost: z.coerce.number().nullable().optional(),
+  actual_cost: z.coerce.number().nullable().optional(),
   title: z.string().min(3).max(160),
   description: z.string().min(5).max(4000),
   priority: z.enum(MAINTENANCE_PRIORITIES),
@@ -179,6 +195,10 @@ export const updateMaintenanceTicketSchema = z.object({
   priority: z.enum(MAINTENANCE_PRIORITIES).optional(),
   status: z.enum(MAINTENANCE_STATUSES).optional(),
   assigned_to: uuidSchema.nullable().optional(),
+  assigned_vendor_id: uuidSchema.nullable().optional(),
+  scheduled_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().optional(),
+  estimated_cost: z.coerce.number().nonnegative().nullable().optional(),
+  actual_cost: z.coerce.number().nonnegative().nullable().optional(),
   attachment_paths: z.array(z.string().trim().max(400)).optional(),
 });
 

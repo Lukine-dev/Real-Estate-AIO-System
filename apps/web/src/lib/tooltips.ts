@@ -22,6 +22,8 @@ export const CLIENT_ROLE_TIPS: Record<ClientType, string> = {
 
 export const LEASE_STATUS_TIPS: Record<LeaseStatus, string> = {
   active: 'Active Lease: Ongoing agreement. Marks the assigned unit as occupied.',
+  pending_signature:
+    'Pending Signature: Agreement drafted and awaiting in-app signature inside Document Studio.',
   draft: 'Draft Lease: Saved agreement not yet active. Reserves the unit without finalizing move-in.',
   expired: 'Expired Lease: Agreement has reached its end date.',
   terminated: 'Terminated Lease: Agreement ended early before its scheduled end date.',

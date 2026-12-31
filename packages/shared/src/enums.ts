@@ -46,6 +46,7 @@ export type InquiryStatus = (typeof INQUIRY_STATUSES)[number];
 
 export const LEASE_STATUSES = [
   'draft',
+  'pending_signature',
   'active',
   'expired',
   'terminated',
@@ -73,6 +74,10 @@ export const PAYMENT_METHODS = [
   'prototype_card',
   'prototype_bank_transfer',
   'prototype_wallet',
+  'cash',
+  'bank_transfer',
+  'check',
+  'online',
 ] as const;
 export type PaymentMethod = (typeof PAYMENT_METHODS)[number];
 
@@ -108,3 +113,83 @@ export const CHAT_SENDER_TYPES = [
   'ai',
 ] as const;
 export type ChatSenderType = (typeof CHAT_SENDER_TYPES)[number];
+
+export const SEQUENCE_TRIGGER_EVENTS = [
+  'inquiry_created',
+  'client_created',
+  'lease_expiring',
+  'manual',
+] as const;
+export type SequenceTriggerEvent = (typeof SEQUENCE_TRIGGER_EVENTS)[number];
+
+export const ENROLLMENT_STATUSES = [
+  'active',
+  'paused',
+  'completed',
+  'replied',
+] as const;
+export type EnrollmentStatus = (typeof ENROLLMENT_STATUSES)[number];
+
+export const MESSAGE_CHANNELS = ['email', 'sms', 'in_app'] as const;
+export type MessageChannel = (typeof MESSAGE_CHANNELS)[number];
+
+export const MESSAGE_DIRECTIONS = ['outbound', 'inbound'] as const;
+export type MessageDirection = (typeof MESSAGE_DIRECTIONS)[number];
+
+export const TASK_LINKED_TYPES = [
+  'lease',
+  'property',
+  'client',
+  'maintenance',
+] as const;
+export type TaskLinkedType = (typeof TASK_LINKED_TYPES)[number];
+
+export const TASK_STATUSES = ['todo', 'in_progress', 'done'] as const;
+export type TaskStatus = (typeof TASK_STATUSES)[number];
+
+export const DOCUMENT_CATEGORIES = [
+  'lease',
+  'offer',
+  'disclosure',
+  'welcome_packet',
+  'checklist',
+  'internal_doc',
+  'custom',
+] as const;
+export type DocumentCategory = (typeof DOCUMENT_CATEGORIES)[number];
+
+export const DOCUMENT_STATUSES = [
+  'draft',
+  'sent',
+  'signed',
+  'archived',
+] as const;
+export type DocumentStatus = (typeof DOCUMENT_STATUSES)[number];
+
+export const DOCUMENT_LINKED_TYPES = [
+  'lease',
+  'property',
+  'client',
+  'unit',
+  'organization',
+] as const;
+export type DocumentLinkedType = (typeof DOCUMENT_LINKED_TYPES)[number];
+
+export const APPOINTMENT_STATUSES = [
+  'scheduled',
+  'confirmed',
+  'completed',
+  'cancelled',
+] as const;
+export type AppointmentStatus = (typeof APPOINTMENT_STATUSES)[number];
+
+export const EXPENSE_CATEGORIES = [
+  'maintenance',
+  'utilities',
+  'tax',
+  'insurance',
+  'marketing',
+  'management_fee',
+  'other',
+] as const;
+export type ExpenseCategory = (typeof EXPENSE_CATEGORIES)[number];

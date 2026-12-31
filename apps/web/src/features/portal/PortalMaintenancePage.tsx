@@ -38,6 +38,8 @@ export function PortalMaintenancePage() {
 
   const [modalOpen, setModalOpen] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [previewPath, setPreviewPath] = useState('');
 
   const { data: ticketsRes, isLoading } = useQuery({
     queryKey: ['portal-maintenance'],
@@ -112,11 +114,20 @@ export function PortalMaintenancePage() {
   };
 
   const openAttachment = async (path: string) => {
-    const res = await apiClient.post<{ signedUrl: string }>('/storage/signed-read-url', {
-      bucket: 'maintenance-attachments',
-      path,
-    });
-    window.open(res.data.signedUrl, '_blank', 'noopener,noreferrer');
+    try {
+      const res = await apiClient.post<{ signedUrl: string }>('/storage/signed-read-url', {
+        bucket: 'maintenance-attachments',
+        path,
+      });
+      setPreviewPath(path);
+      setPreviewUrl(res.data.signedUrl);
+    } catch (err) {
+      toast({
+        title: 'Unable to open attachment',
+        description: err instanceof Error ? err.message : 'Signed URL failed',
+        variant: 'error',
+      });
+    }
   };
 
   const tickets = ticketsRes?.data ?? [];
@@ -262,6 +273,28 @@ export function PortalMaintenancePage() {
             </Button>
           </div>
         </form>
+      </Modal>
+
+      <Modal
+        open={Boolean(previewUrl)}
+        onClose={() => setPreviewUrl(null)}
+        title="Maintenance Attachment"
+        description={previewPath}
+      >
+        {previewUrl &&
+          (previewPath.toLowerCase().endsWith('.pdf') ? (
+            <iframe
+              src={previewUrl}
+              title="Maintenance PDF preview"
+              className="h-[65vh] w-full rounded-xl border border-[#0A0A0A]/10"
+            />
+          ) : (
+            <img
+              src={previewUrl}
+              alt="Maintenance attachment"
+              className="max-h-[65vh] w-full rounded-xl object-contain"
+            />
+          ))}
       </Modal>
     </div>
   );

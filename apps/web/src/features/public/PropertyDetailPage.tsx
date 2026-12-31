@@ -14,6 +14,7 @@ import {
   Bath,
   BedDouble,
   Building2,
+  CalendarDays,
   CheckCircle2,
   Expand,
   MapPin,
@@ -21,7 +22,7 @@ import {
   X,
 } from 'lucide-react';
 import { useForm } from 'react-hook-form';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ImageAperture } from '@/components/motion';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -52,9 +53,19 @@ interface PublicPropertyDetail extends PropertyDto {
 
 export function PropertyDetailPage() {
   const { slug } = useParams<{ slug: string }>();
+  const [searchParams] = useSearchParams();
   const { toast } = useToast();
   const [submitted, setSubmitted] = useState(false);
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+  const [cardMode, setCardMode] = useState<'inquiry' | 'book'>(
+    searchParams.get('book') === 'true' ? 'book' : 'inquiry',
+  );
+  const [bookDate, setBookDate] = useState(new Date(Date.now() + 86400000).toISOString().slice(0, 10));
+  const [selectedSlot, setSelectedSlot] = useState('');
+  const [bookName, setBookName] = useState('');
+  const [bookEmail, setBookEmail] = useState('');
+  const [bookPhone, setBookPhone] = useState('');
+  const [bookedDone, setBookedDone] = useState(false);
 
   const { data: property, isLoading, error } = useQuery({
     queryKey: portfolioKeys.publicProperty(slug),
@@ -108,6 +119,33 @@ export function PropertyDetailPage() {
     },
     onError: (err) => {
       toast({ title: 'Inquiry failed', description: err.message, variant: 'error' });
+    },
+  });
+
+  const { data: slotsRes, isFetching: slotsLoading } = useQuery({
+    queryKey: ['public-slots', property?.id, bookDate],
+    enabled: Boolean(property?.id && cardMode === 'book' && bookDate),
+    queryFn: async () =>
+      apiClient.getList<{ start_at: string; end_at: string; label: string }>(
+        `/appointments/slots?propertyId=${property!.id}&date=${bookDate}`,
+      ),
+  });
+
+  const bookSlotMutation = useMutation({
+    mutationFn: () =>
+      apiClient.post('/appointments/public', {
+        property_id: property!.id,
+        start_at: selectedSlot,
+        name: bookName,
+        email: bookEmail,
+        phone: bookPhone || null,
+      }),
+    onSuccess: () => {
+      setBookedDone(true);
+      toast({ title: 'Viewing appointment confirmed!', variant: 'success' });
+    },
+    onError: (err) => {
+      toast({ title: 'Booking failed', description: err.message, variant: 'error' });
     },
   });
 
@@ -340,14 +378,130 @@ export function PropertyDetailPage() {
 
         <div id="book-tour">
           <Card>
-            <CardHeader>
-              <CardTitle>Request a Viewing</CardTitle>
+            <CardHeader className="pb-3">
+              <div className="mb-3 grid grid-cols-2 gap-1 rounded-full border border-[#0A0A0A]/15 bg-[#FAF9F6] p-1 text-xs font-medium">
+                <button
+                  type="button"
+                  onClick={() => setCardMode('inquiry')}
+                  className={`rounded-full py-1.5 transition-colors ${
+                    cardMode === 'inquiry' ? 'bg-[#0A0A0A] text-white' : 'text-[#6B7280]'
+                  }`}
+                >
+                  Request Info
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCardMode('book')}
+                  className={`rounded-full py-1.5 transition-colors ${
+                    cardMode === 'book' ? 'bg-[#0A0A0A] text-white' : 'text-[#6B7280]'
+                  }`}
+                >
+                  Book Slot In-App
+                </button>
+              </div>
+              <CardTitle>
+                {cardMode === 'book' ? 'Schedule a Viewing' : 'Request a Viewing'}
+              </CardTitle>
               <CardDescription>
-                Encrypted inquiry submitted directly to {property.organizations?.name ?? 'the leasing team'}.
+                {cardMode === 'book'
+                  ? 'Pick a live agent availability slot directly inside this page.'
+                  : `Encrypted inquiry submitted directly to ${property.organizations?.name ?? 'the leasing team'}.`}
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <AnimatePresence mode="wait">
+              {cardMode === 'book' ? (
+                bookedDone ? (
+                  <div className="space-y-3 rounded-2xl border border-[#BBF7D0] bg-[#E6F9ED] p-4 text-sm text-[#15803D]">
+                    <div className="flex items-center gap-2 font-semibold">
+                      <CalendarDays className="h-4 w-4" />
+                      <span>Viewing Confirmed</span>
+                    </div>
+                    <p>Your confirmation email &amp; calendar slot have been logged for {property.title}.</p>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => {
+                        setBookedDone(false);
+                        setSelectedSlot('');
+                      }}
+                    >
+                      Book Another Time
+                    </Button>
+                  </div>
+                ) : (
+                  <div className="space-y-3.5">
+                    <div className="space-y-1.5">
+                      <Label htmlFor="book-date">Select Date</Label>
+                      <Input
+                        id="book-date"
+                        type="date"
+                        value={bookDate}
+                        onChange={(e) => {
+                          setBookDate(e.target.value);
+                          setSelectedSlot('');
+                        }}
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <Label>Available Viewing Slots (UTC)</Label>
+                      {slotsLoading ? (
+                        <p className="text-xs text-[#6B7280]">Checking open times...</p>
+                      ) : (slotsRes?.data ?? []).length === 0 ? (
+                        <p className="text-xs text-[#6B7280]">No open slots on this date. Try another day.</p>
+                      ) : (
+                        <div className="grid grid-cols-2 gap-1.5">
+                          {(slotsRes?.data ?? []).map((s) => (
+                            <button
+                              key={s.start_at}
+                              type="button"
+                              onClick={() => setSelectedSlot(s.start_at)}
+                              className={`rounded-lg border px-2 py-1.5 text-[11px] font-medium transition-colors ${
+                                selectedSlot === s.start_at
+                                  ? 'border-[#C6A255] bg-[#0A0A0A] text-white'
+                                  : 'border-[#0A0A0A]/15 bg-white text-[#0A0A0A] hover:border-[#C6A255]'
+                              }`}
+                            >
+                              {s.label}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    <Input
+                      placeholder="Your full name"
+                      value={bookName}
+                      onChange={(e) => setBookName(e.target.value)}
+                    />
+                    <Input
+                      type="email"
+                      placeholder="Your email"
+                      value={bookEmail}
+                      onChange={(e) => setBookEmail(e.target.value)}
+                    />
+                    <Input
+                      placeholder="Phone (optional)"
+                      value={bookPhone}
+                      onChange={(e) => setBookPhone(e.target.value)}
+                    />
+
+                    <Button
+                      className="w-full"
+                      disabled={
+                        bookSlotMutation.isPending ||
+                        !selectedSlot ||
+                        !bookName.trim() ||
+                        !bookEmail.trim()
+                      }
+                      onClick={() => bookSlotMutation.mutate()}
+                    >
+                      {bookSlotMutation.isPending ? 'Booking...' : 'Confirm In-App Slot'}
+                    </Button>
+                  </div>
+                )
+              ) : (
+                <AnimatePresence mode="wait">
                 {submitted ? (
                   <motion.div
                     key="submitted"
@@ -426,6 +580,7 @@ export function PropertyDetailPage() {
                   </motion.form>
                 )}
               </AnimatePresence>
+              )}
             </CardContent>
           </Card>
         </div>

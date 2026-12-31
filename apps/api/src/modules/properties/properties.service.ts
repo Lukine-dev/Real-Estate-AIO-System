@@ -10,6 +10,7 @@ import type {
 import { createSupabaseUserClient } from '../../config/supabase.js';
 import { decryptField, encryptField } from '../../lib/crypto.js';
 import type { AuthContext } from '../../types/express.d.ts';
+import { handleInboundLeadPipeline } from '../automations/automations.service.js';
 import { PropertiesRepository } from './properties.repository.js';
 
 function slugifyTitle(title: string): string {
@@ -110,6 +111,20 @@ export class PropertiesService {
       property.organization_id,
       encryptedInput,
     );
+
+    try {
+      await handleInboundLeadPipeline({
+        organizationId: property.organization_id,
+        propertyId: input.property_id,
+        name: input.name,
+        email: input.email,
+        phone: input.phone ?? null,
+        message: input.message,
+        source: 'website',
+      });
+    } catch (pipelineErr) {
+      console.warn('[PropertiesService] Inbound lead automation skipped:', pipelineErr);
+    }
 
     return {
       ...created,

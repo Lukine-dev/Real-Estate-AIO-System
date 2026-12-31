@@ -4,10 +4,13 @@ import type {
   ConvertInquiryInput,
   CreateClientInput,
   InquiryListQuery,
+  PublicWebhookInquiryInput,
   QuickAssignClientInput,
   UpdateClientInput,
   UpdateViewingInquiryInput,
 } from '@real-estate/shared';
+import { UnauthorizedError } from '../../common/errors.js';
+import { env } from '../../config/env.js';
 import { requireAuthContext } from '../../middleware/rbac.js';
 import { ClientsService } from './clients.service.js';
 
@@ -105,5 +108,35 @@ export class ClientsController {
     const auth = requireAuthContext(req);
     await this.service.deleteInquiry(auth, String(req.params.id));
     res.json({ success: true, data: { deleted: true } });
+  };
+
+  getClientMessages = async (req: Request, res: Response): Promise<void> => {
+    const auth = requireAuthContext(req);
+    const result = await this.service.getClientMessages(auth, String(req.params.id));
+    res.json({ success: true, data: result });
+  };
+
+  submitPublicInquiry = async (req: Request, res: Response): Promise<void> => {
+    const result = await this.service.ingestPublicOrWebhookInquiry(
+      req.body as PublicWebhookInquiryInput,
+      'website',
+    );
+    res.status(201).json({ success: true, data: result });
+  };
+
+  ingestWebhookInquiry = async (req: Request, res: Response): Promise<void> => {
+    const secret = req.headers['x-webhook-secret'];
+    if (
+      (env.NODE_ENV === 'production' || Boolean(env.INQUIRY_WEBHOOK_SECRET)) &&
+      (!env.INQUIRY_WEBHOOK_SECRET || secret !== env.INQUIRY_WEBHOOK_SECRET)
+    ) {
+      throw new UnauthorizedError('Invalid or missing x-webhook-secret header');
+    }
+    const source = String(req.params.source || 'external');
+    const result = await this.service.ingestPublicOrWebhookInquiry(
+      req.body as PublicWebhookInquiryInput,
+      source,
+    );
+    res.status(201).json({ success: true, data: result });
   };
 }

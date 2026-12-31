@@ -12,8 +12,8 @@ import {
 } from '@real-estate/shared';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
-  ExternalLink,
   FileSignature,
+  FileText,
   Pencil,
   Plus,
   Search,
@@ -21,6 +21,7 @@ import {
   Upload,
 } from 'lucide-react';
 import { useForm } from 'react-hook-form';
+import { Link } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -52,6 +53,7 @@ export function DashboardLeasesPage() {
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<LeaseRow | null>(null);
   const [uploadingPdf, setUploadingPdf] = useState(false);
+  const [previewPdfUrl, setPreviewPdfUrl] = useState<string | null>(null);
 
   const canDelete = profile?.role === 'owner' || profile?.role === 'manager';
 
@@ -158,6 +160,8 @@ export function DashboardLeasesPage() {
         propertyId: values.property_id,
         clientId: values.client_id,
       });
+      await queryClient.invalidateQueries({ queryKey: ['org-tasks'] });
+      await queryClient.invalidateQueries({ queryKey: ['in-app-notifications'] });
       toast({
         title: editing ? 'Lease updated' : 'Lease created & unit synced',
         variant: 'success',
@@ -215,7 +219,7 @@ export function DashboardLeasesPage() {
         bucket: 'lease-docs',
         path: docPath,
       });
-      window.open(res.data.signedUrl, '_blank', 'noopener,noreferrer');
+      setPreviewPdfUrl(res.data.signedUrl);
     } catch (err) {
       toast({
         title: 'Signed URL failed',
@@ -239,10 +243,18 @@ export function DashboardLeasesPage() {
             occupancy syncing.
           </p>
         </div>
-        <Button onClick={openCreate}>
-          <Plus className="h-4 w-4" />
-          <span>New Lease</span>
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <Link to="/dashboard/documents">
+            <Button variant="outline">
+              <FileText className="h-4 w-4 text-[#C6A255]" />
+              <span>Document Studio</span>
+            </Button>
+          </Link>
+          <Button onClick={openCreate}>
+            <Plus className="h-4 w-4" />
+            <span>New Lease</span>
+          </Button>
+        </div>
       </div>
 
       <Card className="p-4">
@@ -335,8 +347,8 @@ export function DashboardLeasesPage() {
                             variant="outline"
                             onClick={() => void openSignedLeaseDoc(lease.document_path!)}
                           >
-                            <ExternalLink className="h-3.5 w-3.5" />
-                            <span>PDF</span>
+                            <FileText className="h-3.5 w-3.5 text-[#C6A255]" />
+                            <span>Preview PDF</span>
                           </Button>
                         )}
                         <Button size="icon" variant="ghost" onClick={() => openEdit(lease)}>
@@ -501,6 +513,20 @@ export function DashboardLeasesPage() {
             </Button>
           </div>
         </form>
+      </Modal>
+
+      <Modal
+        open={Boolean(previewPdfUrl)}
+        onClose={() => setPreviewPdfUrl(null)}
+        title="Lease Document Preview"
+      >
+        {previewPdfUrl && (
+          <iframe
+            src={previewPdfUrl}
+            title="Lease PDF preview"
+            className="h-[70vh] w-full rounded-xl border border-[#0A0A0A]/10"
+          />
+        )}
       </Modal>
     </div>
   );

@@ -7,6 +7,7 @@ import { BadRequestError } from '../../common/errors.js';
 import { assertOrgScopedStoragePath } from '../../common/storage.js';
 import { createSupabaseUserClient } from '../../config/supabase.js';
 import type { AuthContext } from '../../types/express.d.ts';
+import { generateDealStageTasksForLease } from '../tasks/tasks.service.js';
 import { LeasesRepository } from './leases.repository.js';
 
 export class LeasesService {
@@ -100,6 +101,17 @@ export class LeasesService {
       );
     }
 
+    try {
+      await generateDealStageTasksForLease({
+        organizationId: auth.organizationId,
+        leaseId: created.id,
+        stage: created.status,
+        fallbackAssigneeId: auth.userId,
+      });
+    } catch (taskErr) {
+      console.warn('[LeasesService] Deal stage task trigger skipped:', taskErr);
+    }
+
     return created;
   }
 
@@ -177,6 +189,19 @@ export class LeasesService {
         updated.client_id,
         property.listing_type,
       );
+    }
+
+    if (input.status && input.status !== existing.status) {
+      try {
+        await generateDealStageTasksForLease({
+          organizationId: auth.organizationId,
+          leaseId: updated.id,
+          stage: updated.status,
+          fallbackAssigneeId: auth.userId,
+        });
+      } catch (taskErr) {
+        console.warn('[LeasesService] Deal stage task trigger skipped:', taskErr);
+      }
     }
 
     return updated;

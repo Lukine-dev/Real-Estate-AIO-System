@@ -234,4 +234,51 @@ export class PaymentsRepository {
 
     return { payment: payment as PaymentDto, invoice };
   }
+
+  async recordManualPayment(payload: {
+    organization_id: string;
+    invoice_id: string;
+    tenant_user_id: string | null;
+    amount: number;
+    currency: string;
+    payment_method: PaymentMethod;
+    reference_no?: string | null;
+    notes?: string | null;
+    paid_at: string;
+  }): Promise<{ payment: PaymentDto; invoice: InvoiceDto }> {
+    const providerReference = `manual_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    const receiptNumber = `RCPT-${new Date().getFullYear()}-${providerReference.slice(-6).toUpperCase()}`;
+
+    const { data: payment, error: paymentErr } = await supabaseAdmin
+      .from('payments')
+      .insert({
+        organization_id: payload.organization_id,
+        invoice_id: payload.invoice_id,
+        tenant_user_id: payload.tenant_user_id,
+        provider: 'manual',
+        provider_reference: providerReference,
+        amount: payload.amount,
+        currency: payload.currency,
+        payment_method: payload.payment_method,
+        reference_no: payload.reference_no ?? null,
+        notes: payload.notes ?? null,
+        status: 'succeeded',
+        receipt_number: receiptNumber,
+        paid_at: payload.paid_at,
+      })
+      .select('*')
+      .single();
+
+    if (paymentErr) throw new BadRequestError(paymentErr.message);
+
+    const { data: invoice, error: invErr } = await supabaseAdmin
+      .from('invoices')
+      .update({ status: 'paid', paid_at: payload.paid_at })
+      .eq('id', payload.invoice_id)
+      .select('*')
+      .single();
+
+    if (invErr) throw new BadRequestError(invErr.message);
+    return { payment: payment as PaymentDto, invoice: invoice as InvoiceDto };
+  }
 }

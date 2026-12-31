@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { InvoiceDto, LeaseDto } from '@real-estate/shared';
 import { useQuery } from '@tanstack/react-query';
 import { CreditCard, FileText, Wrench } from 'lucide-react';
@@ -5,6 +6,7 @@ import { Link } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Modal } from '@/components/ui/modal';
 import { useToast } from '@/components/ui/toast';
 import { useAuth } from '@/hooks/useAuth';
 import { apiClient } from '@/lib/api';
@@ -13,6 +15,7 @@ import { formatCurrency, formatDate } from '@/lib/utils';
 export function PortalOverviewPage() {
   const { profile, organization } = useAuth();
   const { toast } = useToast();
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
   const { data: leasesRes } = useQuery({
     queryKey: ['portal-leases', profile?.id],
@@ -35,7 +38,7 @@ export function PortalOverviewPage() {
         bucket: 'lease-docs',
         path: documentPath,
       });
-      window.open(res.data.signedUrl, '_blank', 'noopener,noreferrer');
+      setPreviewUrl(res.data.signedUrl);
     } catch (err) {
       toast({
         title: 'Unable to open document',
@@ -142,12 +145,26 @@ export function PortalOverviewPage() {
             )}
             <Link to="/portal/payments" className="block">
               <Button className="w-full" variant="outline">
-                Go to Payments & Receipts
+                Go to Payments &amp; Receipts
               </Button>
             </Link>
           </CardContent>
         </Card>
       </div>
+
+      <Modal
+        open={Boolean(previewUrl)}
+        onClose={() => setPreviewUrl(null)}
+        title="Lease Document Preview"
+      >
+        {previewUrl && (
+          <iframe
+            src={previewUrl}
+            title="Signed lease preview"
+            className="h-[70vh] w-full rounded-xl border border-[#0A0A0A]/10"
+          />
+        )}
+      </Modal>
     </div>
   );
 }

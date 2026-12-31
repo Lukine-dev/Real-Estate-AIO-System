@@ -44,7 +44,7 @@ export interface LinkedClientSummary {
   client_type: 'lead' | 'prospect' | 'tenant' | 'buyer';
   unit_id: string | null;
   unit_number: string | null;
-  lease_status: 'draft' | 'active' | 'expired' | 'terminated';
+  lease_status: 'draft' | 'pending_signature' | 'active' | 'expired' | 'terminated';
   start_date: string;
   end_date: string;
   monthly_rent: number;
@@ -53,7 +53,7 @@ export interface LinkedClientSummary {
 
 export interface UnitActiveLeaseSummary {
   lease_id: string;
-  status: 'draft' | 'active';
+  status: 'draft' | 'pending_signature' | 'active';
   start_date: string;
   end_date: string;
   monthly_rent: number;

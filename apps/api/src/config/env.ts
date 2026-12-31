@@ -12,6 +12,10 @@ const envSchema = z.object({
   FIELD_ENCRYPTION_PREVIOUS_KEY: z.string().optional(),
   GEMINI_API_KEY: z.string().optional(),
   GEMINI_MODEL: z.string().default('gemini-2.5-flash'),
+  CRON_SECRET: z.string().optional(),
+  INQUIRY_WEBHOOK_SECRET: z.string().optional(),
+  RESEND_API_KEY: z.string().optional(),
+  MAIL_FROM: z.string().default('EstateOS <noreply@estateos.local>'),
 });
 
 const parsed = envSchema.safeParse(process.env);

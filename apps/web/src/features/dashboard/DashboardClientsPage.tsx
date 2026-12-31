@@ -119,6 +119,8 @@ export function DashboardClientsPage() {
       phone: '',
       client_type: 'lead',
       assigned_agent_id: null,
+      preferred_location: '',
+      budget_max: null,
       notes: '',
     },
   });
@@ -131,6 +133,8 @@ export function DashboardClientsPage() {
       phone: '',
       client_type: 'lead',
       assigned_agent_id: null,
+      preferred_location: '',
+      budget_max: null,
       notes: '',
     });
     setModalOpen(true);
@@ -144,6 +148,8 @@ export function DashboardClientsPage() {
       phone: client.phone ?? '',
       client_type: client.client_type,
       assigned_agent_id: client.assigned_agent_id,
+      preferred_location: client.preferred_location ?? '',
+      budget_max: client.budget_max ?? null,
       notes: client.notes ?? '',
     });
     setModalOpen(true);
@@ -156,6 +162,8 @@ export function DashboardClientsPage() {
         phone: values.phone || null,
         notes: values.notes || null,
         assigned_agent_id: values.assigned_agent_id || null,
+        preferred_location: values.preferred_location || null,
+        budget_max: values.budget_max ? Number(values.budget_max) : null,
       };
       return editing
         ? apiClient.patch<ClientWithPropertiesDto>(`/clients/${editing.id}`, payload)
@@ -492,6 +500,23 @@ export function DashboardClientsPage() {
                   </option>
                 ))}
               </select>
+            </div>
+            <div className="space-y-1">
+              <Label>Preferred Location</Label>
+              <Input
+                {...form.register('preferred_location')}
+                placeholder="e.g. Makati / BGC"
+              />
+            </div>
+            <div className="space-y-1">
+              <Label>Max Budget</Label>
+              <Input
+                type="number"
+                min={0}
+                step="0.01"
+                {...form.register('budget_max')}
+                placeholder="Optional"
+              />
             </div>
             <div className="space-y-1 sm:col-span-2">
               <Label className="inline-flex items-center gap-1">

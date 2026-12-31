@@ -4,6 +4,7 @@ import {
   convertInquirySchema,
   createClientSchema,
   inquiryListQuerySchema,
+  publicWebhookInquirySchema,
   quickAssignClientSchema,
   updateClientSchema,
   updateViewingInquirySchema,
@@ -12,6 +13,7 @@ import {
 import { z } from 'zod';
 import { asyncHandler } from '../../common/asyncHandler.js';
 import { authenticate } from '../../middleware/auth.js';
+import { publicInquiryRateLimiter } from '../../middleware/rateLimiters.js';
 import { requireRoles } from '../../middleware/rbac.js';
 import { validate } from '../../middleware/validate.js';
 import { ClientsController } from './clients.controller.js';
@@ -64,7 +66,30 @@ clientsRouter.delete(
   asyncHandler(controller.deleteClient),
 );
 
+clientsRouter.get(
+  '/:id/messages',
+  requireRoles('owner', 'manager', 'agent'),
+  validate(z.object({ id: uuidSchema }), 'params'),
+  asyncHandler(controller.getClientMessages),
+);
+
 export const inquiriesRouter = Router();
+
+// Unauthenticated public & external lead ingestion endpoints
+inquiriesRouter.post(
+  '/public',
+  publicInquiryRateLimiter,
+  validate(publicWebhookInquirySchema),
+  asyncHandler(controller.submitPublicInquiry),
+);
+
+inquiriesRouter.post(
+  '/webhook/:source',
+  publicInquiryRateLimiter,
+  validate(publicWebhookInquirySchema),
+  asyncHandler(controller.ingestWebhookInquiry),
+);
+
 inquiriesRouter.use(authenticate);
 
 inquiriesRouter.get(

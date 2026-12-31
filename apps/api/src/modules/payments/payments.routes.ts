@@ -5,6 +5,7 @@ import {
   createInvoiceSchema,
   invoiceListQuerySchema,
   paymentListQuerySchema,
+  recordPaymentSchema,
   updateInvoiceSchema,
   uuidSchema,
 } from '@real-estate/shared';
@@ -64,6 +65,13 @@ paymentsRouter.post(
   '/confirm',
   validate(confirmPaymentSchema),
   asyncHandler(controller.confirmPayment),
+);
+
+paymentsRouter.post(
+  '/record',
+  requireRoles('owner', 'manager'),
+  validate(recordPaymentSchema),
+  asyncHandler(controller.recordPayment),
 );
 
 paymentsRouter.get(

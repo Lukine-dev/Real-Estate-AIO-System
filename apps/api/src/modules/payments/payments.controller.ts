@@ -5,6 +5,7 @@ import type {
   CreateInvoiceInput,
   InvoiceListQuery,
   PaymentListQuery,
+  RecordPaymentInput,
   UpdateInvoiceInput,
 } from '@real-estate/shared';
 import { requireAuthContext } from '../../middleware/rbac.js';
@@ -87,5 +88,14 @@ export class PaymentsController {
     const auth = requireAuthContext(req);
     const receipt = await this.service.getReceipt(auth, String(req.params.paymentId));
     res.json({ success: true, data: receipt });
+  };
+
+  recordPayment = async (req: Request, res: Response): Promise<void> => {
+    const auth = requireAuthContext(req);
+    const result = await this.service.recordManualPayment(
+      auth,
+      req.body as RecordPaymentInput,
+    );
+    res.status(201).json({ success: true, data: result });
   };
 }
