@@ -1204,10 +1204,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#viewing-inquiries-apiinquiries" class="md-nav__link">
+  <a href="#viewing-inquiries-lead-webhooks-apiinquiries" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Viewing Inquiries (/api/inquiries)
+        Viewing Inquiries &amp; Lead Webhooks (/api/inquiries)
       
     </span>
   </a>
@@ -1550,10 +1550,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#viewing-inquiries-apiinquiries" class="md-nav__link">
+  <a href="#viewing-inquiries-lead-webhooks-apiinquiries" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Viewing Inquiries (/api/inquiries)
+        Viewing Inquiries &amp; Lead Webhooks (/api/inquiries)
       
     </span>
   </a>
@@ -1635,7 +1635,13 @@ Keeps customer contacts, incoming viewing leads, and formal lease contracts tigh
 <td style="text-align: left;"><code>POST</code></td>
 <td style="text-align: left;"><code>/api/clients/quick-assign</code></td>
 <td style="text-align: left;"><code>owner</code>, <code>manager</code>, <code>agent</code></td>
-<td style="text-align: left;">Creates/links lease to assign a client to a property/unit cleanly</td>
+<td style="text-align: left;">Creates/links lease (<code>draft</code>, <code>pending_signature</code>, or <code>active</code>) and syncs unit/client statuses</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET</code></td>
+<td style="text-align: left;"><code>/api/clients/:id/messages</code></td>
+<td style="text-align: left;"><code>owner</code>, <code>manager</code>, <code>agent</code></td>
+<td style="text-align: left;">Returns <code>message_logs</code> and active <code>sequence_enrollments</code> timeline for the client</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>GET</code></td>
@@ -1657,17 +1663,29 @@ Keeps customer contacts, incoming viewing leads, and formal lease contracts tigh
 </tr>
 </tbody>
 </table>
-<h3 id="viewing-inquiries-apiinquiries">Viewing Inquiries (<code>/api/inquiries</code>)<a class="headerlink" href="#viewing-inquiries-apiinquiries" title="Permanent link">&para;</a></h3>
+<h3 id="viewing-inquiries-lead-webhooks-apiinquiries">Viewing Inquiries &amp; Lead Webhooks (<code>/api/inquiries</code>)<a class="headerlink" href="#viewing-inquiries-lead-webhooks-apiinquiries" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">Method</th>
 <th style="text-align: left;">Endpoint</th>
-<th style="text-align: left;">Allowed Roles</th>
+<th style="text-align: left;">Allowed Roles / Auth</th>
 <th style="text-align: left;">Notes</th>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td style="text-align: left;"><code>POST</code></td>
+<td style="text-align: left;"><code>/api/inquiries/public</code></td>
+<td style="text-align: left;">Unauthenticated (<code>publicInquiryRateLimiter</code>)</td>
+<td style="text-align: left;">Auto-creates/matches CRM client, tags, assigns agent, logs instant reply, and enrolls sequence</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>POST</code></td>
+<td style="text-align: left;"><code>/api/inquiries/webhook/:source</code></td>
+<td style="text-align: left;">Secret header (<code>x-webhook-secret</code>)</td>
+<td style="text-align: left;">Ingests external portal/form leads into the identical CRM &amp; sequence pipeline</td>
+</tr>
 <tr>
 <td style="text-align: left;"><code>GET</code></td>
 <td style="text-align: left;"><code>/api/inquiries</code></td>

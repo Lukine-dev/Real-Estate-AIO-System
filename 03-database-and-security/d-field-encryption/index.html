@@ -1582,7 +1582,7 @@ Passwords should never be readable—even by admins—so Supabase hashes them on
 
 <hr />
 <h2 id="which-personal-fields-are-encrypted">Which Personal Fields Are Encrypted<a class="headerlink" href="#which-personal-fields-are-encrypted" title="Permanent link">&para;</a></h2>
-<p>Whenever data is saved through the API (or our demo seeder), the server automatically scrambles these <strong>six readable fields</strong> before saving, and unlocks them only after verifying who is signed in:</p>
+<p>Whenever data is saved through the API (or our demo seeder), the server automatically scrambles these <strong>readable contact &amp; note fields</strong> before saving, and unlocks them only after verifying who is signed in:</p>
 <table>
 <thead>
 <tr>
@@ -1606,6 +1606,10 @@ Passwords should never be readable—even by admins—so Supabase hashes them on
 <tr>
 <td style="text-align: left;"><strong>Viewing Inquiries</strong> (<code>viewing_inquiries</code>)</td>
 <td style="text-align: left;">Prospect phone number &amp; inquiry message</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Contractors &amp; Vendors</strong> (<code>vendors</code>)</td>
+<td style="text-align: left;">Vendor email address &amp; phone number</td>
 </tr>
 </tbody>
 </table>

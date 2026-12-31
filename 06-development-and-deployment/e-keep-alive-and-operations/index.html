@@ -1455,6 +1455,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#scheduled-automation-runner-post-apijobsrun-automations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scheduled Automation Runner (POST /api/jobs/run-automations)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#publishing-these-docs-to-github-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1530,6 +1541,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#scheduled-automation-runner-post-apijobsrun-automations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scheduled Automation Runner (POST /api/jobs/run-automations)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#publishing-these-docs-to-github-pages" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1581,6 +1603,14 @@ Free backend hosting on Render automatically goes to sleep when nobody visits fo
 <li>Open the <strong>Actions</strong> tab → <strong>Keep API Awake</strong> → click <strong>Run workflow</strong> once to confirm a green check.</li>
 </ol>
 <p><em>(Note: GitHub's scheduled runners can occasionally delay during peak traffic, so pairing with Option 1 gives the smoothest uptime.)</em></p>
+<hr />
+<h2 id="scheduled-automation-runner-post-apijobsrun-automations">Scheduled Automation Runner (<code>POST /api/jobs/run-automations</code>)<a class="headerlink" href="#scheduled-automation-runner-post-apijobsrun-automations" title="Permanent link">&para;</a></h2>
+<p>In addition to keeping <code>/api/health</code> warm, schedule automated follow-up sequences, 24-hour task/appointment reminders, lease renewal alerts, and weekly KPI snapshots:</p>
+<ul>
+<li><strong>Method &amp; URL:</strong> <code>POST https://&lt;your-api-url&gt;.onrender.com/api/jobs/run-automations</code></li>
+<li><strong>Required Header:</strong> <code>x-cron-secret: &lt;your-CRON_SECRET&gt;</code> (matching <code>CRON_SECRET</code> in Render / <code>apps/api/.env</code>)</li>
+<li><strong>Recommended Interval:</strong> Every <strong>15–60 minutes</strong> via <code>cron-job.org</code> or GitHub Actions (or run anytime in-app via <code>/dashboard/automations</code>).</li>
+</ul>
 <hr />
 <h2 id="publishing-these-docs-to-github-pages">Publishing These Docs to GitHub Pages<a class="headerlink" href="#publishing-these-docs-to-github-pages" title="Permanent link">&para;</a></h2>
 <p>Your documentation site uses <strong>MkDocs Material</strong> (<code>mkdocs.yml</code>) and ships with <code>.github/workflows/deploy-mkdocs.yml</code>:</p>

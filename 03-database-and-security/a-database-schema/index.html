@@ -1539,7 +1539,7 @@
 
 <h1 id="what-information-is-stored">What Information Is Stored<a class="headerlink" href="#what-information-is-stored" title="Permanent link">&para;</a></h1>
 <p class="aio-lead">
-Every property, apartment unit, client contact, contract, invoice, repair ticket, and live chat message lives cleanly in twelve organized database tables—each stamped with an organization ID so companies never cross paths.
+Every property, unit, client contact, contract, document, schedule slot, expense, repair ticket, and notification lives inside organized PostgreSQL tables—each stamped with an organization ID so companies never cross paths.
 </p>
 
 <hr />
@@ -1554,29 +1554,34 @@ Every property, apartment unit, client contact, contract, invoice, repair ticket
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong>Company &amp; People</strong> (<code>organizations</code>, <code>profiles</code>)</td>
-<td style="text-align: left;">Agency branding, currency, public site settings, staff/tenant accounts, and role labels</td>
-<td style="text-align: left;"><em>Vanguard Realty Group</em>, owner email, logo URL, notification settings</td>
+<td style="text-align: left;"><strong>Company &amp; People</strong> (<code>organizations</code>, <code>profiles</code>, <code>notifications</code>)</td>
+<td style="text-align: left;">Agency branding, currency, staff/tenant roles, and in-app notification alerts</td>
+<td style="text-align: left;"><em>Vanguard Realty Group</em>, owner email, unread bell alerts</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Properties &amp; Units</strong> (<code>properties</code>, <code>units</code>)</td>
-<td style="text-align: left;">Buildings, homes, land, rental/sale prices, statuses (<code>Published</code>, <code>Draft</code>, <code>Archived</code>), and individual apartment units</td>
-<td style="text-align: left;"><em>Solstice Residences Tower A</em> and its Unit <code>101</code> (<code>Occupied</code>) or <code>102</code> (<code>Vacant</code>)</td>
+<td style="text-align: left;">Buildings, homes, land, rental/sale prices, statuses, and apartment inventory</td>
+<td style="text-align: left;"><em>Solstice Residences Tower A</em> and Unit <code>101</code> (<code>Occupied</code>)</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>CRM &amp; Inquiries</strong> (<code>clients</code>, <code>viewing_inquiries</code>)</td>
-<td style="text-align: left;">Leads, prospects, tenants, buyers, encrypted phone numbers, staff notes, and incoming viewing requests</td>
-<td style="text-align: left;">Inquiry from <em>Camille Navarro</em> converted into a CRM Client</td>
+<td style="text-align: left;"><strong>CRM &amp; Follow-Ups</strong> (<code>clients</code>, <code>viewing_inquiries</code>, <code>automation_sequences</code>, <code>sequence_enrollments</code>, <code>message_logs</code>)</td>
+<td style="text-align: left;">Leads with budget/tags/score, drip sequences, and automated outbound message logs</td>
+<td style="text-align: left;">Inquiry from <em>Camille Navarro</em> enrolled in a 2-step follow-up sequence</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Leases &amp; Billing</strong> (<code>leases</code>, <code>invoices</code>, <code>payments</code>)</td>
-<td style="text-align: left;">Lease start/end dates, private contract files, monthly rent bills, and payment confirmation receipts</td>
-<td style="text-align: left;">Active lease on Unit <code>101</code>, open monthly rent invoice, receipt <code>RCPT-2026-...</code></td>
+<td style="text-align: left;"><strong>Leases, Tasks &amp; Document Studio</strong> (<code>leases</code>, <code>deal_stage_templates</code>, <code>tasks</code>, <code>documents</code>)</td>
+<td style="text-align: left;">Lease terms (<code>draft</code>, <code>pending_signature</code>, <code>active</code>), milestone checklists, and signed in-app documents</td>
+<td style="text-align: left;">Executed Lease Agreement signed on the canvas pad</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>Maintenance &amp; Chat</strong> (<code>maintenance_tickets</code>, <code>conversations</code>, <code>chat_messages</code>)</td>
-<td style="text-align: left;">Repair urgency, private damage photos, live support threads, AI on/off toggle, and message history</td>
-<td style="text-align: left;"><em>Kitchen faucet slow drip</em> ticket + live WebSocket support chat</td>
+<td style="text-align: left;"><strong>Vendors, Maintenance &amp; Scheduling</strong> (<code>vendors</code>, <code>maintenance_tickets</code>, <code>agent_availability</code>, <code>appointments</code>)</td>
+<td style="text-align: left;">Encrypted contractor contacts, ticket costs, agent viewing hours, and booked appointments</td>
+<td style="text-align: left;"><em>Bicol Metro Plumbing</em> assigned to ticket + confirmed Saturday viewing</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Financials &amp; Chat</strong> (<code>invoices</code>, <code>payments</code>, <code>expenses</code>, <code>kpi_snapshots</code>, <code>conversations</code>, <code>chat_messages</code>)</td>
+<td style="text-align: left;">Rent bills, payments, property expenses, KPI history, and live AI/staff support chats</td>
+<td style="text-align: left;">Resolved repair cost auto-logged as an Expense + monthly NOI snapshot</td>
 </tr>
 </tbody>
 </table>
@@ -1603,25 +1608,30 @@ Every property, apartment unit, client contact, contract, invoice, repair ticket
 <tr>
 <td style="text-align: left;">1</td>
 <td style="text-align: left;"><code>001_initial_schema.sql</code></td>
-<td style="text-align: left;">Core tables (<code>organizations</code>, <code>profiles</code>, <code>properties</code>, <code>units</code>, <code>clients</code>, <code>viewing_inquiries</code>, <code>leases</code>, <code>invoices</code>, <code>payments</code>, <code>maintenance_tickets</code>), indexes, <code>guard_profile_restricted_fields()</code> trigger, <code>current_user_org_id()</code> / <code>current_user_role()</code> helpers, and RLS policies</td>
+<td style="text-align: left;">Core tables (<code>organizations</code>, <code>profiles</code>, <code>properties</code>, <code>units</code>, <code>clients</code>, <code>viewing_inquiries</code>, <code>leases</code>, <code>invoices</code>, <code>payments</code>, <code>maintenance_tickets</code>), indexes, triggers, and baseline RLS</td>
 </tr>
 <tr>
 <td style="text-align: left;">2</td>
+<td style="text-align: left;"><code>002_automation_and_docs.sql</code></td>
+<td style="text-align: left;">Lead capture fields on <code>clients</code>, <code>pending_signature</code> lease stage, <code>automation_sequences</code>, <code>sequence_enrollments</code>, <code>message_logs</code>, <code>deal_stage_templates</code>, <code>tasks</code>, <code>documents</code>, <code>vendors</code>, <code>agent_availability</code>, <code>appointments</code>, <code>expenses</code>, <code>kpi_snapshots</code>, and <code>notifications</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
 <td style="text-align: left;"><code>002_storage_buckets.sql</code></td>
 <td style="text-align: left;">Storage buckets <code>org-logos</code>, <code>avatars</code>, <code>lease-docs</code>, and <code>maintenance-attachments</code> with path-based RLS</td>
 </tr>
 <tr>
-<td style="text-align: left;">3</td>
+<td style="text-align: left;">4</td>
 <td style="text-align: left;"><code>003_chat_and_ai.sql</code></td>
 <td style="text-align: left;"><code>conversations</code> and <code>chat_messages</code> tables, <code>touch_conversation_last_message()</code> trigger, RLS policies, and adds both tables to <code>supabase_realtime</code> publication</td>
 </tr>
 <tr>
-<td style="text-align: left;">4</td>
+<td style="text-align: left;">5</td>
 <td style="text-align: left;"><code>004_property_images_bucket.sql</code></td>
 <td style="text-align: left;">Public <code>property-images</code> bucket (<code>10 MB</code> limit) with staff-only upload/update/delete policies</td>
 </tr>
 <tr>
-<td style="text-align: left;">5</td>
+<td style="text-align: left;">6</td>
 <td style="text-align: left;"><code>005_rls_delete_policies.sql</code></td>
 <td style="text-align: left;">Admin-only (<code>owner</code>, <code>manager</code>) <code>DELETE</code> RLS policies for <code>clients</code>, <code>viewing_inquiries</code>, and <code>maintenance_tickets</code></td>
 </tr>

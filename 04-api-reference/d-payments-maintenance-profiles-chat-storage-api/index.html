@@ -1275,6 +1275,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#automation-tasks-documents-vendors-scheduling-reports-notifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automation, Tasks, Documents, Vendors, Scheduling, Reports &amp; Notifications
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1615,6 +1626,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#automation-tasks-documents-vendors-scheduling-reports-notifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automation, Tasks, Documents, Vendors, Scheduling, Reports &amp; Notifications
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1864,6 +1886,73 @@ Handles day-to-day billing, simulated rent checkout, repair ticket tracking, sel
 <td style="text-align: left;"><code>/api/storage/property-image-upload-url</code></td>
 <td style="text-align: left;"><code>owner</code>, <code>manager</code>, <code>agent</code></td>
 <td style="text-align: left;">Public <code>property-images</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="automation-tasks-documents-vendors-scheduling-reports-notifications">Automation, Tasks, Documents, Vendors, Scheduling, Reports &amp; Notifications<a class="headerlink" href="#automation-tasks-documents-vendors-scheduling-reports-notifications" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Module Base</th>
+<th style="text-align: left;">Key Endpoints</th>
+<th style="text-align: left;">Auth / Role Rules</th>
+<th style="text-align: left;">Highlights</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>/api/sequences</code></strong></td>
+<td style="text-align: left;"><code>GET/POST/PATCH/DELETE /</code>, <code>GET/POST/PATCH /enrollments</code>, <code>GET /messages</code></td>
+<td style="text-align: left;">Staff read · Admin (<code>owner</code>, <code>manager</code>) write sequences</td>
+<td style="text-align: left;">Multi-step drip sequences with <code>{{tokens}}</code> &amp; outbound message logs</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>/api/jobs/run-automations</code></strong></td>
+<td style="text-align: left;"><code>POST /</code></td>
+<td style="text-align: left;"><code>x-cron-secret: &lt;CRON_SECRET&gt;</code> header or Admin JWT</td>
+<td style="text-align: left;">Processes due drips, 24h tasks/viewings, <code>60/30/14</code>d lease alerts &amp; KPI snapshots</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>/api/tasks</code></strong></td>
+<td style="text-align: left;"><code>GET/POST/PATCH/DELETE /</code>, <code>GET/PUT /templates</code></td>
+<td style="text-align: left;">Staff tasks · Admin stage templates</td>
+<td style="text-align: left;">Auto-generated milestone checklists linked to leases/properties</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>/api/documents</code></strong></td>
+<td style="text-align: left;"><code>GET/POST/PATCH/DELETE /</code>, <code>GET /templates</code>, <code>POST /render-template</code>, <code>POST /:id/sign</code></td>
+<td style="text-align: left;">Staff studio + Tenant read own signed/sent docs</td>
+<td style="text-align: left;">Merges live CRM tokens &amp; saves PNG signatures to <code>lease-docs</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>/api/vendors</code></strong></td>
+<td style="text-align: left;"><code>GET/POST/PATCH/DELETE /</code></td>
+<td style="text-align: left;">Staff (<code>owner</code>/<code>manager</code> delete)</td>
+<td style="text-align: left;">Encrypts/decrypts vendor <code>email</code> &amp; <code>phone</code>; auto-logs repair expenses on resolve</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>/api/appointments</code></strong></td>
+<td style="text-align: left;"><code>GET /slots</code>, <code>POST /public</code>, <code>GET/PUT /availability</code>, <code>GET/POST/PATCH/DELETE /</code></td>
+<td style="text-align: left;">Public slots &amp; self-booking · Staff calendar</td>
+<td style="text-align: left;">Live slot conflict prevention &amp; confirmation logging</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>/api/expenses</code> &amp; <code>/api/reports</code></strong></td>
+<td style="text-align: left;"><code>GET/POST/PATCH/DELETE /expenses</code>, <code>GET /reports/summary</code>, <code>POST /reports/snapshots</code>, <code>GET /reports/export</code></td>
+<td style="text-align: left;">Staff read · Admin snapshots</td>
+<td style="text-align: left;">Live NOI, occupancy, conversion rate &amp; CSV accounting export</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>/api/notifications</code></strong></td>
+<td style="text-align: left;"><code>GET /</code>, <code>PATCH /:id/read</code>, <code>POST /read-all</code></td>
+<td style="text-align: left;">Authenticated user</td>
+<td style="text-align: left;">Unread counts &amp; deep links (<code>link_path</code>) for header bell</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>/api/payments/record</code></strong></td>
+<td style="text-align: left;"><code>POST /record</code></td>
+<td style="text-align: left;"><code>owner</code>, <code>manager</code></td>
+<td style="text-align: left;">Records bank transfer/cash/check settlements directly in <code>payments</code></td>
 </tr>
 </tbody>
 </table>

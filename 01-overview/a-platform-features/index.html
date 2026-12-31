@@ -421,10 +421,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-client-directory-crm-inquiry-pipeline" class="md-nav__link">
+  <a href="#3-automated-lead-capture-crm-follow-ups" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Client Directory (CRM) &amp; Inquiry Pipeline
+        3. Automated Lead Capture, CRM &amp; Follow-Ups
       
     </span>
   </a>
@@ -432,10 +432,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-leases-invoices-prototype-payments" class="md-nav__link">
+  <a href="#4-leases-tasks-document-studio-in-app-signing" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Leases, Invoices &amp; Prototype Payments
+        4. Leases, Tasks, Document Studio &amp; In-App Signing
       
     </span>
   </a>
@@ -443,10 +443,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-maintenance-care-self-service-profiles" class="md-nav__link">
+  <a href="#5-viewing-scheduler-vendor-maintenance-kpi-reports" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Maintenance Care &amp; Self-Service Profiles
+        5. Viewing Scheduler, Vendor Maintenance &amp; KPI Reports
       
     </span>
   </a>
@@ -1565,10 +1565,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-client-directory-crm-inquiry-pipeline" class="md-nav__link">
+  <a href="#3-automated-lead-capture-crm-follow-ups" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Client Directory (CRM) &amp; Inquiry Pipeline
+        3. Automated Lead Capture, CRM &amp; Follow-Ups
       
     </span>
   </a>
@@ -1576,10 +1576,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-leases-invoices-prototype-payments" class="md-nav__link">
+  <a href="#4-leases-tasks-document-studio-in-app-signing" class="md-nav__link">
     <span class="md-ellipsis">
       
-        4. Leases, Invoices &amp; Prototype Payments
+        4. Leases, Tasks, Document Studio &amp; In-App Signing
       
     </span>
   </a>
@@ -1587,10 +1587,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-maintenance-care-self-service-profiles" class="md-nav__link">
+  <a href="#5-viewing-scheduler-vendor-maintenance-kpi-reports" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5. Maintenance Care &amp; Self-Service Profiles
+        5. Viewing Scheduler, Vendor Maintenance &amp; KPI Reports
       
     </span>
   </a>
@@ -1647,26 +1647,28 @@ Real Estate AIO covers the complete lifecycle of a property—from first public 
 <li><strong>Safe Archiving:</strong> If a building still has active leases attached, the system blocks accidental deletion and offers a safe <strong>Archive</strong> option so financial history is preserved.</li>
 </ul>
 <hr />
-<h2 id="3-client-directory-crm-inquiry-pipeline">3. Client Directory (CRM) &amp; Inquiry Pipeline<a class="headerlink" href="#3-client-directory-crm-inquiry-pipeline" title="Permanent link">&para;</a></h2>
-<p>Keep track of leads, prospects, active tenants, and buyers with zero guesswork:</p>
+<h2 id="3-automated-lead-capture-crm-follow-ups">3. Automated Lead Capture, CRM &amp; Follow-Ups<a class="headerlink" href="#3-automated-lead-capture-crm-follow-ups" title="Permanent link">&para;</a></h2>
+<p>Keep track of leads, prospects, active tenants, and buyers with zero manual entry:</p>
 <ul>
-<li><strong>Inquiry-to-Client Conversion:</strong> Move new viewing requests through <code>New</code> → <code>Contacted</code> → <code>Scheduled</code> → <code>Closed</code>, assign an agent, and convert qualified leads into permanent client records in one click.</li>
-<li><strong>Bidirectional Cross-Links:</strong> Open a property to see every resident living there, or open a client profile to see their exact unit, lease timeline, and expiring-soon alerts.</li>
-<li><strong>Conflict Prevention:</strong> Trying to assign a second active tenant to an already-occupied apartment triggers a clear conflict alert automatically.</li>
+<li><strong>Auto-Capture &amp; Smart Tagging:</strong> Public property inquiries and external webhook leads automatically create or match a CRM client record, tag by listing type/location/budget, score lead completeness, assign an agent round-robin, and log an instant reply containing an in-app viewing booking link.</li>
+<li><strong>Drip Sequences &amp; Message Timeline:</strong> Manage multi-step follow-up sequences (<code>/dashboard/automations</code>) using merge tokens like <code>{{client_name}}</code> and <code>{{booking_link}}</code>, and inspect every email/SMS logged directly inside each client's drawer.</li>
+<li><strong>Bidirectional Cross-Links &amp; Conflict Prevention:</strong> Open a property to see every resident living there, open a client profile to view their unit and expiring-soon alerts, and get automatic conflict warnings before double-booking an occupied unit.</li>
 </ul>
 <hr />
-<h2 id="4-leases-invoices-prototype-payments">4. Leases, Invoices &amp; Prototype Payments<a class="headerlink" href="#4-leases-invoices-prototype-payments" title="Permanent link">&para;</a></h2>
-<p>Connect contracts directly to unit availability and billing:</p>
+<h2 id="4-leases-tasks-document-studio-in-app-signing">4. Leases, Tasks, Document Studio &amp; In-App Signing<a class="headerlink" href="#4-leases-tasks-document-studio-in-app-signing" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Automated Unit Statuses:</strong> Activating a lease marks a unit <strong>Occupied</strong>; saving a draft marks it <strong>Reserved</strong>; ending the last active lease marks it <strong>Vacant</strong> again.</li>
-<li><strong>Private Contract Vault:</strong> Lease PDFs stay locked inside private storage—only authorized staff and the assigned tenant can open them via temporary secure links.</li>
-<li><strong>Built-In Payment Simulation:</strong> Tenants review open or overdue invoices, test payment methods (card, bank transfer, wallet), and download itemized receipts.</li>
+<li><strong>Automated Unit Statuses &amp; Checklists:</strong> Updating a lease (<code>Draft</code> → <code>Pending Signature</code> → <code>Active</code>) reserves or occupies the unit automatically and generates milestone transaction tasks (<code>/dashboard/tasks</code>) from customizable Deal Stage Templates.</li>
+<li><strong>In-App Document Studio (<code>/dashboard/documents</code>):</strong> Generate Lease Agreements, Offer Sheets, Move-In Checklists, and Welcome Packets populated from live CRM/lease data, preview side by side, and collect digital signatures on a built-in canvas pad—with zero redirects to external tools.</li>
+<li><strong>Built-In Team Playbooks:</strong> Store and edit internal team guides right alongside contracts inside the <em>System Documentation</em> tab.</li>
+<li><strong>Invoices &amp; Prototype Checkout (<code>/portal/payments</code>):</strong> Tenants review open/overdue bills, test checkout methods, and download receipts, while staff can record manual bank/cash/check settlements directly into the ledger.</li>
 </ul>
 <hr />
-<h2 id="5-maintenance-care-self-service-profiles">5. Maintenance Care &amp; Self-Service Profiles<a class="headerlink" href="#5-maintenance-care-self-service-profiles" title="Permanent link">&para;</a></h2>
+<h2 id="5-viewing-scheduler-vendor-maintenance-kpi-reports">5. Viewing Scheduler, Vendor Maintenance &amp; KPI Reports<a class="headerlink" href="#5-viewing-scheduler-vendor-maintenance-kpi-reports" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Photo-Backed Repair Tickets:</strong> Tenants submit repair requests with urgency levels (<code>Low</code>, <code>Medium</code>, <code>High</code>, <code>Urgent</code>) and private photos; staff triage, assign team members, and close resolved jobs.</li>
-<li><strong>Self-Service Organization &amp; Personal Settings:</strong> Owners/managers upload company logos and configure currency/contact details, while every user manages their own name, avatar, and notification preferences.</li>
+<li><strong>In-App Calendar &amp; Public Slot Booking (<code>/dashboard/calendar</code>, <code>/properties/:slug?book=true</code>):</strong> Configure agent availability hours and let prospects self-book open 1-hour viewing slots directly on property pages.</li>
+<li><strong>Vendor Directory &amp; Auto-Expenses (<code>/dashboard/maintenance</code>):</strong> Manage contractors (with encrypted contact details), dispatch vendors on repair tickets, track estimated vs. actual costs, preview tenant attachments inside an in-app modal, and automatically create property expense records when resolved tickets have an actual cost.</li>
+<li><strong>Financial &amp; KPI Reports (<code>/dashboard/reports</code>):</strong> Track real-time occupancy, lead conversion, rent collected vs. overdue, maintenance spend, operating expenses, and Net Operating Income (NOI), save historical KPI snapshots, and download CSV accounting ledgers.</li>
+<li><strong>In-App Notification Bell:</strong> Header bell alerts staff and tenants to new leads, task deadlines, upcoming viewings, lease renewal windows (<code>60/30/14</code> days), and signed documents.</li>
 </ul>
 <hr />
 <h2 id="6-live-chat-ai-concierge">6. Live Chat &amp; AI Concierge<a class="headerlink" href="#6-live-chat-ai-concierge" title="Permanent link">&para;</a></h2>
@@ -1697,24 +1699,29 @@ Real Estate AIO covers the complete lifecycle of a property—from first public 
 <td style="text-align: left;"><code>properties</code> (<code>GET/POST/PATCH/DELETE</code> + <code>/:id/units</code>)</td>
 </tr>
 <tr>
-<td style="text-align: left;">CRM Clients &amp; Inquiries</td>
-<td style="text-align: left;"><code>/dashboard/clients</code>, <code>/dashboard/inquiries</code>, <code>QuickAssignModal.tsx</code></td>
-<td style="text-align: left;"><code>clients</code> (<code>/clients</code>, <code>/inquiries</code>, <code>/clients/quick-assign</code>)</td>
+<td style="text-align: left;">CRM Clients, Leads &amp; Sequences</td>
+<td style="text-align: left;"><code>/dashboard/clients</code>, <code>/dashboard/inquiries</code>, <code>/dashboard/automations</code></td>
+<td style="text-align: left;"><code>clients</code>, <code>automations</code> (<code>/sequences</code>, <code>/jobs/run-automations</code>)</td>
 </tr>
 <tr>
-<td style="text-align: left;">Leases, Invoices &amp; Payments</td>
-<td style="text-align: left;"><code>/dashboard/leases</code>, <code>/dashboard/invoices</code>, <code>/portal/payments</code></td>
-<td style="text-align: left;"><code>leases</code>, <code>payments</code> (<code>PrototypePaymentProvider</code>)</td>
+<td style="text-align: left;">Leases, Tasks &amp; Document Studio</td>
+<td style="text-align: left;"><code>/dashboard/leases</code>, <code>/dashboard/tasks</code>, <code>/dashboard/documents</code></td>
+<td style="text-align: left;"><code>leases</code>, <code>tasks</code>, <code>documents</code></td>
 </tr>
 <tr>
-<td style="text-align: left;">Maintenance &amp; Profiles</td>
-<td style="text-align: left;"><code>/dashboard/maintenance</code>, <code>/portal/maintenance</code>, <code>/dashboard/settings</code>, <code>/portal/profile</code></td>
-<td style="text-align: left;"><code>maintenance</code>, <code>profiles</code>, <code>storage</code> (signed URLs)</td>
+<td style="text-align: left;">Scheduling, Maintenance &amp; Vendors</td>
+<td style="text-align: left;"><code>/dashboard/calendar</code>, <code>/dashboard/maintenance</code>, <code>/portal/maintenance</code></td>
+<td style="text-align: left;"><code>scheduling</code> (<code>/appointments</code>), <code>maintenance</code>, <code>vendors</code>, <code>storage</code></td>
 </tr>
 <tr>
-<td style="text-align: left;">Live Chat &amp; AI</td>
-<td style="text-align: left;"><code>FloatingChatWidget.tsx</code>, <code>useRealtimeChat.ts</code>, <code>/dashboard/chat</code></td>
-<td style="text-align: left;"><code>chat</code> (<code>GeminiAiProvider</code> + <code>supabase_realtime</code>)</td>
+<td style="text-align: left;">Billing, Reports &amp; Notifications</td>
+<td style="text-align: left;"><code>/dashboard/invoices</code>, <code>/dashboard/reports</code>, <code>/portal/payments</code>, <code>NotificationBell</code></td>
+<td style="text-align: left;"><code>payments</code>, <code>reports</code> (<code>/reports</code>, <code>/expenses</code>), <code>notifications</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Profiles, Live Chat &amp; AI</td>
+<td style="text-align: left;"><code>/dashboard/settings</code>, <code>/portal/profile</code>, <code>FloatingChatWidget.tsx</code>, <code>/dashboard/chat</code></td>
+<td style="text-align: left;"><code>profiles</code>, <code>chat</code> (<code>GeminiAiProvider</code> + <code>supabase_realtime</code>)</td>
 </tr>
 </tbody>
 </table>
