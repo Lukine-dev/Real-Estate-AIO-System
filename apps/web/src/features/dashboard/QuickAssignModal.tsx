@@ -287,6 +287,9 @@ export function QuickAssignModal({
             {...form.register('status')}
           >
             <option value="active">Active (Occupies unit immediately)</option>
+            <option value="pending_signature">
+              Pending Signature (Reserves unit &amp; triggers checklist)
+            </option>
             <option value="draft">Draft (Saved agreement, unit reserved)</option>
           </select>
         </div>

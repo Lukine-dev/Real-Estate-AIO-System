@@ -29,7 +29,7 @@ function isExpiringWithin30Days(status: string, endDate: string): boolean {
 interface RawClientWithLeases {
   leases?: Array<{
     id: string;
-    status: 'draft' | 'active' | 'expired' | 'terminated';
+    status: 'draft' | 'pending_signature' | 'active' | 'expired' | 'terminated';
     start_date: string;
     end_date: string;
     monthly_rent: number;
@@ -182,7 +182,7 @@ export class ClientsRepository {
       .select('id, status')
       .eq('client_id', clientId)
       .eq('organization_id', organizationId)
-      .in('status', ['active', 'draft'])
+      .in('status', ['active', 'draft', 'pending_signature'])
       .limit(1);
 
     if (leaseCheckErr) throw new BadRequestError(leaseCheckErr.message);
@@ -286,12 +286,14 @@ export class ClientsRepository {
         .select('status')
         .eq('unit_id', input.unit_id)
         .eq('organization_id', organizationId)
-        .in('status', ['active', 'draft']);
+        .in('status', ['active', 'draft', 'pending_signature']);
       const hasActive = (activeOrDraft ?? []).some((l) => l.status === 'active');
-      const hasDraft = (activeOrDraft ?? []).some((l) => l.status === 'draft');
+      const hasReserved = (activeOrDraft ?? []).some(
+        (l) => l.status === 'draft' || l.status === 'pending_signature',
+      );
       const nextUnitStatus: UnitDto['status'] = hasActive
         ? 'occupied'
-        : hasDraft
+        : hasReserved
           ? 'reserved'
           : 'vacant';
       await client

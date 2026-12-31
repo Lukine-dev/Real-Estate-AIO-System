@@ -11,8 +11,10 @@ Whether you are **managing buildings**, **onboarding tenants**, or **building an
 ### What You Can Do With It
 
 - **Showcase Properties Publicly:** Give prospects an interactive architectural walkthrough, searchable rental/sales listings, and an instant viewing request form.
-- **Run Operations From One Dashboard:** Manage properties, apartments/units, CRM contacts, leases, invoices, maintenance requests, team permissions, and organization branding from one place.
-- **Empower Tenants Online:** Let residents view their active lease agreement, pay invoices, download receipts, and attach photos to maintenance requests.
+- **Run Operations From One Dashboard:** Manage properties, apartments/units, CRM contacts, automated lead follow-ups, transaction tasks, leases, invoices, vendor-assigned maintenance, KPI reports, and team permissions—100% inside the app with zero external redirects.
+- **Draft & Sign Contracts In-App:** Generate leases, offer sheets, checklists, and welcome packets from live CRM data and collect digital signatures right inside Document Studio.
+- **Schedule Viewings Effortlessly:** Configure agent viewing hours and let prospects self-book open calendar slots on any property page.
+- **Empower Tenants Online:** Let residents preview signed lease PDFs in-app, pay invoices, download receipts, and attach photos to maintenance requests.
 - **Reply Faster With Live Chat & AI:** Answer visitor and tenant questions immediately with a built-in AI assistant, or toggle AI off anytime for human team takeover.
 
 ---
@@ -61,12 +63,12 @@ Browse our docs directly on GitHub or launch the clean editorial docs website lo
 ```text
 REAL-ESTATE AIO SYSTEM/
 ├── apps/
-│   ├── api/                      # @real-estate/api — Express REST backend, AES-256-GCM crypto, seed.ts
+│   ├── api/                      # @real-estate/api — Express REST backend, AES-256-GCM crypto, mailer, jobs & seed.ts
 │   └── web/                      # @real-estate/web — React 19 + Vite + Tailwind + Framer Motion SPA
 ├── packages/
 │   └── shared/                   # @real-estate/shared — Shared TypeScript enums & Zod DTO schemas
 ├── supabase/
-│   ├── migrations/               # 001_initial_schema.sql .. 005_rls_delete_policies.sql
+│   ├── migrations/               # 001_initial_schema.sql .. 005 + 002_automation_and_docs.sql
 │   └── seed.sql                  # Baseline SQL reference
 ├── docs/                         # Editorial Markdown documentation + custom Material CSS/overrides
 ├── render.yaml                   # Render blueprint for @real-estate/api
@@ -83,7 +85,8 @@ npm run dev
 ```
 
 - Copy `apps/api/.env.example` → `apps/api/.env` and `apps/web/.env.example` → `apps/web/.env` with your Supabase credentials before seeding or starting.
+- `npm run seed --workspace=@real-estate/api` safely upserts demo records **without wiping Supabase Storage or existing property image URLs** and provisions the local/staging test owner account (`admin@gmail.com` / `password`).
 - Preview documentation site locally: `mkdocs serve`.
-- Never commit real API keys, `SUPABASE_SERVICE_ROLE_KEY`, or `FIELD_ENCRYPTION_KEY` values to git or Markdown files.
+- Never commit real API keys, `SUPABASE_SERVICE_ROLE_KEY`, `CRON_SECRET`, or `FIELD_ENCRYPTION_KEY` values to git or Markdown files.
 
 </details>

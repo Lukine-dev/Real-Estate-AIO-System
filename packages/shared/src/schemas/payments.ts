@@ -83,6 +83,17 @@ export const createCheckoutSchema = z.object({
 
 export type CreateCheckoutInput = z.infer<typeof createCheckoutSchema>;
 
+export const recordPaymentSchema = z.object({
+  invoice_id: uuidSchema,
+  amount_paid: z.coerce.number().positive(),
+  payment_method: z.enum(PAYMENT_METHODS).default('bank_transfer'),
+  reference_no: z.string().trim().max(120).nullable().optional(),
+  notes: z.string().trim().max(500).nullable().optional(),
+  paid_at: z.string().optional(),
+});
+
+export type RecordPaymentInput = z.infer<typeof recordPaymentSchema>;
+
 export const confirmPaymentSchema = z.object({
   payment_id: uuidSchema,
   simulate_outcome: z.enum(['succeed', 'fail']).default('succeed'),

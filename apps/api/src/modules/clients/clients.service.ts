@@ -4,13 +4,16 @@ import type {
   ConvertInquiryInput,
   CreateClientInput,
   InquiryListQuery,
+  PublicWebhookInquiryInput,
   QuickAssignClientInput,
   UpdateClientInput,
   UpdateViewingInquiryInput,
 } from '@real-estate/shared';
+import { BadRequestError, NotFoundError } from '../../common/errors.js';
 import { createSupabaseUserClient, supabaseAdmin } from '../../config/supabase.js';
 import { decryptField, encryptField } from '../../lib/crypto.js';
 import type { AuthContext } from '../../types/express.d.ts';
+import { handleInboundLeadPipeline } from '../automations/automations.service.js';
 import { ClientsRepository, type ViewingInquiryWithProperty } from './clients.repository.js';
 
 export class ClientsService {
@@ -156,5 +159,98 @@ export class ClientsService {
     const client = createSupabaseUserClient(auth.accessToken);
     await this.repo.findInquiryById(client, auth.organizationId, inquiryId);
     await this.repo.deleteInquiry(supabaseAdmin, auth.organizationId, inquiryId);
+  }
+
+  async getClientMessages(auth: AuthContext, clientId: string) {
+    const client = createSupabaseUserClient(auth.accessToken);
+    await this.repo.findClientById(client, auth.organizationId, clientId);
+
+    const [logsRes, enrollmentsRes] = await Promise.all([
+      client
+        .from('message_logs')
+        .select('*')
+        .eq('organization_id', auth.organizationId)
+        .eq('client_id', clientId)
+        .order('created_at', { ascending: false })
+        .limit(50),
+      client
+        .from('sequence_enrollments')
+        .select('*, automation_sequences(id, name)')
+        .eq('organization_id', auth.organizationId)
+        .eq('client_id', clientId)
+        .order('created_at', { ascending: false }),
+    ]);
+
+    return {
+      messages: logsRes.data ?? [],
+      enrollments: enrollmentsRes.data ?? [],
+    };
+  }
+
+  async ingestPublicOrWebhookInquiry(input: PublicWebhookInquiryInput, source: string) {
+    let property: { id: string; organization_id: string } | null = null;
+    if (input.property_id) {
+      const { data } = await supabaseAdmin
+        .from('properties')
+        .select('id, organization_id')
+        .eq('id', input.property_id)
+        .maybeSingle();
+      property = data;
+    } else if (input.property_slug) {
+      const { data } = await supabaseAdmin
+        .from('properties')
+        .select('id, organization_id')
+        .eq('slug', input.property_slug)
+        .maybeSingle();
+      property = data;
+    }
+
+    if (!property && input.organization_id) {
+      const { data } = await supabaseAdmin
+        .from('properties')
+        .select('id, organization_id')
+        .eq('organization_id', input.organization_id)
+        .eq('status', 'published')
+        .limit(1)
+        .maybeSingle();
+      property = data;
+    }
+
+    if (!property) {
+      throw new NotFoundError('Target property or organization not found for inquiry');
+    }
+
+    const { data: inquiry, error: inqErr } = await supabaseAdmin
+      .from('viewing_inquiries')
+      .insert({
+        organization_id: property.organization_id,
+        property_id: property.id,
+        name: input.name,
+        email: input.email,
+        phone: input.phone ? encryptField(input.phone) : null,
+        message: encryptField(input.message) ?? input.message,
+        status: 'new',
+      })
+      .select('*')
+      .single();
+
+    if (inqErr || !inquiry) {
+      throw new BadRequestError(inqErr?.message ?? 'Unable to store inquiry');
+    }
+
+    const automation = await handleInboundLeadPipeline({
+      organizationId: property.organization_id,
+      propertyId: property.id,
+      name: input.name,
+      email: input.email,
+      phone: input.phone ?? null,
+      message: input.message,
+      budgetMin: input.budget_min ?? null,
+      budgetMax: input.budget_max ?? null,
+      preferredLocation: input.preferred_location ?? null,
+      source,
+    });
+
+    return { inquiry, automation };
   }
 }

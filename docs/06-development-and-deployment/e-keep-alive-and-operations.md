@@ -31,6 +31,16 @@ This repository also includes a ready-to-use backup schedule (`.github/workflows
 
 ---
 
+## Scheduled Automation Runner (`POST /api/jobs/run-automations`)
+
+In addition to keeping `/api/health` warm, schedule automated follow-up sequences, 24-hour task/appointment reminders, lease renewal alerts, and weekly KPI snapshots:
+
+- **Method &amp; URL:** `POST https://<your-api-url>.onrender.com/api/jobs/run-automations`
+- **Required Header:** `x-cron-secret: <your-CRON_SECRET>` (matching `CRON_SECRET` in Render / `apps/api/.env`)
+- **Recommended Interval:** Every **15–60 minutes** via `cron-job.org` or GitHub Actions (or run anytime in-app via `/dashboard/automations`).
+
+---
+
 ## Publishing These Docs to GitHub Pages
 
 Your documentation site uses **MkDocs Material** (`mkdocs.yml`) and ships with `.github/workflows/deploy-mkdocs.yml`:

@@ -1,15 +1,18 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
-  Bell,
+  BarChart3,
   Building2,
+  CalendarDays,
   ChevronLeft,
   ChevronRight,
   CreditCard,
   FileSignature,
+  FileText,
   Home,
   Inbox,
   LayoutDashboard,
+  ListChecks,
   LogOut,
   MapPin,
   Menu,
@@ -22,8 +25,10 @@ import {
   Users,
   Wrench,
   X,
+  Zap,
 } from 'lucide-react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { NotificationBell } from '@/components/dashboard/NotificationDrawer';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/hooks/useAuth';
@@ -39,19 +44,24 @@ const navSections = [
     ],
   },
   {
-    label: 'CRM & Leases',
+    label: 'CRM & Deals',
     items: [
       { to: '/dashboard/clients', label: 'Clients', icon: Users, end: false },
       { to: '/dashboard/inquiries', label: 'Inquiries', icon: Inbox, end: false },
       { to: '/dashboard/leases', label: 'Leases', icon: FileSignature, end: false },
+      { to: '/dashboard/documents', label: 'Documents', icon: FileText, end: false },
+      { to: '/dashboard/tasks', label: 'Tasks', icon: ListChecks, end: false },
+      { to: '/dashboard/calendar', label: 'Calendar', icon: CalendarDays, end: false },
+      { to: '/dashboard/automations', label: 'Automations', icon: Zap, end: false },
       { to: '/dashboard/maintenance', label: 'Maintenance', icon: Wrench, end: false },
     ],
   },
   {
-    label: 'Finance & Comms',
+    label: 'Finance & Reports',
     items: [
       { to: '/dashboard/invoices', label: 'Invoices', icon: Receipt, end: false },
       { to: '/dashboard/payments', label: 'Transactions', icon: CreditCard, end: false },
+      { to: '/dashboard/reports', label: 'KPI Reports', icon: BarChart3, end: false },
       { to: '/dashboard/chat', label: 'Messages', icon: MessageSquare, end: false },
     ],
   },
@@ -248,13 +258,7 @@ export function DashboardLayout() {
           </form>
 
           <div className="flex items-center gap-2.5">
-            <Link
-              to="/dashboard/inquiries"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#ECEEF2] bg-[#FAFAFB] text-[#525866] hover:bg-[#F1F2F5]"
-              aria-label="Viewing inquiries"
-            >
-              <Bell className="h-4 w-4" />
-            </Link>
+            <NotificationBell />
             <Link
               to="/dashboard/profile"
               className="flex items-center gap-2 rounded-full border border-[#ECEEF2] bg-[#FAFAFB] py-1 pl-1.5 pr-3 hover:bg-[#F1F2F5]"

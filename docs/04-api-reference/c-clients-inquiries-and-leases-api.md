@@ -23,15 +23,18 @@ Keeps customer contacts, incoming viewing leads, and formal lease contracts tigh
 | :--- | :--- | :--- | :--- |
 | `GET` | `/api/clients` | `owner`, `manager`, `agent` | Lists decrypted clients with bidirectional `linked_properties` summaries |
 | `POST` | `/api/clients` | `owner`, `manager`, `agent` | Creates CRM client; encrypts `phone` and `notes` |
-| `POST` | `/api/clients/quick-assign` | `owner`, `manager`, `agent` | Creates/links lease to assign a client to a property/unit cleanly |
+| `POST` | `/api/clients/quick-assign` | `owner`, `manager`, `agent` | Creates/links lease (`draft`, `pending_signature`, or `active`) and syncs unit/client statuses |
+| `GET` | `/api/clients/:id/messages` | `owner`, `manager`, `agent` | Returns `message_logs` and active `sequence_enrollments` timeline for the client |
 | `GET` | `/api/clients/:id` | `owner`, `manager`, `agent` | Returns full decrypted client record + linked residences |
 | `PATCH` | `/api/clients/:id` | `owner`, `manager`, `agent` | Updates client record |
 | `DELETE` | `/api/clients/:id` | `owner`, `manager` | Deletes client unless linked to active leases |
 
-### Viewing Inquiries (`/api/inquiries`)
+### Viewing Inquiries & Lead Webhooks (`/api/inquiries`)
 
-| Method | Endpoint | Allowed Roles | Notes |
+| Method | Endpoint | Allowed Roles / Auth | Notes |
 | :--- | :--- | :--- | :--- |
+| `POST` | `/api/inquiries/public` | Unauthenticated (`publicInquiryRateLimiter`) | Auto-creates/matches CRM client, tags, assigns agent, logs instant reply, and enrolls sequence |
+| `POST` | `/api/inquiries/webhook/:source` | Secret header (`x-webhook-secret`) | Ingests external portal/form leads into the identical CRM & sequence pipeline |
 | `GET` | `/api/inquiries` | `owner`, `manager`, `agent` | Lists org inquiries with decrypted `phone` and `message` |
 | `PATCH` | `/api/inquiries/:id` | `owner`, `manager`, `agent` | Advances pipeline (`new` → `contacted` → `scheduled` → `closed`) or assigns agent |
 | `POST` | `/api/inquiries/:id/convert` | `owner`, `manager`, `agent` | Converts inquiry into a CRM `clients` record |

@@ -67,6 +67,20 @@ Handles day-to-day billing, simulated rent checkout, repair ticket tracking, sel
 | `POST` | `/api/storage/signed-upload-url` | Authenticated in org | Private `lease-docs`, `maintenance-attachments` |
 | `POST` | `/api/storage/property-image-upload-url` | `owner`, `manager`, `agent` | Public `property-images` |
 
+### Automation, Tasks, Documents, Vendors, Scheduling, Reports & Notifications
+
+| Module Base | Key Endpoints | Auth / Role Rules | Highlights |
+| :--- | :--- | :--- | :--- |
+| **`/api/sequences`** | `GET/POST/PATCH/DELETE /`, `GET/POST/PATCH /enrollments`, `GET /messages` | Staff read · Admin (`owner`, `manager`) write sequences | Multi-step drip sequences with `{{tokens}}` & outbound message logs |
+| **`/api/jobs/run-automations`** | `POST /` | `x-cron-secret: <CRON_SECRET>` header or Admin JWT | Processes due drips, 24h tasks/viewings, `60/30/14`d lease alerts & KPI snapshots |
+| **`/api/tasks`** | `GET/POST/PATCH/DELETE /`, `GET/PUT /templates` | Staff tasks · Admin stage templates | Auto-generated milestone checklists linked to leases/properties |
+| **`/api/documents`** | `GET/POST/PATCH/DELETE /`, `GET /templates`, `POST /render-template`, `POST /:id/sign` | Staff studio + Tenant read own signed/sent docs | Merges live CRM tokens & saves PNG signatures to `lease-docs` |
+| **`/api/vendors`** | `GET/POST/PATCH/DELETE /` | Staff (`owner`/`manager` delete) | Encrypts/decrypts vendor `email` & `phone`; auto-logs repair expenses on resolve |
+| **`/api/appointments`** | `GET /slots`, `POST /public`, `GET/PUT /availability`, `GET/POST/PATCH/DELETE /` | Public slots & self-booking · Staff calendar | Live slot conflict prevention & confirmation logging |
+| **`/api/expenses` & `/api/reports`** | `GET/POST/PATCH/DELETE /expenses`, `GET /reports/summary`, `POST /reports/snapshots`, `GET /reports/export` | Staff read · Admin snapshots | Live NOI, occupancy, conversion rate & CSV accounting export |
+| **`/api/notifications`** | `GET /`, `PATCH /:id/read`, `POST /read-all` | Authenticated user | Unread counts & deep links (`link_path`) for header bell |
+| **`/api/payments/record`** | `POST /record` | `owner`, `manager` | Records bank transfer/cash/check settlements directly in `payments` |
+
 </details>
 
 ---

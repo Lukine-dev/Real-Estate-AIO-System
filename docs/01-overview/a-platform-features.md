@@ -26,30 +26,31 @@ Manage single homes, land parcels, and multi-unit apartment buildings from one c
 
 ---
 
-## 3. Client Directory (CRM) & Inquiry Pipeline
+## 3. Automated Lead Capture, CRM & Follow-Ups
 
-Keep track of leads, prospects, active tenants, and buyers with zero guesswork:
+Keep track of leads, prospects, active tenants, and buyers with zero manual entry:
 
-- **Inquiry-to-Client Conversion:** Move new viewing requests through `New` → `Contacted` → `Scheduled` → `Closed`, assign an agent, and convert qualified leads into permanent client records in one click.
-- **Bidirectional Cross-Links:** Open a property to see every resident living there, or open a client profile to see their exact unit, lease timeline, and expiring-soon alerts.
-- **Conflict Prevention:** Trying to assign a second active tenant to an already-occupied apartment triggers a clear conflict alert automatically.
-
----
-
-## 4. Leases, Invoices & Prototype Payments
-
-Connect contracts directly to unit availability and billing:
-
-- **Automated Unit Statuses:** Activating a lease marks a unit **Occupied**; saving a draft marks it **Reserved**; ending the last active lease marks it **Vacant** again.
-- **Private Contract Vault:** Lease PDFs stay locked inside private storage—only authorized staff and the assigned tenant can open them via temporary secure links.
-- **Built-In Payment Simulation:** Tenants review open or overdue invoices, test payment methods (card, bank transfer, wallet), and download itemized receipts.
+- **Auto-Capture & Smart Tagging:** Public property inquiries and external webhook leads automatically create or match a CRM client record, tag by listing type/location/budget, score lead completeness, assign an agent round-robin, and log an instant reply containing an in-app viewing booking link.
+- **Drip Sequences & Message Timeline:** Manage multi-step follow-up sequences (`/dashboard/automations`) using merge tokens like `{{client_name}}` and `{{booking_link}}`, and inspect every email/SMS logged directly inside each client's drawer.
+- **Bidirectional Cross-Links & Conflict Prevention:** Open a property to see every resident living there, open a client profile to view their unit and expiring-soon alerts, and get automatic conflict warnings before double-booking an occupied unit.
 
 ---
 
-## 5. Maintenance Care & Self-Service Profiles
+## 4. Leases, Tasks, Document Studio & In-App Signing
 
-- **Photo-Backed Repair Tickets:** Tenants submit repair requests with urgency levels (`Low`, `Medium`, `High`, `Urgent`) and private photos; staff triage, assign team members, and close resolved jobs.
-- **Self-Service Organization & Personal Settings:** Owners/managers upload company logos and configure currency/contact details, while every user manages their own name, avatar, and notification preferences.
+- **Automated Unit Statuses & Checklists:** Updating a lease (`Draft` → `Pending Signature` → `Active`) reserves or occupies the unit automatically and generates milestone transaction tasks (`/dashboard/tasks`) from customizable Deal Stage Templates.
+- **In-App Document Studio (`/dashboard/documents`):** Generate Lease Agreements, Offer Sheets, Move-In Checklists, and Welcome Packets populated from live CRM/lease data, preview side by side, and collect digital signatures on a built-in canvas pad—with zero redirects to external tools.
+- **Built-In Team Playbooks:** Store and edit internal team guides right alongside contracts inside the *System Documentation* tab.
+- **Invoices & Prototype Checkout (`/portal/payments`):** Tenants review open/overdue bills, test checkout methods, and download receipts, while staff can record manual bank/cash/check settlements directly into the ledger.
+
+---
+
+## 5. Viewing Scheduler, Vendor Maintenance & KPI Reports
+
+- **In-App Calendar & Public Slot Booking (`/dashboard/calendar`, `/properties/:slug?book=true`):** Configure agent availability hours and let prospects self-book open 1-hour viewing slots directly on property pages.
+- **Vendor Directory & Auto-Expenses (`/dashboard/maintenance`):** Manage contractors (with encrypted contact details), dispatch vendors on repair tickets, track estimated vs. actual costs, preview tenant attachments inside an in-app modal, and automatically create property expense records when resolved tickets have an actual cost.
+- **Financial & KPI Reports (`/dashboard/reports`):** Track real-time occupancy, lead conversion, rent collected vs. overdue, maintenance spend, operating expenses, and Net Operating Income (NOI), save historical KPI snapshots, and download CSV accounting ledgers.
+- **In-App Notification Bell:** Header bell alerts staff and tenants to new leads, task deadlines, upcoming viewings, lease renewal windows (`60/30/14` days), and signed documents.
 
 ---
 
@@ -67,10 +68,11 @@ Connect contracts directly to unit availability and billing:
 | :--- | :--- | :--- |
 | Public Showcase & Listings | `/` (`HomePage.tsx` + `ScrollParallaxTour.tsx`), `/properties`, `/properties/:slug` | `properties` (`/public`, `/public/:slug`, `/inquiries`) |
 | Unified Portfolio & Units | `/dashboard/properties`, `PropertyDrawer.tsx`, `PropertyUnitsPage.tsx` | `properties` (`GET/POST/PATCH/DELETE` + `/:id/units`) |
-| CRM Clients & Inquiries | `/dashboard/clients`, `/dashboard/inquiries`, `QuickAssignModal.tsx` | `clients` (`/clients`, `/inquiries`, `/clients/quick-assign`) |
-| Leases, Invoices & Payments | `/dashboard/leases`, `/dashboard/invoices`, `/portal/payments` | `leases`, `payments` (`PrototypePaymentProvider`) |
-| Maintenance & Profiles | `/dashboard/maintenance`, `/portal/maintenance`, `/dashboard/settings`, `/portal/profile` | `maintenance`, `profiles`, `storage` (signed URLs) |
-| Live Chat & AI | `FloatingChatWidget.tsx`, `useRealtimeChat.ts`, `/dashboard/chat` | `chat` (`GeminiAiProvider` + `supabase_realtime`) |
+| CRM Clients, Leads & Sequences | `/dashboard/clients`, `/dashboard/inquiries`, `/dashboard/automations` | `clients`, `automations` (`/sequences`, `/jobs/run-automations`) |
+| Leases, Tasks & Document Studio | `/dashboard/leases`, `/dashboard/tasks`, `/dashboard/documents` | `leases`, `tasks`, `documents` |
+| Scheduling, Maintenance & Vendors | `/dashboard/calendar`, `/dashboard/maintenance`, `/portal/maintenance` | `scheduling` (`/appointments`), `maintenance`, `vendors`, `storage` |
+| Billing, Reports & Notifications | `/dashboard/invoices`, `/dashboard/reports`, `/portal/payments`, `NotificationBell` | `payments`, `reports` (`/reports`, `/expenses`), `notifications` |
+| Profiles, Live Chat & AI | `/dashboard/settings`, `/portal/profile`, `FloatingChatWidget.tsx`, `/dashboard/chat` | `profiles`, `chat` (`GeminiAiProvider` + `supabase_realtime`) |
 
 </details>
 

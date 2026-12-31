@@ -6,8 +6,11 @@ import { ProtectedRoute } from '@/components/ProtectedRoute';
 import { ToastProvider } from '@/components/ui/toast';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { LoginPage } from '@/features/auth/LoginPage';
+import { DashboardAutomationsPage } from '@/features/dashboard/DashboardAutomationsPage';
+import { DashboardCalendarPage } from '@/features/dashboard/DashboardCalendarPage';
 import { DashboardChatPage } from '@/features/dashboard/DashboardChatPage';
 import { DashboardClientsPage } from '@/features/dashboard/DashboardClientsPage';
+import { DashboardDocumentsPage } from '@/features/dashboard/DashboardDocumentsPage';
 import { DashboardInquiriesPage } from '@/features/dashboard/DashboardInquiriesPage';
 import { DashboardInvoicesPage } from '@/features/dashboard/DashboardInvoicesPage';
 import { DashboardLeasesPage } from '@/features/dashboard/DashboardLeasesPage';
@@ -16,6 +19,8 @@ import { DashboardOverviewPage } from '@/features/dashboard/DashboardOverviewPag
 import { DashboardPaymentsPage } from '@/features/dashboard/DashboardPaymentsPage';
 import { DashboardPropertiesPage } from '@/features/dashboard/DashboardPropertiesPage';
 import { DashboardPropertyDetailPage } from '@/features/dashboard/DashboardPropertyDetailPage';
+import { DashboardReportsPage } from '@/features/dashboard/DashboardReportsPage';
+import { DashboardTasksPage } from '@/features/dashboard/DashboardTasksPage';
 import { DashboardTeamPage } from '@/features/dashboard/DashboardTeamPage';
 import { OrgSettingsPage } from '@/features/dashboard/OrgSettingsPage';
 import { PropertyUnitsPage } from '@/features/dashboard/PropertyUnitsPage';
@@ -74,8 +79,13 @@ export function App() {
                     <Route path="clients" element={<DashboardClientsPage />} />
                     <Route path="inquiries" element={<DashboardInquiriesPage />} />
                     <Route path="leases" element={<DashboardLeasesPage />} />
+                    <Route path="documents" element={<DashboardDocumentsPage />} />
+                    <Route path="tasks" element={<DashboardTasksPage />} />
+                    <Route path="calendar" element={<DashboardCalendarPage />} />
+                    <Route path="automations" element={<DashboardAutomationsPage />} />
                     <Route path="invoices" element={<DashboardInvoicesPage />} />
                     <Route path="payments" element={<DashboardPaymentsPage />} />
+                    <Route path="reports" element={<DashboardReportsPage />} />
                     <Route path="maintenance" element={<DashboardMaintenancePage />} />
                     <Route path="team" element={<DashboardTeamPage />} />
                     <Route path="chat" element={<DashboardChatPage />} />

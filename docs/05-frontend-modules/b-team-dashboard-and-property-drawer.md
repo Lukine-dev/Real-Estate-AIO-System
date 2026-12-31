@@ -31,9 +31,12 @@ Staff members never need to hunt through five different popups to manage a build
 - `/dashboard/properties/:id` (`DashboardPropertyDetailPage.tsx`)
 - `/dashboard/properties/:id/units` (`PropertyUnitsPage.tsx`)
 - `/dashboard/clients` (`DashboardClientsPage.tsx`) · `/dashboard/inquiries` (`DashboardInquiriesPage.tsx`)
-- `/dashboard/leases` (`DashboardLeasesPage.tsx`) · `/dashboard/invoices` (`DashboardInvoicesPage.tsx`) · `/dashboard/payments` (`DashboardPaymentsPage.tsx`)
-- `/dashboard/maintenance` (`DashboardMaintenancePage.tsx`) · `/dashboard/chat` (`DashboardChatPage.tsx`)
+- `/dashboard/leases` (`DashboardLeasesPage.tsx`) · `/dashboard/documents` (`DashboardDocumentsPage.tsx` — Studio + System Docs)
+- `/dashboard/tasks` (`DashboardTasksPage.tsx`) · `/dashboard/calendar` (`DashboardCalendarPage.tsx`) · `/dashboard/automations` (`DashboardAutomationsPage.tsx`)
+- `/dashboard/invoices` (`DashboardInvoicesPage.tsx`) · `/dashboard/payments` (`DashboardPaymentsPage.tsx`) · `/dashboard/reports` (`DashboardReportsPage.tsx`)
+- `/dashboard/maintenance` (`DashboardMaintenancePage.tsx` — Tickets & Vendors) · `/dashboard/chat` (`DashboardChatPage.tsx`)
 - `/dashboard/team` (`DashboardTeamPage.tsx`) · `/dashboard/settings` (`OrgSettingsPage.tsx`) · `/dashboard/profile` (`ProfileSettingsPage.tsx`)
+- Header **`NotificationBell`** (`NotificationDrawer.tsx`) polling unread alerts with one-click navigation across every route above
 
 ### Drawer & Cache Correlation
 

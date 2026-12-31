@@ -12,7 +12,7 @@ Passwords should never be readable—even by admins—so Supabase hashes them on
 
 ## Which Personal Fields Are Encrypted
 
-Whenever data is saved through the API (or our demo seeder), the server automatically scrambles these **six readable fields** before saving, and unlocks them only after verifying who is signed in:
+Whenever data is saved through the API (or our demo seeder), the server automatically scrambles these **readable contact & note fields** before saving, and unlocks them only after verifying who is signed in:
 
 | Where It Lives | Protected Fields |
 | :--- | :--- |
@@ -20,6 +20,7 @@ Whenever data is saved through the API (or our demo seeder), the server automati
 | **User Profiles** (`profiles`) | Personal phone number |
 | **CRM Client Records** (`clients`) | Client phone number & private staff notes |
 | **Viewing Inquiries** (`viewing_inquiries`) | Prospect phone number & inquiry message |
+| **Contractors & Vendors** (`vendors`) | Vendor email address & phone number |
 
 ---
 

@@ -31,7 +31,7 @@ interface RawPropertyRelations {
   viewing_inquiries?: Array<{ id: string; status: ViewingInquiryDto['status'] }>;
   leases?: Array<{
     id: string;
-    status: 'draft' | 'active' | 'expired' | 'terminated';
+    status: 'draft' | 'pending_signature' | 'active' | 'expired' | 'terminated';
     start_date: string;
     end_date: string;
     monthly_rent: number;
@@ -72,9 +72,18 @@ function mapPropertyWithRelations(raw: Record<string, unknown>): PropertyWithUni
   for (const lease of leases) {
     const expiring = isExpiringWithin30Days(lease.status, lease.end_date);
 
-    if (lease.unit_id && (lease.status === 'active' || lease.status === 'draft')) {
+    if (
+      lease.unit_id &&
+      (lease.status === 'active' ||
+        lease.status === 'draft' ||
+        lease.status === 'pending_signature')
+    ) {
       const existing = activeLeaseByUnitId.get(lease.unit_id);
-      if (!existing || (existing.status === 'draft' && lease.status === 'active')) {
+      if (
+        !existing ||
+        ((existing.status === 'draft' || existing.status === 'pending_signature') &&
+          lease.status === 'active')
+      ) {
         activeLeaseByUnitId.set(lease.unit_id, {
           lease_id: lease.id,
           status: lease.status,

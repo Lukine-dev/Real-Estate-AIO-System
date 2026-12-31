@@ -76,8 +76,16 @@ export function PortalPaymentsPage() {
   });
 
   const viewReceipt = async (paymentId: string) => {
-    const res = await apiClient.get<PaymentReceiptDto>(`/payments/${paymentId}/receipt`);
-    setActiveReceipt(res.data);
+    try {
+      const res = await apiClient.get<PaymentReceiptDto>(`/payments/${paymentId}/receipt`);
+      setActiveReceipt(res.data);
+    } catch (err) {
+      toast({
+        title: 'Unable to load receipt',
+        description: err instanceof Error ? err.message : 'Receipt unavailable',
+        variant: 'error',
+      });
+    }
   };
 
   return (

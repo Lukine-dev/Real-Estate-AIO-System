@@ -9,6 +9,7 @@ Real Estate AIO bridges internal relationship management with a calm, self-servi
 ## 1. Bidirectional Client CRM (`/dashboard/clients`)
 
 - **Property / Residence Column:** Every row in the client directory displays which building and unit the person occupies (or *"Unassigned"* with a quick **Assign Property** button).
+- **Lead Intelligence & Message Timeline:** Client drawers surface `lead_score`, `tags`, `preferred_location`, `budget_max`, and a **Messages & Sequences** timeline tracking automated follow-ups right in-app.
 - **One-Click Inquiry Conversion:** Turn a new viewing request into a CRM client record in one step, then link a lease right away via the Quick Assign modal.
 - **Built-In Conflict & Expiry Alerts:** Warns staff before assigning a second active tenant to an occupied unit, and highlights leases expiring within 30 days.
 - **Plain-Language Tooltips Everywhere:** Helpful `?` info icons explain everyday terms like *Slug*, *Publish vs. Archive*, and *Draft Lease* on hover or mobile tap so non-technical team members feel confident immediately.
@@ -21,9 +22,9 @@ Once a tenant signs in, they enter a focused, clutter-free portal showing only t
 
 | Portal Screen | What the Tenant Can Do |
 | :--- | :--- |
-| **My Home & Leases** (`/portal`) | Review active or draft lease dates, monthly rent, and download their private lease PDF securely |
+| **My Home & Leases** (`/portal`) | Review active or draft lease dates, monthly rent, and preview their private lease PDF inside an in-app modal |
 | **Invoices & Payments** (`/portal/payments`) | Check open or overdue bills, test payment checkout (`Prototype Card`, `Bank Transfer`, `Wallet`), and print receipts |
-| **Maintenance Requests** (`/portal/maintenance`) | Submit repair tickets with urgency tags and private photo attachments, and track repair progress |
+| **Maintenance Requests** (`/portal/maintenance`) | Submit repair tickets with urgency tags and private photo attachments (previewed in-app), and track repair progress |
 | **My Profile** (`/portal/profile`) | Update display name, phone number, profile photo, and notification preferences safely |
 
 ---
